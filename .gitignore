@@ -41,3 +41,6 @@ fronts/memory/*-private.md
 
 # Item poster run directories (prompts, Claude logs, result files)
 workers/item-poster/runs/
+
+# Landmodo Deal of the Week run directories and the last-submitted marker
+workers/landmodo-dotw/runs/

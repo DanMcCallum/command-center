@@ -1,0 +1,16 @@
+{
+  "_note": "The one listing submitted to Landmodo's Deal of the Week every Wednesday. Edit this file to change the listing or its numbers; set \"enabled\": false to pause (for example once the lot sells).",
+  "enabled": true,
+  "task_id": "task-1793567568077-61sjgf",
+  "email": "daniel@ownaloha.land",
+  "state": "AR",
+  "county": "Chicot",
+  "landmodo_url": "https://www.landmodo.com/properties/420369/chicot-county-arkansas/0-1-acre-eudora-ar-town-lot-by-grand-lake-200-down-110-mo",
+  "headline": "0.1 Acre Eudora AR Town Lot by Grand Lake, $200 Down $110/mo",
+  "acres": "0.1",
+  "cash_price": "1395",
+  "down_payment": "200",
+  "monthly_payment": "110",
+  "term_months": "12",
+  "image_url": "https://www.landmodo.com/photos/main/001786abe26f36fa46352229737c631c.webp"
+}
