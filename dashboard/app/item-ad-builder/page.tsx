@@ -668,7 +668,14 @@ function ItemAdBuilderForm() {
                 {purchase.purchased_at && (
                   <span className="text-[#6B6B6B]"> · bought {purchase.purchased_at.slice(0, 10)}</span>
                 )}
+                {purchase.order_id && <span className="text-[#6B6B6B]"> · order {purchase.order_id}</span>}
               </div>
+              {!purchase.order_id && purchase.confirmed !== true && (
+                <div className="text-[#D4A04D]">
+                  This purchase has no BuyWander order id and was not confirmed as won. The item poster will refuse to post
+                  it; add the order id from the Bought prompt on /deals first.
+                </div>
+              )}
               <div>
                 eBay sold median:{' '}
                 {typeof purchase.ebay?.median_sold === 'number' ? (
@@ -933,7 +940,7 @@ function ItemAdBuilderForm() {
               type="checkbox"
               checked={acceptOffers}
               onChange={e => setAcceptOffers(e.target.checked)}
-              className="accent-[#4DAB9A]"
+              className="w-3.5 h-3.5 shrink-0 accent-[#4DAB9A]"
             />
             Accept offers
           </label>
@@ -942,7 +949,7 @@ function ItemAdBuilderForm() {
               type="checkbox"
               checked={localPickup}
               onChange={e => setLocalPickup(e.target.checked)}
-              className="accent-[#4DAB9A]"
+              className="w-3.5 h-3.5 shrink-0 accent-[#4DAB9A]"
             />
             Local pickup
           </label>
@@ -992,7 +999,7 @@ function ItemAdBuilderForm() {
                   type="checkbox"
                   checked={!!platforms[p.key]}
                   onChange={() => togglePlatform(p.key)}
-                  className="accent-[#4DAB9A]"
+                  className="w-3.5 h-3.5 shrink-0 accent-[#4DAB9A]"
                 />
                 {p.label}
               </label>

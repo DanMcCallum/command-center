@@ -1,0 +1,547 @@
+{
+  "scored_at": "2026-10-09T06:13:24+00:00",
+  "judge_model": "opus",
+  "threshold": 9,
+  "platforms": {
+    "ebay": {
+      "platform": "ebay",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/ebay.md",
+      "scored_at": "2026-10-09T06:13:24+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "05619cf0-38f2-4f1c-a708-f674a9b416d3",
+      "judge_cost_usd": 0.1781252,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 6,
+          "E": 8,
+          "A": 7,
+          "M": 4,
+          "S": 8
+        },
+        "strengths": [
+          "Leads correctly with acreage plus county and state, the way proven eBay land titles open",
+          "NO CREDIT CHECK kills the biggest financing fear for this marketplace's first-time buyers",
+          "$150/MO gives a concrete, unit-bearing affordability signal in two seconds",
+          "ALL CAPS with hyphen separators matches category convention and reads cleanly in order"
+        ],
+        "weaknesses": [
+          "ZONED HOME + FARM is the only standout and it reads as a label, not a picture; nothing lets a buyer imagine being on this lot",
+          "The listing format is invisible: eBay bargain hunters scan for NO RESERVE or a $X DOWN hook, and neither is here",
+          "No value anchor despite 7 spare characters and a real comp story in the body (about $700 under the same-size average)",
+          "\"+\" is shorthand that reads slightly awkwardly; HOME + FARM could be misread as a home already on the land"
+        ],
+        "suggestions": [
+          "Add the auction format, because NO RESERVE is the single strongest click trigger in eBay land search and the cap has room if you tighten other words (example: NO RESERVE).",
+          "Make the zoning clause unambiguous so no one thinks a house is included; phrase it as permission, not product (example: BUILD + FARM ZONED).",
+          "If you can free characters by dropping COUNTY or the word ACRES to AC, spend them on a value cue tied to the real comp, since a below-average price is a reason to click now.",
+          "If the lot has any confirmed concrete standout (views, road frontage, nearby town), it would beat zoning as the hook; zoning alone is something many listings can claim."
+        ],
+        "chars": 73,
+        "pass": false
+      },
+      "description": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 6,
+          "A": 8,
+          "M": 7,
+          "S": 8
+        },
+        "strengths": [
+          "Pricing mechanics are exceptionally clear: fixed $5,500, bid equals down payment, $299 fee added, $150 x 45 = $6,750, with the finance cost spelled out",
+          "Comp block is real and honest: named source, sizes, prices, years, the same-size average worked out per acre, and lower sales disclosed rather than hidden",
+          "Strong trust builders: APN with an invitation to check the assessor, a plain-English explanation of warranty versus quitclaim deeds, named sellers, 30-day money-back guarantee",
+          "Handles eBay-specific confusion up front (payment error, pre-screening, payment rails) before a buyer bids",
+          "Block template is complete and scannable, with ALL-CAPS headers, short paragraphs, and a useful FAQ",
+          "Honesty about unknowns ('we will not guess') builds credibility with a skeptical out-of-state audience"
+        ],
+        "weaknesses": [
+          "Legal access and utilities are 'not confirmed', which leaves the most common raw-land fear (landlocked, unusable) open and is stated three times, amplifying the doubt",
+          "Destination vision is thin and generic: 'high desert, room and quiet' could describe any Nevada lot, and the one sensory moment is framed around paying it down",
+          "No annual property tax figure and no GPS coordinates or way to find and visit the lot, both standard reassurances for sight-unseen buyers",
+          "Comp relevance is muddy: comps are from 'the Montello area' where 'most of our inventory sits', but the copy never says this parcel is in Montello, so a careful reader may discount the value claim",
+          "Payment methods and the eBay payment disclaimer repeat three times, padding the read without adding trust"
+        ],
+        "suggestions": [
+          "Close the access gap before listing if at all possible, because an unconfirmed-access lot loses the cautious first-time buyer this platform is full of; if the parcel has recorded legal access, state it in the first lines, and if not, say plainly what the guarantee does about it.",
+          "State whether this parcel itself sits in the Montello area; if it does, say so where the comps appear so the $700-under-average claim reads as apples to apples.",
+          "If you have the annual tax amount and parcel coordinates, add them to PROPERTY SPECIFICS and the opening notes, since low taxes and 'go walk it yourself' are two of the cheapest objection killers in land.",
+          "Rebuild the destination lines around a specific sensory detail of this area rather than the payment timeline, so the buyer pictures the land before the contract (example: night skies with no neighbor's porch light).",
+          "Consolidate the payment and eBay-payment disclaimers into the top block and one PAYMENT OPTIONS block, and cut the access-and-utilities restatement in ACCESS AND POWER to a single pointer, to keep the long read moving."
+        ],
+        "chars": 12325,
+        "pass": false
+      },
+      "biggest_opportunity": "The deal mechanics and trust work are already strong; confirming and stating legal access (and tying the comps explicitly to this parcel's area) would remove the one fear that will stop most first-time eBay bidders.",
+      "pass": false
+    },
+    "land_century": {
+      "platform": "land_century",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/land_century.md",
+      "scored_at": "2026-10-09T06:13:21+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "428e9622-fcbf-4e8a-937f-a2aa108980b1",
+      "judge_cost_usd": 0.1401372,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 6,
+          "A": 9,
+          "M": 8,
+          "S": 7
+        },
+        "strengths": [
+          "Leads correctly with acreage plus place (2.27 Acres of Elko County), so the buyer knows what and where at a glance",
+          "Cash price and monthly payment are both present and unambiguous, which is exactly what this deal-hunter audience scans for",
+          "\"$1K Under Comps\" is a concrete value anchor rather than a hype word, giving a believable reason to act now",
+          "Zoning clause doubles as an objection killer by telling the buyer the land can legally hold a home or farm"
+        ],
+        "weaknesses": [
+          "The standout is a zoning label, not a picture: \"high desert\" is generic terrain and nothing in the line lets a buyer see themselves on this particular lot",
+          "Four clauses separated by periods read as a stack of fragments; the line does not flow from place to standout to offer in one cold read",
+          "\"Comps\" is investor shorthand that some first-time land buyers on this platform may not parse",
+          "The strongest fear-killer for this audience, no credit check, is absent from the headline despite room in a 100-character cap"
+        ],
+        "suggestions": [
+          "The weakest element is the destination: zoning tells a buyer what is allowed but not why this lot beats the next one, so if the lot has a view, quiet, or a nearby town or landmark worth naming, swap \"high desert\" for that specific image.",
+          "Replace \"Comps\" with a phrase a first-time buyer reads instantly, so the value anchor lands with the whole audience rather than just investors (example: \"$1K Under Area Sales\").",
+          "Since this line sits as a heading above the body, consider joining the clauses with a dash-free connector or comma rhythm so it reads as one sentence instead of four stops.",
+          "If space allows after tightening, fold in \"No Credit Check\" next to the monthly price, because for a terms-first audience that clause removes the biggest hesitation before they read the body."
+        ],
+        "chars": 99,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 6,
+          "R": 7,
+          "E": 8,
+          "A": 10,
+          "M": 9,
+          "S": 9
+        },
+        "strengths": [
+          "Comp section is excellent: eight sold lots, a range, a median, and two recent higher sales make the $1,000 discount specific and believable",
+          "\"All the money in one place\" block is a model of accessibility: cash, monthly, term, total, daily cost, doc fee, and no-credit-check all in one scannable list",
+          "Trust builders are strong: APN for self-verification, 30-day money-back guarantee, warranty deed, and a reply-time promise",
+          "Candid disclosure on access and utilities builds credibility instead of hiding the gap",
+          "Short paragraphs and two bullet blocks read well on mobile"
+        ],
+        "weaknesses": [
+          "The opening vision is generic: home site, garden, solar, and water tank could describe any desert lot, and nothing names a view, sky, quiet, or nearby town that makes this parcel feel specific",
+          "The 98,881 square feet line restates the acreage and spends early space without adding a new benefit",
+          "\"The build comes at payoff\" reads as a restriction on terms buyers; the planning-time framing softens it but a buyer may still stop there",
+          "Access and utilities are unconfirmed, which leaves the most common land objection open; the honesty helps, but the ad offers no path to answering it beyond asking",
+          "Features like zoning are stated with only a light benefit attached; the practical payoff (what a buyer can actually do sooner or cheaper) is thin"
+        ],
+        "suggestions": [
+          "Sharpen the opening with one detail that belongs only to this lot or area, because a generic desert picture blends into every other Elko listing; if the lot has a view, nearby town, or notable quiet, lead with that (example: \"minutes from [town]\").",
+          "If access or a nearby road can be confirmed before posting, state it in the first two lines, since an open access question is the most likely reason a buyer scrolls past despite the price.",
+          "Reframe or move the build-at-payoff rule so it does not land as a barrier mid-ad; say plainly what a terms buyer can do now (visit, camp, plan) before stating what waits for payoff.",
+          "Cut the square-footage restatement and use that space to tie the zoning to a concrete benefit, such as what Agricultural/Residential lets a buyer do without extra permits, if that is accurate."
+        ],
+        "chars": 1452,
+        "pass": false
+      },
+      "biggest_opportunity": "Give the ad one specific, place-bound image in the headline and opening lines (a view, a nearby town, a landmark) so the strong price, comps, and terms are attached to a lot a buyer can actually picture instead of generic high desert.",
+      "pass": false
+    },
+    "land_com": {
+      "platform": "land_com",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/land_com.md",
+      "scored_at": "2026-10-09T06:13:21+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "47cef6f0-7b56-4e13-91ff-8da7e23b5642",
+      "judge_cost_usd": 0.1370892,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 7,
+          "A": 8,
+          "M": 8,
+          "S": 6
+        },
+        "strengths": [
+          "Leads correctly with acreage plus place, so the buyer knows size and location instantly",
+          "\"$1K Under Comps\" is a quantified value anchor that names what it is compared to",
+          "\"$150/mo No Credit Check\" gives a clear monthly number and removes the financing fear in one clause",
+          "Uses nearly the full 75 character cap without wasted words"
+        ],
+        "weaknesses": [
+          "No destination: zoning is a permission, not a picture, so nothing lets a buyer imagine being on this lot",
+          "\"Ag/Res\" is shorthand a cold out-of-state buyer may stumble on in a search wall",
+          "Four comma-separated claims of equal weight read as a spec list, with no single standout leading after the place",
+          "Cash price is absent, so a cash buyer has to click to learn the deal"
+        ],
+        "suggestions": [
+          "The headline sells a zoning code and a discount but no place to stand; if the lot has a view, a mountain backdrop, or proximity to the town of Elko, trade a weaker clause for that concrete picture so the click has a reason beyond price.",
+          "\"Ag/Res\" costs scan speed for a buyer reading cold; if you keep zoning, spell its benefit instead of its abbreviation (example: \"Build and Farm\").",
+          "Pick one standout to sit right after the place and let the offer close the line; right now the value anchor and zoning compete, so decide which one earns the click and give it the lead position.",
+          "If space frees up, consider whether the $5,500 cash figure outsells \"No Credit Check\" for this LandWatch audience, which skews toward cash retirees and investors."
+        ],
+        "chars": 74,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 6,
+          "R": 8,
+          "E": 8,
+          "A": 9,
+          "M": 8,
+          "S": 8
+        },
+        "strengths": [
+          "Pricing is crystal clear: cash, per acre, monthly, term length, total, daily equivalent, and the cost of terms versus cash are all stated",
+          "Comp paragraph is specific and believable: eight same-size sales, a range, a median, and recent 2025 sales above $7,400 create factual urgency without hype",
+          "Zoning is turned into a benefit (\"you are not buying first and asking permission later\")",
+          "Strong trust builders: APN for self-verification, map location on request, 30-day money-back guarantee, warranty deed, 24-hour reply promise",
+          "Honest handling of unconfirmed access and utilities builds credibility with a serious buyer",
+          "Fact bullets and short paragraphs scan well on mobile"
+        ],
+        "weaknesses": [
+          "Destination opening is generic: \"high desert,\" garden, solar, and shop could describe any Nevada lot, with no view, landmark, or distance to Elko to make it this lot",
+          "Access and utilities are the two biggest fears for this buyer profile and both remain open, which will cost calls from buyers who filter on them",
+          "Nothing about water, which is the first practical question for a garden-and-home-site vision in Nevada high desert",
+          "The terms paragraph explaining when the deed records is useful but dense, and slows the read between the comps and the verification section"
+        ],
+        "suggestions": [
+          "The opening paints a lifestyle but not this location; if you know the drive time to Elko, the view, or the surrounding landscape, put that concrete detail in the first sentence so the dream is anchored to this parcel.",
+          "Unconfirmed access and utilities are the largest open objections for Land.com buyers; if you can confirm legal access or the nearest power, even as a distance, add it to the fact list before posting, because honesty alone does not answer the fear.",
+          "The garden and water tank imagery invites a water question you never address; if you know the well or hauling situation, add one line, and if not, fold water into the straight-answer paragraph so it reads as addressed.",
+          "The deed-recording paragraph mixes three ideas; break it into two short lines so the planning-time benefit and the guarantee each land on their own (example: \"Pay cash and the deed records now.\")."
+        ],
+        "chars": 1872,
+        "pass": false
+      },
+      "biggest_opportunity": "The deal math and comps are already sharp, so the largest gain is a concrete, lot-specific picture in both the headline and opening line, plus a direct answer on access or water if you can confirm either.",
+      "pass": false
+    },
+    "landflip": {
+      "platform": "landflip",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/landflip.md",
+      "scored_at": "2026-10-09T06:13:23+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "6c8c395a-adc4-46c1-8c87-a30ca11468cf",
+      "judge_cost_usd": 0.1414532,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 8,
+          "A": 8,
+          "M": 8,
+          "S": 6
+        },
+        "strengths": [
+          "Leads with acreage and place, so the buyer knows what and where in the first few words.",
+          "The value anchor ($1K under median sale) is quantified, which suits Landflip's investor audience.",
+          "The offer is clear in two seconds: $5,500 cash or $150/mo, with No Credit Check killing a financing fear.",
+          "Uses 99 of 100 characters with no filler words."
+        ],
+        "weaknesses": [
+          "The standout is a zoning label (Ag/Res), not a picture. Nothing tells a buyer what being on this lot is like or what they could put there.",
+          "\"Median Sale\" never says median of what, so the comparison is half-anchored. The description says same-size county comps, but the headline doesn't.",
+          "Five chunks of facts joined by commas and a pipe read like a spec line, not a hook. The eye has to sort zoning, location, anchor, and offer all at once.",
+          "Spending characters on both zoning and the value anchor leaves no room for an access or use reassurance, which is the fear this lot can't answer yet."
+        ],
+        "suggestions": [
+          "Turn the zoning label into a use the buyer can picture, since \"Ag/Res\" tells an investor the category but doesn't sell anyone on the lot. If you keep zoning, frame it as what it allows (example: \"Home and Farm Use Zoned\").",
+          "Say what the median measures so the $1K claim holds up on its own in search results. Naming the basis, like same-size county sales, makes the anchor believable instead of sounding like a slogan.",
+          "Cut the chunks down to a clear order (acreage plus place, standout, anchor, offer) and drop words you can spare, such as \"NV\" if the platform already shows the state. Fewer separators means it reads cold in one pass."
+        ],
+        "chars": 99,
+        "pass": false
+      },
+      "description": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 7,
+          "A": 9,
+          "M": 7,
+          "S": 8
+        },
+        "strengths": [
+          "The pricing block is excellent: cash price, price per acre, comp range, median, full terms math, doc fee, and no credit check all show up in bullets near the top.",
+          "The comp-based value case is specific and checkable (eight comps, four closed in 2025, two above $7,400), which builds trust with a land-savvy investor audience.",
+          "Inviting buyers to verify the APN and the comps is a strong trust signal.",
+          "Being honest about unconfirmed access and utilities, plus the 30-day money-back guarantee, handles the fear of buying sight unseen without overclaiming.",
+          "Short paragraphs and white space make it easy to read on mobile."
+        ],
+        "weaknesses": [
+          "The opening image is confusing. It reads as if a home site, garden, solar, and water tank are already on the lot, and then turns into a pitch about \"your retail buyer.\" An end user doesn't know if they're the audience, and an investor doesn't know what is actually on the ground.",
+          "The copy keeps switching between talking to a flipper (resale, end buyer, spread) and a builder (visit, line up your build). Neither audience gets a clean story, and the destination vision gets lost.",
+          "Access and utilities are the two biggest objections, and both are left open. Honesty helps, but the buyer gets no practical path forward, like nearest road type, distance to town, or how to check access.",
+          "\"The build comes at payoff, when the warranty deed records\" is a real restriction, but it's tucked at the end in passive wording. It could read as a surprise rather than a plain term.",
+          "The urgency is mostly the value spread. There's little sense of why this kind of parcel or price is getting scarce."
+        ],
+        "suggestions": [
+          "Rework the opening so it's clear what's real today and what's possible. Right now a buyer can't tell if the garden, solar, and tank exist, and that confusion costs trust in the first two lines. Lead with what the zoning lets the buyer do, and state plainly that the lot is raw if it is.",
+          "Pick one main reader, investor or end user, and write the body to them, giving the other one a single line. Mixed signals weaken both the resale case and the lifestyle picture.",
+          "Give the access and utilities paragraph a next step, not just a disclaimer. If you can, add the nearest road or town distance, or tell the buyer exactly which county office or map to check, so the open question feels manageable.",
+          "State the no-build-until-payoff term plainly, next to the terms bullets. Buyers who find a restriction late feel misled, and buyers who see it early just plan around it.",
+          "Back the urgency with a fact about supply if you have one, such as how few same-size parcels are listed at this price. As written, the only reason to act now is the spread."
+        ],
+        "chars": 1433,
+        "pass": false
+      },
+      "biggest_opportunity": "Make the opening say plainly what is on the lot today and who the ad is talking to, because the pricing and comps are already strong and a muddled first paragraph is what loses the reader before they reach them.",
+      "pass": false
+    },
+    "landhub": {
+      "platform": "landhub",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/landhub.md",
+      "scored_at": "2026-10-09T06:13:23+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "a9fd5321-762e-4dfc-b94f-c2b9937cad3e",
+      "judge_cost_usd": 0.1386172,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 6,
+          "R": 8,
+          "E": 7,
+          "A": 8,
+          "M": 8,
+          "S": 7
+        },
+        "strengths": [
+          "Leads with acreage plus place, so a buyer can sort it instantly",
+          "\"Zoned for a Home or Farm\" tells the buyer what they can use it for, not just a label",
+          "The value anchor against recent sales gives a real, checkable reason to click now",
+          "Cash price and monthly payment are both visible, each with a clear unit"
+        ],
+        "weaknesses": [
+          "The standout is about zoning permission, not a place, so a buyer has nothing to picture in Elko County",
+          "\"$1K Under Recent Sales\" leaves out what it is compared to (the median), so it reads a bit loose",
+          "Four comma-separated clauses with title-case words make the back half dense to scan",
+          "No short clause on financing reassurance even though no credit check is a strong objection killer"
+        ],
+        "suggestions": [
+          "The headline has no picture in it: zoning tells the buyer what is allowed but not why this lot beats the next one in Elko County. If the lot has a visual or locational standout (views, distance to a named town), swap it in for part of the zoning clause.",
+          "Say what the $1K is measured against so the anchor reads as a fact and not a sales line; example: \"$1K Under Area Median\".",
+          "Tighten the order to lead, standout, offer so the price and terms land together at the end instead of being split by the comp clause.",
+          "If space opens up after tightening, a short financing clause such as no credit check would remove the biggest fear terms buyers have before they click."
+        ],
+        "chars": 94,
+        "pass": false
+      },
+      "description": {
+        "score": 7,
+        "categories": {
+          "D": 6,
+          "R": 7,
+          "E": 6,
+          "A": 9,
+          "M": 8,
+          "S": 8
+        },
+        "strengths": [
+          "Pricing is very clear: cash, per-acre, monthly, daily equivalent, total cost, and doc fee all spelled out",
+          "The comp paragraph is specific and believable (eight sales, range, median, two 2025 sales over $7,400), which makes the urgency factual",
+          "Being upfront that access and utilities are unconfirmed builds trust, and the APN makes it easy for buyers to check things themselves",
+          "The 30-day money-back guarantee, no credit check, and no prepayment penalty answer the affordability and sight-unseen fears",
+          "Short blocks and bullets make it easy to read on a phone"
+        ],
+        "weaknesses": [
+          "The opening could describe any high-desert parcel: no nearby town, view, terrain, or drive time that belongs to this lot",
+          "Access and utilities are left open, and those are the top two fears for a rural buyer; the honesty helps, but the objection is still unanswered",
+          "No GPS coordinates or directions, so the buyer does not know how to go and see the lot",
+          "\"The build comes at payoff\" reads as a restriction placed in the middle of a benefit paragraph and may scare off terms buyers",
+          "No annual property tax figure, which is a cheap reassurance that land buyers look for"
+        ],
+        "suggestions": [
+          "The opening lists generic setup items but nothing that places the buyer on this lot, which weakens the emotional hook. Add one concrete local detail you can confirm, such as the nearest town and drive time or the view, to the first sentence.",
+          "Access is the biggest open objection, and leaving it as \"ask me\" will lose buyers who skim. If you can confirm any road, easement, or recorded access before posting, put it in the first lines; if not, say how the buyer can check it, the same way you did for zoning.",
+          "Buyers who cannot find the lot do not call. If you have GPS coordinates or a map pin, list them in the Verify block so buyers can walk the property themselves.",
+          "The no-build-until-payoff term is put as a benefit but reads like a catch, and terms buyers may stop reading there. State the rule plainly in the Pricing block and keep the planning-time framing as the reason behind it.",
+          "If you know the annual property tax, add it to the Pricing bullets, because a low number makes ongoing ownership feel affordable; example: \"Taxes about $__ a year\"."
+        ],
+        "chars": 1396,
+        "pass": false
+      },
+      "biggest_opportunity": "The pricing and comps already do the selling, so the biggest gain is answering access and giving the buyer one concrete local detail about the lot, so it stops feeling like a generic high-desert parcel.",
+      "pass": false
+    },
+    "land_listings": {
+      "platform": "land_listings",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/land_listings.md",
+      "scored_at": "2026-10-09T06:13:20+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "ae73c8dc-84f0-4739-921b-95f7db0811f4",
+      "judge_cost_usd": 0.1390052,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 3,
+          "R": 7,
+          "E": 7,
+          "A": 7,
+          "M": 8,
+          "S": 6
+        },
+        "strengths": [
+          "Leads correctly with acreage plus place, which matches how comparison shoppers on this site filter.",
+          "The value anchor is real and quantified ($1,000 under a same-size median), a credible reason to click instead of hype.",
+          "Cash price and monthly terms both appear, so the deal reads at a glance.",
+          "'No Credit Check' answers the most common financing fear in the space available."
+        ],
+        "weaknesses": [
+          "Nothing in it lets a buyer picture being on the land; the standout is purely a price comparison, so it reads like a spreadsheet row.",
+          "'Same-Size Median' is compressed shorthand: it does not say median of what (sold lots), so a cold reader has to work out the comparison.",
+          "Five comma-separated clauses at 99 of 100 characters make it dense; the price lands after the comparison, so the order is lead, anchor, price instead of lead, price, anchor.",
+          "The comparison works only if the buyer believes it; without the word 'sold' or 'sales' it can read as a marketing claim."
+        ],
+        "suggestions": [
+          "Name what the median measures so the anchor reads as evidence, not a claim; a buyer trusts 'sales' more than 'median' alone (example: 'Under Sold-Lot Median').",
+          "Reorder so the price follows the place and the comparison qualifies it, which lets a scanning buyer read the deal first and the reason second.",
+          "If space can be freed by tightening the comparison wording, spend a few characters on one concrete lifestyle or use cue that the description already supports, such as the Agricultural/Residential zoning, so the headline offers more than a discount.",
+          "Trim punctuation density; at this length every comma is a stumble on mobile, so cut the clause that adds the least once the comparison is clarified."
+        ],
+        "chars": 99,
+        "pass": false
+      },
+      "description": {
+        "score": 7,
+        "categories": {
+          "D": 6,
+          "R": 7,
+          "E": 6,
+          "A": 8,
+          "M": 8,
+          "S": 8
+        },
+        "strengths": [
+          "Opens on a picture of life on the lot (home site, garden, solar, water tank) before the facts, as the framework asks.",
+          "The fact block is clean, one fact per line, and survives plain-text posting on this platform.",
+          "Pricing is unusually clear: cash, per-acre, monthly, term length, total, and doc fee all stated with units.",
+          "The comp data is specific and believable (eight sales, a range, four in 2025, two above $7,400), which makes urgency factual instead of hype.",
+          "Zoning is tied to a practical benefit (no rezoning, no wait), and the 30-day guarantee plus no credit check build trust early.",
+          "The candid access and utilities paragraph protects credibility."
+        ],
+        "weaknesses": [
+          "Legal access, the biggest rural land objection, is openly unconfirmed; for a buyer this is a reason to scroll on, and the guarantee only partly offsets it.",
+          "The terms paragraph says the build comes at payoff, which tells a terms buyer they cannot use the land for up to 45 months, undercutting the opening vision.",
+          "'Map pin on request' adds a step before a buyer can even look at the lot; most competing listings give coordinates outright.",
+          "No down payment is stated, so a terms buyer cannot tell what it costs to start.",
+          "The destination opening is generic high desert imagery; nothing in it is specific to this parcel or its surroundings, such as views, nearby town, or distance to services."
+        ],
+        "suggestions": [
+          "Confirm legal access before posting if at all possible, and if confirmed, say so in the first two lines; an unknown on access costs more clicks to calls than any other gap in this ad.",
+          "Reframe the terms paragraph around what a buyer can do during the payment period, if camping, visiting, or site prep is allowed, rather than leading with what has to wait; the current wording reads as a restriction.",
+          "If coordinates can be shared, put them in the fact block instead of 'map pin on request', so a buyer can check the lot on a satellite map without contacting you first.",
+          "State the down payment explicitly, even if it is only the doc fee, so the cost to start is one number a buyer can find in five seconds (example: 'Start for $299').",
+          "Add one concrete, parcel-specific detail to the opening if one exists, such as distance to the nearest town or what the view looks like, so the vision belongs to this lot and not to any Nevada acreage."
+        ],
+        "chars": 1431,
+        "pass": false
+      },
+      "biggest_opportunity": "Close the access gap: confirming and stating legal access early, together with reframing the terms period as usable time rather than waiting time, would do more for this ad than any wording change to the already strong price and comp story.",
+      "pass": false
+    },
+    "landmodo": {
+      "platform": "landmodo",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1789343722480-fd524b/landmodo.md",
+      "scored_at": "2026-10-09T06:13:21+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "2608f6b6-d16b-4f34-9275-a06658044672",
+      "judge_cost_usd": 0.13980120000000001,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 6,
+          "E": 7,
+          "A": 8,
+          "M": 4,
+          "S": 7
+        },
+        "strengths": [
+          "Lead is clean: acreage plus place in the first 15 characters, so a buyer knows what and where at a glance.",
+          "The offer is compressed to its sharpest number ($150/mo) with a units label, which fits the Landmodo buyer's terms-first habits.",
+          "\"No Credit\" removes the biggest financing fear for this marketplace's entry-level audience.",
+          "Uses 59 of 60 characters without dense shorthand beyond the zoning label."
+        ],
+        "weaknesses": [
+          "The standout is a zoning label, not a picture. \"Ag/Residential Zoned\" tells a buyer what is allowed but gives them nothing to imagine, and it reads like a dozen other Nevada listings.",
+          "\"Ag/Residential\" is slightly clerical for a first-time buyer; the benefit (you can put a home and a garden here) is left for the buyer to work out.",
+          "No reason to act now, and no hint of the below-median price that the description proves.",
+          "\"No Credit\" on its own is slightly ambiguous at the end of the line; \"No Credit Check\" is the familiar phrase."
+        ],
+        "suggestions": [
+          "Turn the zoning label into the use it permits, because a buyer clicks on \"home and garden allowed\" faster than on a zoning code; for example \"Home + Garden OK\" in place of \"Ag/Residential Zoned\".",
+          "If space can be freed by trimming \"Zoned\" or the comma, finish the credit clause as \"No Credit Check\" so the reassurance reads cleanly instead of hanging.",
+          "If any single standout fact is stronger than zoning (for example a view, a nearby town, or a road), test it in the standout slot; the zoning benefit can move to the description's first line, where it already sits."
+        ],
+        "chars": 59,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 8,
+          "E": 8,
+          "A": 9,
+          "M": 8,
+          "S": 8
+        },
+        "strengths": [
+          "The deal block is excellent: monthly payment, term, doc fee, no credit check, no prepayment penalty, and cash price, all exact and bulleted.",
+          "The financing cost is spelled out plainly ($6,750 total, $1,250 over cash), which builds a lot of trust with first-time buyers.",
+          "The comp paragraph gives believable, fact-based urgency: eight sold lots, a range, a median, and a clear $1,000 discount.",
+          "The \"Verify it yourself\" block with the APN, the assessor, and a map pin on request removes the trust and sight-unseen fears early.",
+          "The honest line on access and utilities, backed by the 30-day money-back guarantee, reads as credible rather than evasive.",
+          "Tying zoning to concrete uses (home site, garden, solar, water tank, shop) links the feature to the benefit."
+        ],
+        "weaknesses": [
+          "\"The build comes at payoff\" reads as a restriction that you can't build for 45 months, and it sits late in the copy where it can sour a buyer who was ready to call. That cools the destination vision the opening set up.",
+          "Access and utilities are unconfirmed, which leaves the two biggest land objections open. The honesty helps, but there is no detail on what the buyer can find out or how quickly.",
+          "The opening vision is functional (solar, tank, shop) more than sensory. Nothing about the Elko high desert itself (sky, quiet, distance to town) helps the buyer feel the place.",
+          "\"98,881 square feet\" in the first sentence is a dry number that interrupts the picture the sentence is trying to paint."
+        ],
+        "suggestions": [
+          "Reframe or shorten the payoff paragraph so the planning period sounds like a benefit and the build restriction doesn't sound like the headline fact. A buyer who reads \"you can't build yet\" last may leave on that note.",
+          "If the lot has any confirmed fact about access (a road name, distance to pavement, legal frontage), add it to the access paragraph, because one concrete fact reassures far more than \"ask me\".",
+          "Add one sensory or location detail about this part of Elko County to the opening, if you have it, such as distance to the town of Elko or the view, so the buyer pictures being there and not just a site plan; for example \"20 minutes to groceries\" if that is true.",
+          "Move the square footage out of the opening sentence, or drop it, so the first line stays on the lifestyle and the specs stay in the verify block."
+        ],
+        "chars": 1469,
+        "pass": false
+      },
+      "biggest_opportunity": "The description already proves the lot is $1,000 under the local median and spells out home and garden use, but the headline only says \\\"Ag/Residential Zoned\\\". Changing that standout to the concrete use it permits would earn more clicks, and softening the late \\\"build at payoff\\\" line would keep the buyers who do click.",
+      "pass": false
+    }
+  },
+  "errors": [],
+  "pass": false,
+  "failing": [
+    "ebay",
+    "land_century",
+    "land_com",
+    "landflip",
+    "landhub",
+    "land_listings",
+    "landmodo"
+  ]
+}

@@ -51,8 +51,8 @@ Header `SPECS`. One fact per line from metadata and photos: Brand, Model, Type, 
 ### SHIPPING AND PICKUP (REQUIRED)
 
 Header `SHIPPING AND PICKUP`. The line that matches the task's `shipping` field, taken from `seller-terms.md`:
-- Buyer pays calculated shipping: "Ships from Salt Lake City, Utah. Shipping is calculated at checkout from the package size and weight. Ships within 2 business days of payment."
-- Free shipping: "Free shipping from Salt Lake City, Utah. Ships within 2 business days of payment."
+- Buyer pays calculated shipping: "Ships from Ogden, Utah. Shipping is calculated at checkout from the package size and weight. Ships within 2 business days of payment."
+- Free shipping: "Free shipping from Ogden, Utah. Ships within 2 business days of payment."
 - Local pickup only: "Local pickup only in the <pickup_area> area. Not shipped."
 If `local_pickup` is true on a shipped listing, add "Local pickup in the <pickup_area> area is welcome too; choose it at checkout." Never a street address.
 
@@ -97,7 +97,7 @@ Plain text, phone-screen shape, within 2000 characters.
 5. A short list headed `Included:` from `included`.
 6. A short list headed `Specs:` (dimensions, colour, material, power).
 7. Payment and pickup line from seller-terms: "Cash, Venmo or Zelle at pickup. No holds without payment. Inspect it before you pay."
-8. Close: "Message me on Marketplace, or call or text 385-462-6366. Daniel." (phone allowed here; drop it only if the operator's `must_include` says to).
+8. Close: "Message me on Marketplace. Daniel." (never the phone number; scam calls, 2026-11-10)
 
 No financing words, no "DM for price", no emoji walls, no external links. `must_include` goes in verbatim where it reads naturally, usually after the Specs list.
 
@@ -110,7 +110,7 @@ Same shape as Facebook with Utah local cues, within 2000 characters.
 3. Line 3: "Pickup in <pickup_area>. Cash or Venmo at pickup, no holds without payment."
 4. `Condition:`, `Included:`, `Specs:` lists as on Facebook.
 5. "Reasonable offers considered." only when `accept_offers` is true.
-6. Close: "Call or text 385-462-6366 or message through KSL. Daniel."
+6. Close: "Message me through KSL. Daniel." (never the phone number on KSL; scam calls, 2026-11-10)
 
 ## Worked example 1: Marsail modular sectional
 
@@ -181,7 +181,7 @@ Bring a truck or SUV, the modules are bulky.
 
 Cash, Venmo or Zelle at pickup. No holds without payment. Inspect it before you pay. Open to offers.
 
-Message me on Marketplace, or call or text 385-462-6366. Daniel.
+Message me on Marketplace. Daniel.
 
 ### KSL Classifieds (ksl)
 
@@ -207,7 +207,7 @@ Specs:
 
 Bring a truck or SUV, the modules are bulky. Reasonable offers considered.
 
-Call or text 385-462-6366 or message through KSL. Daniel.
+Message me through KSL. Daniel.
 
 ## Worked example 2: Nespresso Creatista Plus
 
@@ -276,7 +276,7 @@ Specs:
 
 Cash, Venmo or Zelle at pickup. No holds without payment. Plug it in and see it run before you pay.
 
-Message me on Marketplace, or call or text 385-462-6366. Daniel.
+Message me on Marketplace. Daniel.
 
 ### KSL Classifieds (ksl)
 
@@ -302,4 +302,4 @@ Specs:
 
 Plug it in and see it run before you pay.
 
-Call or text 385-462-6366 or message through KSL. Daniel.
+Message me through KSL. Daniel.

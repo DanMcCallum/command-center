@@ -1,7 +1,7 @@
 ---
 type: long-form-template
 platform: ebay
-status: v1, 2026-09-07
+status: v1.1, 2026-10-19 (above-the-fold block A0, worked example in A2, FINANCED title rule)
 source_structure: eBay items 206391295800 (sold, cash no-reserve), 205086753982 (live, cash no-reserve), 366601359584 (live, 0% land contract). Structure only; no wording is reused.
 ---
 
@@ -22,13 +22,32 @@ This is the skeleton `generate-ad` follows for `format: "long-form"` platforms. 
 
 ---
 
+## A0. ABOVE THE FOLD: WHAT A BIDDER SEES WITHOUT OPENING THE DESCRIPTION (REQUIRED on FINANCED listings)
+
+Added 2026-10-19 after four down-payment auctions closed at $0.01 to $20.50 and every winner but one said they did not know the bid was a down payment. The description is behind a "See full description" tap in the eBay app and a collapsed box on desktop, so a bidder who does not open it sees only the title, the gallery photos, the current bid, and the item specifics. On a FINANCED listing all four of those must carry the mechanic:
+
+- **Title:** says the bid is the down payment and names the fixed price and the monthly (see the title rules at the bottom). Never `BUY FOR $X`, which reads as the price of the lot next to a $0.01 current bid.
+- **First gallery photo:** a plain terms card, not the parcel map. Generate it with `knowledge-base/ebay/make-terms-card.py` (price, fee, monthly, term, acreage/town) into `outputs/<task>/ebay-terms-card.png` and upload it as photo 1. The parcel map becomes photo 2.
+- **Item specifics:** add a custom specific `Financing` with a value such as `Your bid is the down payment. $1,500 price, $249 doc fee, about $75/mo x 24` so it shows in the specifics table above the description.
+- **First lines of the description:** the A2 block opens with the worked example below, before the payment-method warning.
+
 ## A. BANNER (REQUIRED)
 
 Two to four short caps lines that name the area and the promise. Pattern: a claim about the kind of buying this is, then "INVEST IN <STATE>", then the subdivision or town name in quotes if it has one. Source: metadata location, area sheet.
 
 ## A2. BEFORE YOU BID (REQUIRED, always, regardless of seller-terms)
 
-Header `BEFORE YOU BID`, placed immediately after the banner so it is the first thing a reader hits, not buried mid-listing. This block always carries the payment-method warning, caps-stacked (2+ consecutive ALL-CAPS lines) so the renderer gives it the red emphasis treatment instead of plain body text:
+Header `BEFORE YOU BID`, placed immediately after the banner so it is the first thing a reader hits, not buried mid-listing.
+
+FINANCED form only: the block opens with a caps-stacked worked example so the mechanic is the first thing on the page, using a $1 closing bid and the real fee and monthly from metadata and seller-terms:
+
+```
+YOU ARE BIDDING ON THE DOWN PAYMENT, NOT THE PRICE OF THE LOT
+THE PRICE IS $1,500. IF THIS AUCTION ENDS AT $1, YOU PAY $250 NOW ($1 BID + $249 DOCUMENT FEE), THEN ABOUT $75 A MONTH FOR 24 MONTHS
+IF YOU WANT THE LOT FOR $1 TOTAL, THIS IS NOT THAT. PLEASE DO NOT BID.
+```
+
+The $1 example is the one place a dollar down payment may appear in the listing, and it must be labeled as an example of a closing bid, never as the down payment itself. Then the block always carries the payment-method warning, caps-stacked (2+ consecutive ALL-CAPS lines) so the renderer gives it the red emphasis treatment instead of plain body text:
 
 ```
 EBAY NO LONGER ACCEPTS PAYMENTS FOR REAL ESTATE (THIS IS AN EBAY RULE, NOT OURS)
@@ -62,7 +81,7 @@ Header `PLEASE READ THE ENTIRE LISTING BEFORE YOU BUY`. Say plainly that the lis
 
 CASH form, header `NO RESERVE` or `CASH PRICE` as applicable: the winning bid or listed price plus the document fee is the whole cost; no other fees; payment due within the seller-terms window; no financing on this listing (and one sentence offering to talk if they need terms on another lot, if we have others).
 
-FINANCED form, header `THIS IS A LAND CONTRACT LISTING`: since seller-terms keeps the format a no-reserve auction, the winning bid becomes the down payment, not the price of the lot. Lead with a caps line `YOU ARE BIDDING ON THE DOWN PAYMENT ONLY`, then one sentence stating the fixed sales price the bidder is assuming, that the down payment and document fee are deducted from that total, and the resulting monthly plan (term length, approximate dollars per month, drawn from metadata). Do not state a fixed down-payment dollar amount anywhere in the listing; it is whatever the auction closes at. Then a `PAYMENT PLAN OPTIONS` list (one line per term length available), then only the caps lines seller-terms confirms among `NO PREPAYMENT PENALTY`, `NO CREDIT CHECK`, `NO QUALIFYING`, `NO INTEREST`. Then the payment deadline (paid within the seller-terms window of the listing ending) and a pointer to payment options at the end.
+FINANCED form, header `THIS IS A LAND CONTRACT LISTING`: since seller-terms keeps the format a no-reserve auction, the winning bid becomes the down payment, not the price of the lot. Lead with a caps line `YOU ARE BIDDING ON THE DOWN PAYMENT ONLY`, then one sentence stating the fixed sales price the bidder is assuming, that the down payment and document fee are deducted from that total, and the resulting monthly plan (term length, approximate dollars per month, drawn from metadata). Do not state a fixed down-payment dollar amount anywhere in the listing (the A2 worked example at a $1 closing bid is the one labeled exception); it is whatever the auction closes at. Then a `PAYMENT PLAN OPTIONS` list (one line per term length available), then only the caps lines seller-terms confirms among `NO PREPAYMENT PENALTY`, `NO CREDIT CHECK`, `NO QUALIFYING`, `NO INTEREST`. Then the payment deadline (paid within the seller-terms window of the listing ending) and a pointer to payment options at the end.
 
 Both forms end with the four assurance lines, each on its own line, only those that are true per seller-terms and metadata: `NO RECORDING FEES`, `NO TRANSFER TAX`, `TAXES ARE PAID CURRENT`, `NO HIDDEN FEES`.
 
@@ -158,3 +177,4 @@ Handled by Step 3 headline craft with `headline_max: 80`. Extra rules for this p
 - Order: acreage + state (or town) first, standout second, terms last (`CASH - NO RESERVE`, `0% FINANCING`, `$395 DOWN`).
 - A buyer here does not know what BLM means: write `PUBLIC LAND` or `FEDERAL LAND`.
 - Land between 72 and 80 characters.
+- FINANCED form: the terms slot must say the bid is the down payment and give the fixed price and the monthly, for example `YOU BID THE DOWN PAYMENT - $1500 PRICE - $75/MO`. Never `BUY FOR $X` or a bare price, which next to a $0.01 current bid reads as "get a $1,500 lot for pennies." The location standout gives way to the terms if the 80 characters run out; the title is the one line every bidder reads.

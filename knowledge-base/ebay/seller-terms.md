@@ -34,8 +34,10 @@ Operator-maintained. `generate-ad` reads this file for the eBay template's terms
 
 ## Payment methods
 
-- eBay no longer accepts payments for real estate listings (eBay rule, not ours). This closed off the card/check/ACH/wire rail run through GeekPay; do not offer that processor again.
-- Accepted, sent directly to us rather than through eBay: Zelle, PayPal, Venmo, Cash App, wire transfer, ACH bank transfer
+- eBay no longer accepts payments for real estate listings (eBay rule, not ours). Buyers will hit a dead end or an error on eBay's "pay now" page; tell them to ignore it and that we handle payment separately.
+- Primary rail: GeekPay.io. We email the buyer a payment form (with the contract) for the down payment and doc fee, and monthly payments run through the same place. Operator-confirmed 2026-10-05; an earlier note here saying the GeekPay rail was closed was wrong.
+- ACH is always handled through GeekPay, processed by Actum. Never collect ACH details any other way.
+- Also accepted if the buyer prefers, sent directly to us: Zelle, PayPal, Venmo, Cash App, wire transfer
 - Not accepted: cards, checks, money order
 - Bidders without access to one of the accepted methods should not bid; the BEFORE YOU BID block states this plainly and up top so it is read before anyone bids, not after they win.
 

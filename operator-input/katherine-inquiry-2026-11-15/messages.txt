@@ -1,0 +1,32 @@
+# Facebook Marketplace inquiry, 2026-11-15: Katherine, 2.27 acres near Montello NV (APN 011-108-042, Poplar Flats / Homestead Corner)
+
+Listing: https://www.facebook.com/marketplace/item/897478979657979/ ("Escape the City - 2.27 Acres in Montello, Nevada for Only $160/month!", listed about 40 weeks ago, location shown as Salt Lake City). Thread 1188433726843216 in the Messenger Marketplace folder.
+
+The live Facebook ad still carries the old terms: $1 down, $160 a month for 60 months ($9,601 total). The current published terms for this lot are $5,500 cash or $250 down and $150 a month for 45 months. Daniel chose to quote the ad's terms only for this reply (asked 2026-11-15).
+
+RECEIVED (Katherine, about 2 hours before the reply): "Hi, is this available?"
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Reply to Katherine about the 2.27 acre property on FB messenger"), confirmed in-thread at 12:16 AM browser clock:
+
+Hi Katherine, yes, the 2.27 acres near Montello is still available. Quick facts so you have them in hand: it is in Elko County, Nevada, parcel 011-108-042, flat to rolling sagebrush ground at about 5,577 feet with mountain views, legal access on a dirt road, off-grid (no power to the lot), zoned Agricultural/Residential, no HOA, and taxes about $29 a year. Public land is close by for hunting, ATVs and camping. The terms are just as listed: $1 down and $160 a month for 60 months, plus a one-time $249 doc fee for the deed and recording, no credit check. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday? If a call is easier, text or call me at 385-462-6366.
+
+Next: if she answers, follow-up facts are in draft-message-katherine.txt (its Version A and B quote the current terms, not the ad's, so do not paste them as written). Open point for Daniel: the Facebook ad and the other platforms now quote different terms for the same lot.
+
+RECEIVED (Katherine, 2026-11-18, after the price-correction note): a reply; text not pasted. Daniel asked for the coordinates again and that she is welcome to go there any time.
+
+DRAFT 2026-11-18, for Daniel to paste (no Claude in Chrome in this session). No terms repeated; the corrected terms ($5,500 cash or $1 down and $150 a month for 45 months) are already the latest message in her thread.
+
+Hi Katherine, here are the coordinates again: 41.20675, -114.2954. Same spot as a map pin you can tap and navigate to: https://www.google.com/maps/place/41.20675,-114.2954 . It is open ground with no gate and nobody to check in with, so you are welcome to drive out and walk it any time that suits you. The lot lines over the terrain are here if you want to see where the corners sit before you go: https://parcelview.com/embed/20ead15e044d75f5e02a7c6c75ad72b0/ . Let me know how it looks once you have been out there.
+
+The draft above was not sent as written. Thread as read 2026-11-19 (browser clock):
+
+RECEIVED Sun 3:11 PM: "Awesome ! Do you have more pictures of the area ?"
+SENT Sun 5:58 PM (Daniel): the ParcelView listing link, then the 3D viewer link.
+SENT Wed 8:00 PM: the price correction ($5,500 cash, or $1 down and $150 a month for 45 months, $6,751 total, plus the $249 doc fee).
+RECEIVED Wed 10:09 PM: "Oh not problem ! Can I see the place first ?"
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Reply to Katherine's latest reply"), confirmed in-thread at 12:27 AM browser clock, 2026-11-19:
+
+Yes, absolutely, please do go see it first. Here are the coordinates again: 41.20675, -114.2954. Same spot as a map pin you can tap and navigate to: https://www.google.com/maps/place/41.20675,-114.2954 . It is open ground with no gate and nobody to check in with, so you are welcome to drive out and walk it any time that suits you. The 3D viewer I sent shows the lot lines over the terrain, which helps to see where the corners sit before you go. Let me know how it looks once you have been out there.
+
+Next: wait for her visit report; terms on the table are the corrected ones.

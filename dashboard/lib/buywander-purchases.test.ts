@@ -56,8 +56,31 @@ test('findLot searches newest run first and returns null for unknown ids', async
   assert.equal(await mod.findLot('nope'), null);
 });
 
+test('recordPurchase refuses a lot with neither an order id nor a confirmation', async () => {
+  await assert.rejects(mod.recordPurchase({ auction_id: 'a1', paid_usd: 42, notes: 'assumed won' }), mod.PurchaseNotConfirmedError);
+  await assert.rejects(mod.recordPurchase({ auction_id: 'a1', order_id: 'not-an-order' }), mod.PurchaseNotConfirmedError);
+  assert.equal(await mod.getPurchase('a1'), null);
+  const byOrder = await mod.recordPurchase({ auction_id: 'a1', order_id: '08DF3E0A-23F4-E374-0A58-A9FEAC020000' });
+  assert.equal(byOrder.order_id, '08df3e0a-23f4-e374-0a58-a9feac020000');
+  assert.equal(byOrder.confirmed, false);
+  assert.equal(mod.isConfirmedPurchase(byOrder), true);
+  const byClick = await mod.recordPurchase({ auction_id: 'b1', confirmed: true });
+  assert.equal(byClick.order_id, null);
+  assert.equal(mod.isConfirmedPurchase(byClick), true);
+  assert.equal(mod.isConfirmedPurchase({ order_id: null, confirmed: false }), false);
+  assert.equal(mod.isConfirmedPurchase({}), false);
+});
+
+test('updatePurchase stores a valid order id and clears an invalid one', async () => {
+  await mod.recordPurchase({ auction_id: 'a1', confirmed: true });
+  const set = await mod.updatePurchase('a1', { order_id: '08df3edc-6d5e-3cde-0a58-a9feac020000' });
+  assert.equal(set?.order_id, '08df3edc-6d5e-3cde-0a58-a9feac020000');
+  const cleared = await mod.updatePurchase('a1', { order_id: 'garbage' });
+  assert.equal(cleared?.order_id, null);
+});
+
 test('recordPurchase copies lot fields and stores newest first', async () => {
-  const p = await mod.recordPurchase({ auction_id: 'a1', paid_usd: 42, notes: 'won on the phone' });
+  const p = await mod.recordPurchase({ auction_id: 'a1', paid_usd: 42, notes: 'won on the phone', confirmed: true });
   assert.equal(p.auction_id, 'a1');
   assert.equal(p.run_id, 'run-new');
   assert.equal(p.paid_usd, 42);
@@ -73,7 +96,7 @@ test('recordPurchase copies lot fields and stores newest first', async () => {
   assert.equal(p.task_id, null);
   assert.ok(!Number.isNaN(Date.parse(p.purchased_at)));
 
-  const second = await mod.recordPurchase({ auction_id: 'b1' });
+  const second = await mod.recordPurchase({ auction_id: 'b1', confirmed: true });
   assert.equal(second.bwsku, null);
   assert.equal(second.paid_usd, null);
   assert.equal(second.notes, '');
@@ -84,19 +107,19 @@ test('recordPurchase copies lot fields and stores newest first', async () => {
 });
 
 test('recordPurchase is idempotent', async () => {
-  const first = await mod.recordPurchase({ auction_id: 'a1', paid_usd: 10 });
-  const again = await mod.recordPurchase({ auction_id: 'a1', paid_usd: 999, notes: 'changed' });
+  const first = await mod.recordPurchase({ auction_id: 'a1', paid_usd: 10, confirmed: true });
+  const again = await mod.recordPurchase({ auction_id: 'a1', paid_usd: 999, notes: 'changed', confirmed: true });
   assert.deepEqual(again, first);
   assert.equal((await mod.getPurchases()).length, 1);
 });
 
 test('recordPurchase throws LotNotFoundError for an id in no run', async () => {
-  await assert.rejects(mod.recordPurchase({ auction_id: 'missing' }), mod.LotNotFoundError);
+  await assert.rejects(mod.recordPurchase({ auction_id: 'missing', confirmed: true }), mod.LotNotFoundError);
   assert.equal((await mod.getPurchases()).length, 0);
 });
 
 test('updatePurchase patches only paid_usd, notes and task_id', async () => {
-  await mod.recordPurchase({ auction_id: 'a1' });
+  await mod.recordPurchase({ auction_id: 'a1', confirmed: true });
   const updated = await mod.updatePurchase('a1', { paid_usd: 55, task_id: 'task-1', notes: 'n' });
   assert.equal(updated?.paid_usd, 55);
   assert.equal(updated?.task_id, 'task-1');
@@ -110,8 +133,8 @@ test('updatePurchase patches only paid_usd, notes and task_id', async () => {
 });
 
 test('deletePurchase removes the record and reports a missing one', async () => {
-  await mod.recordPurchase({ auction_id: 'a1' });
-  await mod.recordPurchase({ auction_id: 'b1' });
+  await mod.recordPurchase({ auction_id: 'a1', confirmed: true });
+  await mod.recordPurchase({ auction_id: 'b1', confirmed: true });
   assert.equal(await mod.deletePurchase('a1'), true);
   assert.deepEqual((await mod.getPurchases()).map(x => x.auction_id), ['b1']);
   assert.equal(await mod.deletePurchase('a1'), false);
@@ -119,9 +142,9 @@ test('deletePurchase removes the record and reports a missing one', async () => 
 
 test('concurrent records serialize without losing writes', async () => {
   await Promise.all([
-    mod.recordPurchase({ auction_id: 'a1' }),
-    mod.recordPurchase({ auction_id: 'b1' }),
-    mod.recordPurchase({ auction_id: 'shared' }),
+    mod.recordPurchase({ auction_id: 'a1', confirmed: true }),
+    mod.recordPurchase({ auction_id: 'b1', confirmed: true }),
+    mod.recordPurchase({ auction_id: 'shared', confirmed: true }),
   ]);
   assert.equal((await mod.getPurchases()).length, 3);
 });

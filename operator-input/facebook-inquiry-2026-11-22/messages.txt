@@ -1,0 +1,103 @@
+# Facebook Marketplace inquiry, 2026-11-22: Phillip, 2.27 acres near Montello NV (APN 011-108-042, Poplar Flats / Homestead Corner)
+
+Listing: https://www.facebook.com/marketplace/item/897478979657979/ (thread title still reads "Escape the City - 2.27 Acres in Montello, Nevada for Only $160/month!"). Thread 2093073428009716 in the Messenger Marketplace folder. Phillip started the chat.
+
+RECEIVED (Phillip, 9:39 PM browser clock): Ok you got me! How does 1 dollar down and 160 a month get me 2 and 1/4 acres? Help me make sense of this please. Thank you
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Reply to phillip on fb messenger"), shown as Sent in-thread with the Google Maps pin preview, sent once. Corrected terms (2026-11-18), access wording from the Michael reply (2026-11-19), plan details from the Matthew reply (2026-11-18), no phone number:
+
+Hi Phillip, fair question, and glad to walk you through it. Daniel here. It is seller financing: we sell the lot direct, with no bank in the middle and no credit check. One correction first: the ad title is carrying an old number, and the right terms are lower. It is $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way. We can do $1 down because it is a land contract: the lot is yours to use and enjoy while you pay, and the deed is recorded in your name when the last payment is made. The payment never changes, there is no prepayment penalty, 10% comes off the remaining balance if you pay it off in the first 12 months, and there is a 30-day money-back guarantee, less the doc fee. The price is low because it is raw, off-grid land: 2.27 acres of open sagebrush about 6.5 miles southwest of Montello in Elko County, Nevada, with no power, water or sewer to the lot, and the last stretch to it is across open ground, so a high-clearance vehicle is the way in. No HOA, taxes about $29 a year, and public land close by for hunting, ATVs and camping. Map pin: https://www.google.com/maps/place/41.20675,-114.2954 . Photos and the lot lines: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ (that page shows $250 down, but for Facebook buyers it is $1 down). What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+Notes:
+- New wording in this reply, not from an earlier thread: "the lot is yours to use and enjoy while you pay" and "The price is low because it is raw, off-grid land". Daniel did not review the text before it went out.
+- Ad fixed 2026-11-22 by the agent at Daniel's instruction ("fix the facebook ad title and price"): title now ends "for Only $150/month!", price $150 (Facebook shows $160 struck through beside it), and the description's first line now reads "$1 down $150/month for 45 months". Existing Messenger thread titles keep the old $160 wording.
+- Doc fee line added to the ad description the same day at Daniel's instruction ("mention that it exists but that's the only additional fee"), second line: "One-time $249 doc fee for the deed and recording. That is the only additional fee."
+
+# Winnifords, cash offer (thread 1834252727816431)
+
+RECEIVED (Winnifords, 11:22 PM browser clock, 2026-11-21): Would you consider 5k cash out the door
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("reply to winnofords saying we could do 5000 but we'd need the doc fee"), shown as Sent in-thread, sent once. Daniel did not review the wording:
+
+Hi Winnifords, thanks for the offer. We could do $5,000 cash, but we would still need the $249 doc fee for the deed and recording on top of that, so $5,249 all in. If that works for you, let me know and I will put the paperwork together.
+
+
+# Batch of replies, 2026-11-22 about 10:01 to 10:04 PM browser clock
+
+SENT by the agent at Daniel's instruction ("Reply to the recent unanswered FB messenger messages from marketplace. Also follow up on the $5000 offer"). Bridge session without claude-in-chrome tools, so it ran a read-only `claude -p --chrome` pass over the Marketplace inbox (Selling tab) and then two send passes of five threads each, each thread confirmed by buyer name, listing title and last messages before typing (files in /tmp/fb-reply-2026-11-22/, results result-a.json and result-b.json). Daniel did not review the wording. Garrett's thread (Bambino Plus, picked up Saturday, "It was there!! Thanks!") needed no reply. The Buying tab and threads older than about Nov 6 were not read.
+
+## Winnifords, $5,000 offer follow-up (thread 1834252727816431)
+
+No new message from the buyer since the $5,249 reply at 6:26 AM. SENT:
+
+Hi Winnifords, checking back on your offer. Does $5,000 cash plus the $249 doc fee, $5,249 all in, work for you? If so, I just need the name or names you want on the warranty deed, a mailing address, and the best email for the paperwork, and I will send over the purchase agreement and the payment details so we can get the deed recorded in your name. If you have any questions before deciding, happy to answer them.
+
+## Daniel (buyer), 2.27 acres near Montello (thread title "... for Only $150/month!")
+
+RECEIVED (Daniel, 6:55 PM): Is this item still available?
+
+SENT (same facts as the Michael reply of 2026-11-19, no old-price correction because this thread carries the new title):
+
+Hi Daniel, yes, the 2.27 acres near Montello is still available. Quick facts so you have them in hand: it is in Elko County, Nevada, parcel 011-108-042, about 6.5 miles southwest of Montello in open sagebrush country at roughly 5,500 feet, with a gentle slope and mountain views. It is off-grid, so no power, water or sewer to the lot, and the last stretch in is across open ground, so a high-clearance vehicle is the way to get there. Zoned Agricultural/Residential, no HOA, taxes about $29 a year, and public land is close by for hunting, ATVs and camping. Terms: $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way, no credit check. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . Photos and the lot lines: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ (that page shows $250 down, but for Facebook buyers it is $1 down). What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+## Ken, 2.27 acres near Montello
+
+RECEIVED (Ken, 2:32 PM): thumbs-up emoji, after an automatic reply and a Feb 7, 2026 "The land is available" reply, and the listing being re-marked Available. No terms were ever quoted in-thread. SENT:
+
+Hi Ken, thanks for the thumbs up. The 2.27 acres near Montello is still available, and the current terms are lower than the old ad price: $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way, no credit check. It is off-grid sagebrush country in Elko County, about 6.5 miles southwest of Montello, with no HOA and taxes about $29 a year. Map pin if you want to drive out and walk it: https://www.google.com/maps/place/41.20675,-114.2954 . Photos and the lot lines: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ (that page shows $250 down, but for Facebook buyers it is $1 down). Happy to answer anything about it.
+
+## Richard, Costway window AC (item ad task-1794258585038-kijt46, listing https://www.facebook.com/marketplace/item/3215438771993947/)
+
+RECEIVED (Richard, 6:09 PM): Hi, is this available?
+
+SENT ($475 is the price the 2026-11-20 listing fix left on Facebook):
+
+Hi Richard, yes, the Costway window AC is still available. It is $475, pickup in Ogden, cash, Venmo or Zelle when you pick it up. One honest note: it is open box from a liquidation lot, graded appears new, and I have not run it myself, so you are welcome to plug it in and see it power on before you pay. It is cooling only, no heat mode. Let me know what day works and I will send a spot to meet.
+
+## Joe (Joe Russo), Breville Bambino Plus
+
+RECEIVED (Joe, 6:12 PM): Hi.  Still have this?
+
+The Bambino Plus (task-1794258587213-a5gv7p) sold to Garrett on Saturday 2026-11-21 for the $189 price (Venmo; his thread shows the pickup and the listing header reads SOLD). SENT:
+
+Hi Joe, sorry, the Bambino Plus sold over the weekend, so that one is gone. Thanks for checking.
+
+## Troy (Troy Haddow), Breville Bambino Plus
+
+RECEIVED (Troy, 4:44 PM): Hi. How much has this been used.
+
+SENT (sold, see Joe):
+
+Hi Troy, sorry, the Bambino Plus sold over the weekend, so I cannot help with that one. Thanks for asking.
+
+## Mary, Breville Bambino Plus
+
+RECEIVED (Mary, Fri): Sounds good, I'll share with my husband and get back to you!
+
+SENT (sold Saturday):
+
+Hi Mary, a heads up that the Bambino Plus sold on Saturday, so I wanted to let you know before you and your husband made plans around it. Sorry about that, and thanks for your interest.
+
+## Ricardo, Breville Bambino Plus
+
+RECEIVED (Ricardo): Oh. Thanks. I'm looking for something but 58mm
+
+SENT:
+
+No worries, Ricardo, a 58mm machine is a different animal. Thanks for checking, and good luck with the search.
+
+## Marcos, Costway window AC
+
+RECEIVED (Marcos, Sat): I need one that heats also
+
+SENT:
+
+Understood, Marcos. This one is cooling only, so it would not be the right fit. Thanks for checking, and good luck finding one with heat.
+
+## Massoud, Fairplay CO acre
+
+RECEIVED (Massoud, after the Nov 9 follow-up): Sorry that's too far for me
+
+SENT:
+
+No problem at all, Massoud. Thanks for taking a look and for letting me know.

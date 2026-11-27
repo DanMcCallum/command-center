@@ -1,28 +1,34 @@
 # Land-listings.com
 
 ## HEADLINE (100/100 chars)
-0.12 Ac Elko County, NV. Camp, Park an RV & Hunt, Rural-Rec Zoning. Sold Comp $2,500. Buy for $1,500
+0.12 Acre Elko County NV, RV Camp OK 470 Ft From BLM | $1,500, Under a $2,500 Sale | No Credit Check
 
-## DESCRIPTION (1368/1500 chars)
-Fast facts first, because you are comparing lots. This 0.12-acre parcel sits in Elko County, northeastern Nevada, about 5,227 square feet of open high desert priced under a nearby sale.
+## DESCRIPTION (1422/1500 chars)
+Picture your RV parked on your own lot in Elko County, Nevada, a fire going after dark, and open BLM public land 470 feet away for a morning hunt. $1,500 cash, or $1 down and $75 a month with no credit check.
 
-The quick picture:
-- Price: $1,500 cash
-- Comparable nearby lot recently sold: $2,500
-- Owner financing: $1 down, $75 a month for 24 months, one-time $249 document fee
-- Size: 0.12 acre, roughly 5,227 square feet
-- Zoning: rural recreation, allowing camping, RV parking, and hunting
-- Access to open BLM public land nearby
-- Power line nearby
+Quick facts:
+- Size: 0.12 acre (about 5,227 square feet), room for an RV, a truck, and a campsite
+- Location: Elko County, NV, 7.3 miles from Montello, about 11 minutes
+- Access: legal, by public easement over natural dirt, no graded road
+- Zoning: rural recreation, so you can camp, park an RV, and hunt the first weekend
+- BLM public land: 470 feet away, open ground to hunt, hike, and ride well past your lot lines
+- Power: about 1,100 to 1,500 feet away, off-grid now with a hookup option later
+- Taxes: $17.47 a year
+- Deed: warranty deed, recorded in your name at payoff when financed, and you can camp while you pay
+- Document fee: $249
 
-Picture the use before the numbers: park an RV, set up a campsite, and step onto the open BLM public land close by to hunt, ride the ATV, hike, and roam past your own lines. The rural recreation zoning keeps your options open from day one, and a power line nearby makes a future hookup easier than raw off-grid ground.
+Price, against a nearby $2,500 sale:
+- Cash: $1,500, or $1,749 all in with the fee, $751 under
+- Owner financing: $1 down, then $75 a month for 24 months, no credit check, no prepayment penalty, $2,050 all in, $450 under
 
-For the money, this is a simple entry into Nevada recreational land. You start for a dollar down, pay $75 a month, and you are into a lot priced a full thousand dollars below what similar ground nearby just sold for. At that price there is little to risk in getting started.
+$75 a month is about $2.50 a day, and $17.47 a year in taxes means the lot costs next to nothing to hold between trips.
 
-Lots this cheap in a hunting area get compared, then claimed. When you have run the numbers against the others on your list, this one holds up. Message us today and we will send the full details and parcel information. (Property: Sage Basin)
+Message us and we'll send the GPS coordinates and the county parcel record so you can drive out and walk it yourself before you buy.
+
+There's one lot at this price, and $1 down takes it off the market. (Property: Sage Basin)
 
 ## Why this angle
-Land-listings shoppers filter fast on price and specs, so the headline names the allowed uses and the body front-loads a scannable facts block.
+Land-listings comparison shoppers get Montello, the BLM distance and the zoning uses in the title, then quick facts and a price check.
 
 ## DREAMS
-All six categories Pass (2 cycles).
+GATE FAILED: Headline 8/10, Description 9/10 (see dreams-review.md)

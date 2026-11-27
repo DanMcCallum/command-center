@@ -1,0 +1,19 @@
+Text thread with Andrew, (281) 323-0983, who inquired through Land Century on the Timber Park listing (Land Century listing 26439, Redhill Forest Lot 366, APN R0037546, Fairplay CO). Pasted by Daniel 2026-10-30.
+
+--- SENT 2026-10-30 1:22 PM ---
+
+Hi is this Andrew? I got a message regarding a property listing on Land Century for a 1 acre lot near Fairplay Colorado
+
+--- RECEIVED 2026-10-30 3:07 PM ---
+
+Yes, just wondering if the lot is for sale and asking price.
+
+--- DRAFT REPLY (not yet sent) ---
+
+Hi Andrew, Daniel here. Yes, the lot is still for sale. It is 1 acre in Redhill Forest, Lot 366, wooded, about 9,600 ft, 20 minutes from Fairplay. Asking $40,999 cash. If you would rather finance, it is $44,999 with $12,000 down, then $1,375 a month for 24 months, $917 for 36, or $688 for 48. No credit check, no prepayment penalty, and 10% off the balance if it is paid off within a year. Happy to send the map pin and a 3D parcel view if you want to walk it, or answer anything about the HOA, water or building rules.
+
+Notes:
+- Prices match the live Land Century ad (workers/workspace/outputs/task-1790275652160-rlxk9l/land_century.md), except the $249 document fee: this lot closes through a title company, so no doc fee applies (Daniel, 2026-10-30). The ad copy still quotes the fee.
+- Do not quote $1,250 dues; the HOA 2024 schedule says $1,025 for an unimproved lot.
+- Pin, Google Maps link and ParcelView link are in operator-input/facebook-inquiry-2026-10-22/messages.txt if he asks.
+- Two other leads on the same lot are open (Justin, 10/13; Riko and Brenda, 10/22). Do not promise the lot to two buyers.

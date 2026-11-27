@@ -18,6 +18,9 @@
 #
 # Switches: ITEM_AUTOPOST=0 (environment or root .env.local) turns the
 # worker's automatic start off; metadata.autopost=false does it per task.
+# Guard: the task's purchase record (metadata.auction_id) must carry a
+# BuyWander order_id or confirmed: true, else the run refuses and records
+# a failed posting that names the reason.
 # ITEM_POSTER_PLATFORMS (default "ksl fb_item"), ITEM_POSTER_MODEL (sonnet),
 # ITEM_POSTER_TIMEOUT (900 s per platform).
 set -euo pipefail
@@ -91,6 +94,38 @@ if [[ "$(jq -r '.metadata.kind // ""' <<<"$TASK_JSON")" != "item-ad-builder" ]];
 fi
 WORKSPACE_REL="$(jq -r '.workspacePath // ""' <<<"$TASK_JSON")"
 WORKSPACE="$PROJECT_ROOT/${WORKSPACE_REL:-workers/workspace/outputs/$TASK_ID}"
+
+# Never post an item the operator has not actually won. The purchase record
+# must carry a BuyWander order id or the operator's own confirmation
+# (2026-11-09: a sectional recorded as "won" on an assumption went live on
+# KSL and Facebook). A dry run only warns.
+AUCTION_ID="$(jq -r '.metadata.auction_id // ""' <<<"$TASK_JSON")"
+PURCHASE_JSON=""
+if [[ -n "$AUCTION_ID" ]]; then
+  PURCHASE_JSON="$(curl -sS --fail --max-time 15 "$DASHBOARD_URL/api/buywander/purchases/$AUCTION_ID" 2>/dev/null || true)"
+fi
+confirmed="$(jq -r '.purchase | if . == null then "none" elif ((.order_id // "") | test("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"; "i")) or (.confirmed == true) then "yes" else "no" end' <<<"${PURCHASE_JSON:-null}" 2>/dev/null || echo none)"
+if [[ "$confirmed" != "yes" ]]; then
+  if [[ "$confirmed" == "none" ]]; then
+    reason="No purchase record for auction ${AUCTION_ID:-(none on the task)}; mark the lot Bought on /deals with its BuyWander order id first."
+  else
+    reason="Purchase $AUCTION_ID has no BuyWander order id and was not confirmed by the operator; add the order id on /deals before posting."
+  fi
+  if [[ $DRY -eq 1 ]]; then
+    log "WARNING: $reason (dry run continues)"
+  else
+    log "REFUSED: $reason"
+    for platform in $PLATFORMS; do
+      jq -e --arg p "$platform" '(.metadata.platforms // []) | index($p)' <<<"$TASK_JSON" >/dev/null || continue
+      existing="$(jq -r --arg p "$platform" '[.postings // [] | .[] | select(.platform == $p)][0] | .status // ""' <<<"$TASK_JSON")"
+      [[ "$existing" == "posted" ]] && continue
+      attempts="$(jq -r --arg p "$platform" '[.postings // [] | .[] | select(.platform == $p)][0] | .attempts // 0' <<<"$TASK_JSON")"
+      record_posting "$(jq -cn --arg p "$platform" --arg q "$(date -u +%FT%TZ)" --arg e "$reason" --argjson a "$attempts" \
+        '{platform:$p,status:"failed",attempts:$a,queuedAt:$q,lastError:$e}')" || true
+    done
+    exit 1
+  fi
+fi
 
 ALLOWED_TOOLS="Read,Write,mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__find,mcp__claude-in-chrome__form_input,mcp__claude-in-chrome__file_upload,mcp__claude-in-chrome__browser_batch"
 

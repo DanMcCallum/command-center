@@ -1,0 +1,274 @@
+[
+ {
+  "order_id": "08df4865-fcfb-5748-0a58-a9feac020000",
+  "order_date": "November 22, 2026",
+  "subtotal": 106.0,
+  "premium": 15.9,
+  "wanderbucks": 0.0,
+  "tax": 9.08,
+  "total": 130.98,
+  "lots": [
+   {
+    "title": "GM Genuine Parts Front Passenger Side Fender",
+    "bid": 21.0,
+    "pickup_by": "November 30, 2026 7:00 PM",
+    "premium": 3.15,
+    "tax": 1.8,
+    "total": 25.95
+   },
+   {
+    "title": "TEMPUR-Ergo\u00ae 2.0 Twin XL Adjustable Base",
+    "bid": 85.0,
+    "pickup_by": "November 30, 2026 7:00 PM",
+    "premium": 12.75,
+    "tax": 7.28,
+    "total": 105.03
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df4786-8b08-1d42-0a58-a9feac020000",
+  "order_date": "November 21, 2026",
+  "subtotal": 74.8,
+  "premium": 11.22,
+  "wanderbucks": 0.0,
+  "tax": 6.41,
+  "total": 92.43,
+  "lots": [
+   {
+    "title": "Dev Fishing 7 x 6 White SS200 Dual Rod Holder Stern Boat Center Console Sun Shade",
+    "bid": 74.8,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 11.22,
+    "tax": 6.41,
+    "total": 92.43
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df46cc-b669-04b6-0a58-a9feac020000",
+  "order_date": "November 20, 2026",
+  "subtotal": 453.52,
+  "premium": 68.03,
+  "wanderbucks": 0.0,
+  "tax": 38.86,
+  "total": 560.41,
+  "lots": [
+   {
+    "title": "Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel",
+    "bid": 91.0,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 13.65,
+    "tax": 7.8,
+    "total": 112.45
+   },
+   {
+    "title": "SUUNTO Nautic S Dive Watch Computer, AMOLED Touchscreen 80m Waterproof",
+    "bid": 228.0,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 34.2,
+    "tax": 19.54,
+    "total": 281.74
+   },
+   {
+    "title": "Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel",
+    "bid": 81.0,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 12.15,
+    "tax": 6.94,
+    "total": 100.09
+   },
+   {
+    "title": "HexClad Hybrid Nonstick 7-Piece Cookware Set, 8 , 10 , and 12 Pans with Lids, and 10 Wok, Stay-Cool Handles, Dishwasher and Oven-Safe, Induction Ready, Compatible with All Cooktops",
+    "bid": 27.52,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 4.13,
+    "tax": 2.36,
+    "total": 34.01
+   },
+   {
+    "title": "MUNBYN Rugged Tablet Scanner IRT01P, Android 14 Industrial Tablet, Works with Zebra SE4710 Scanner, 8GB+128GB Barcode Scanner, 700nit, IP67 Waterproof Rugged PC",
+    "bid": 26.0,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 3.9,
+    "tax": 2.22,
+    "total": 32.12
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df4538-d110-e1e3-0a58-a9feac020000",
+  "order_date": "November 18, 2026",
+  "subtotal": 21.0,
+  "premium": 3.15,
+  "wanderbucks": 0.0,
+  "tax": 1.8,
+  "total": 25.95,
+  "lots": [
+   {
+    "title": "Kingston KS4036NX Six-Way Diverter Valve, Polished Nickel",
+    "bid": 21.0,
+    "pickup_by": "November 27, 2026 7:00 PM",
+    "premium": 3.15,
+    "tax": 1.8,
+    "total": 25.95
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df407c-fc45-f890-0a58-a9feac020000",
+  "order_date": "November 12, 2026",
+  "subtotal": 278.0,
+  "premium": 41.7,
+  "wanderbucks": 0.0,
+  "tax": 23.82,
+  "total": 343.52,
+  "lots": [
+   {
+    "title": "Box of 120 provitalize-60-acid-resistant-capsules",
+    "bid": 36.0,
+    "pickup_by": "November 20, 2026 7:00 PM",
+    "premium": 5.4,
+    "tax": 3.08,
+    "total": 44.48
+   },
+   {
+    "title": "UPPAbaby Soma Smart Bassinet with MotionSync, Mattress, Sheet Storage",
+    "bid": 242.0,
+    "pickup_by": "November 18, 2026 7:00 PM",
+    "premium": 36.3,
+    "tax": 20.74,
+    "total": 299.04
+   }
+  ],
+  "premium_check": -0.0
+ },
+ {
+  "order_id": "08df3f6e-e25d-26db-0a58-a9feac020000",
+  "order_date": "November 10, 2026",
+  "subtotal": 121.0,
+  "premium": 18.15,
+  "wanderbucks": 0.0,
+  "tax": 10.37,
+  "total": 149.52,
+  "lots": [
+   {
+    "title": "Nespresso Creatista Plus Espresso Machine by Breville, Brushed Stainless Steel",
+    "bid": 121.0,
+    "pickup_by": "November 18, 2026 7:00 PM",
+    "premium": 18.15,
+    "tax": 10.37,
+    "total": 149.52
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df3edc-6d5e-3cde-0a58-a9feac020000",
+  "order_date": "November 10, 2026",
+  "subtotal": 131.0,
+  "premium": 19.65,
+  "wanderbucks": 0.0,
+  "tax": 11.22,
+  "total": 161.87,
+  "lots": [
+   {
+    "title": "AISIN AFTERMARKET TURCH-00072 Turbocharger with Actuator",
+    "bid": 131.0,
+    "pickup_by": "November 18, 2026 7:00 PM",
+    "premium": 19.65,
+    "tax": 11.22,
+    "total": 161.87
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df3e0a-23f4-e374-0a58-a9feac020000",
+  "order_date": "November 9, 2026",
+  "subtotal": 318.0,
+  "premium": 47.7,
+  "wanderbucks": 0.0,
+  "tax": 27.24,
+  "total": 392.94,
+  "lots": [
+   {
+    "title": "Samsung T9 Portable SSD 2TB, USB 3.2 Gen 2x2 External SSD, Up to 2,000 MB/s",
+    "bid": 146.0,
+    "pickup_by": "November 17, 2026 7:00 PM",
+    "premium": 21.9,
+    "tax": 12.51,
+    "total": 180.41
+   },
+   {
+    "title": "6500 BTU RV Window Air Conditioner with WiFi APP Voice Control 24H Timer and Quiet Operation",
+    "bid": 70.0,
+    "pickup_by": "November 17, 2026 7:00 PM",
+    "premium": 10.5,
+    "tax": 6.0,
+    "total": 86.5
+   },
+   {
+    "title": "Breville Bambino Plus, Black Stainless Steel",
+    "bid": 102.0,
+    "pickup_by": "November 17, 2026 7:00 PM",
+    "premium": 15.3,
+    "tax": 8.73,
+    "total": 126.03
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df3252-9dc8-ef98-0a58-a9feac020000",
+  "order_date": "October 25, 2026",
+  "subtotal": 74.0,
+  "premium": 11.1,
+  "wanderbucks": 0.0,
+  "tax": 6.34,
+  "total": 91.44,
+  "lots": [
+   {
+    "title": "LH Halogen Headlight W/o Bulbs Compatible with 2024 2025 Nissan Sentra S/SV, Headlamp Assembly Replace NI2502302 26060-6LY0A 260606LY0A (Left Driver Side)",
+    "bid": 3.0,
+    "pickup_by": "November 3, 2026 7:00 PM",
+    "premium": 0.45,
+    "tax": 0.26,
+    "total": 3.71
+   },
+   {
+    "title": "BLANCO 442533 Precis Single Bowl-White 30 Kitchen Sink",
+    "bid": 71.0,
+    "pickup_by": "November 3, 2026 7:00 PM",
+    "premium": 10.65,
+    "tax": 6.08,
+    "total": 87.73
+   }
+  ],
+  "premium_check": 0.0
+ },
+ {
+  "order_id": "08df3171-3384-dfcb-0a58-a9feac020000",
+  "order_date": "October 24, 2026",
+  "subtotal": 1.0,
+  "premium": 0.15,
+  "wanderbucks": 0.0,
+  "tax": 0.09,
+  "total": 1.24,
+  "lots": [
+   {
+    "title": "SHIBIDEBAOHUA Rain Guards Compatible with Land Rover Range Rover 2013-2022",
+    "bid": 1.0,
+    "pickup_by": "November 3, 2026 7:00 PM",
+    "premium": 0.15,
+    "tax": 0.09,
+    "total": 1.24
+   }
+  ],
+  "premium_check": 0.0
+ }
+]

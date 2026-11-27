@@ -1,30 +1,39 @@
 # Landflip.com
 
 ## HEADLINE (100/100 chars)
-0.12 Ac Elko County, NV. Open BLM Public Land Out Your Back Door. Nearby Lot Sold $2,500. Buy $1,500
+0.12 Acre Elko County NV, Hunting Camp 470 Ft From BLM | $1,500 or $1 Down + $75/mo, No Credit Check
 
-## DESCRIPTION (1421/1500 chars)
-Imagine a quiet base in the northeastern Nevada high desert, yours to hunt from and camp on. This 0.12-acre parcel in Elko County runs about 5,227 square feet of open ground, priced well under what nearby land has been selling for.
+## DESCRIPTION (1487/1500 chars)
+Picture rolling into your own camp in Elko County, Nevada. The RV is parked, the fire's going, and open BLM land starts 470 feet away, where you'll be hunting tomorrow.
 
-The value is straightforward. A comparable lot nearby recently sold for $2,500. You can pick this one up for $1,500 cash, a clean thousand under that sale, or hold it on simple owner-financed terms and let it ride.
+The deal:
+- $1,500 cash
+- Or $1 down, then $75 a month for 24 months, no credit check
+- $249 document fee
+- Warranty deed, recorded in your name at payoff when financed, and you can camp on the lot while you pay
 
-What the lot gives a recreational buyer:
-- Open BLM public land out the back door, so you can hunt, run the ATV, hike, and roam past your own lines
-- Rural recreation zoning that allows camping, RV parking, and hunting from day one
-- A power line nearby, which keeps future building simpler than fully off-grid desert
-- About 5,227 square feet to set up a campsite and spread out
+The facts:
+- 0.12 acre (about 5,227 square feet), Elko County, NV: room for an RV, a truck, and a fire ring
+- 7.3 miles from Montello, about an 11 minute drive
+- Zoning: rural recreation, allows camping, RV parking, and hunting
+- BLM public land: 470 feet away
+- Power: about 1,100 to 1,500 feet away, off-grid today with a hookup you can look into later
+- Access: legal, by public easement over natural dirt, no graded or paved road
+- Taxes: $17.47 a year
 
-Owner financing terms, if you want them:
-- $1 down
-- $75 a month for 24 months
-- One-time $249 document fee
+The value, against a nearby lot that sold for $2,500:
+- Cash all in: $1,749
+- Financed all in: $2,050
+- Both under that sale
 
-That is a dollar to start and $75 a month for two years, so the carrying cost stays low and there is little to risk while you hold. Land in this stretch of Elko County trades on price against nearby comps, and lots priced under a recent sale tend to get claimed first. Whether you want a weekend hunting base or a low-cost hold in a growing recreational area, the math on this one is easy to run.
+A small lot works for a hunter because the lot is your camp and the open public ground is where you hunt. $75 a month comes to about $2.50 a day.
 
-Message us today for the full details and parcel information. (Property: Sage Basin)
+Message us and we'll send the GPS coordinates and the county parcel record so you can drive out and walk it yourself before you buy.
+
+Pay it off early anytime with no prepayment penalty. There's one lot at this price, about $750 under that nearby sale paying cash and about $450 under financed, both with the fee, and $1 down takes it off the market. (Property: Sage Basin)
 
 ## Why this angle
-Landflip's land-savvy investors and recreational buyers respond to the public-land-buffer standout plus a clear under-comp value they can run the numbers on.
+Landflip's land-savvy buyers get 470 feet to BLM, the $17.47 tax and the 60%-of-a-nearby-sale value math.
 
 ## DREAMS
-All six categories Pass (2 cycles).
+GATE FAILED: Headline 8/10, Description 8/10 (see dreams-review.md)

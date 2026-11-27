@@ -1,0 +1,53 @@
+Subject: Land.com inquiry on the 0.1 ac Eudora, AR lot (APN 040-02617-000), reply by email or text
+
+DRAFT 2026-11-06. Version 1 (email) SENT 2026-11-06 by the agent from Fastmail at the operator's instruction, taxes-paid and unconfirmed-sewer wording left as written. Buyer: Tony Ogundipe, (585) 651-4455, tevolution2026@gmail.com. Inquiry via https://www.land.com/property/0-1-acres-in-chicot-county-arkansas/29302924/ with a nine-point due-diligence checklist.
+
+--- VERSION 1 (email): answer every point, hold the price ---
+
+Subject: Re: Powell's Addition lot, Eudora AR (APN 040-02617-000)
+
+Hi Tony,
+
+Thanks for reaching out on Land.com. Yes, the lot is still available. Straight answers to each of your questions:
+
+Ownership. I bought the lot at the Arkansas Commissioner of State Lands auction, the state office that sells tax-forfeited parcels, and paid it in full on October 31. The state issues its limited warranty deed to me once the short post-sale redemption period runs, and I will email you that deed and the Chicot County parcel record the day it arrives so you or a title company can check the chain before any money moves. The state has sent nothing to Chicot County in my name yet, so the assessor record will still show the prior owner for a few more weeks.
+
+Taxes. About $14 a year. The state sale cleared the back taxes the lot was forfeited for, and the current taxes are paid.
+
+Water and sewer. The lot is inside the city limits on Pine St, a paved street. Water is City of Eudora Waterworks with the main at the street; the city is midway through a funded rebuild of the system (new well is done, the rest is due by the end of 2026). Eudora runs city sewer, but I have not personally confirmed that the main runs along Pine St in front of Lot 27 rather than the alley. City Hall at (870) 355-4436 can confirm that and quote the tap fees, and I'd rather you hear it from them than take my word for it.
+
+Flood status. I checked the FEMA flood map for the parcel this week: it is in Zone X, an area of minimal flood hazard, outside the special flood hazard area. The panel is 05017C0425D. No flood insurance requirement.
+
+Liens, assessments, title. I am not aware of any liens or assessments, and there is no HOA or POA. One thing I say up front with any tax-forfeited parcel: the state conveys by limited warranty deed, and some title companies want a quiet-title action or a waiting period before they will insure a tax-deed title. That matters if you plan to build with a bank loan; it does not stop you from owning, using or reselling it. If you want title insurance, I'd ask a Chicot County title company what they require before you buy.
+
+Photos. The photos on the listing are from November 1 and are aerial and street-level captures, not photos taken standing on the lot. I can send you those six at full size plus the Street View link so you can look down the block yourself. GPS for the pin is 33.1182, -91.2574.
+
+Deed type. Limited warranty deed from me to you, recorded with Chicot County at closing. I send the signed purchase agreement for e-signature and a payment link through GeekPay.io; once the funds clear I sign, notarize and record the deed and email you the recorded copy. I pay the recording fee.
+
+Price. The cash price is $1,395 plus a one-time $299 document and recording fee, $1,694 all in. The only town-lot sale in Eudora in the past year was $2,000, and the other two lots listed in town are asking $4,500 and $9,500, so the number is already set below the market rather than above it. What I can do for a quick cash close is handle the recording and the filing on my side at no extra charge, which is already included in that fee.
+
+If the deed copy and the flood map check out for you, tell me the exact name you want on the deed and I will send the agreement and payment link the same day.
+
+Daniel
+
+[operator's standard email signature follows: name, Aloha Property Investments LLC, email, office phone]
+
+--- VERSION 1 (text): same facts, short ---
+
+Hi Tony, this is Daniel with the Eudora, AR lot on Land.com. It's still available. Quick answers: I bought it at the Arkansas Commissioner of State Lands auction (tax-forfeited sale), paid in full Oct 31, and the state's deed to me issues once the short redemption period runs; I'll send it with the parcel record as soon as it arrives. Taxes are about $14/yr and paid. City water main is at the street; Eudora has city sewer but confirm the main runs on Pine St with City Hall at (870) 355-4436. FEMA map shows Zone X, minimal flood hazard, panel 05017C0425D. No liens or HOA that I know of. Deed to you is a limited warranty deed; a title company may want a quiet-title step before insuring a tax-deed parcel, so check that if you plan to finance a build. Photos are Nov 1 aerial/street captures, I can send them full size. Cash is $1,395 plus a $299 doc fee, $1,694 total. Want the deed copy and photos by email?
+
+--- VERSION 2 (price paragraph, if you decide to move) ---
+
+Price. The cash price is $1,395 plus a $299 document fee. For a cash close within a week of the documents checking out, I can do $1,250 plus the fee, $1,549 all in. That is the floor; the only town-lot sale here in the past year was $2,000 for a lot twice the size.
+
+--- Notes ---
+
+- The ad copy and the Land.com listing say "our limited warranty deed", and seller-terms.md says "warranty deed". The draft follows the ad. Decide which deed you will actually sign and make the reply match.
+- "The current taxes are paid" is asserted; the repo does not record it. Check the Chicot County collector before sending, or change it to "paid through the state sale, next bill due [month]".
+- Deed status (Fastmail, 2026-11-06): paid in full 2026-10-31, Sale Id 30321; no Purchaser's Certificate or deed email yet, so the deed is still in the redemption window. The ownership paragraphs above say so. Do not promise a recorded deed until it arrives; call COSL 501-324-9422 if nothing comes by mid-November.
+- FEMA Zone X was checked 2026-11-06 against the National Flood Hazard Layer at the pin and in a 300 m box around it, both Zone X. The msc.fema.gov panel view by address is the version a buyer will pull; it should agree.
+- The title-insurance caveat is written as "some title companies want..." without a specific Arkansas statute or period, on purpose. Do not quote a number of years unless you have it from a title company.
+- Sewer: the draft says "I have not personally confirmed" the main on Pine St. Making the City Hall call before replying lets you delete that sentence and strengthens the whole answer.
+- Price: the draft holds $1,395 because the Sept comps note planned $1,995 walking to $1,495 and the live price is already under that. Version 2 is there if you would rather close fast than hold.
+- The 30-day money-back guarantee (minus the doc fee) is not mentioned; add it to the agreement email.
+- Rochester, NY area code, Gmail, template-style message: likely a remote investor. The closing ask (name for the deed) is the same test used on the Montello lead.

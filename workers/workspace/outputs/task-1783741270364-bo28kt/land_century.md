@@ -1,24 +1,36 @@
 # Land Century
 
-## HEADLINE (100/100 chars)
-0.12 Ac Elko County, NV. Your Own Campsite by Open BLM. Sold Comp $2,500. Buy $1,500, $1 Down $75/mo
+## HEADLINE (98/100 chars)
+Hunting Camp 470 Ft From BLM, $1,500 (Nearby Lot Sold $2,500) or $1 Down + $75/Mo, No Credit Check
 
-## DESCRIPTION (1478/1500 chars)
-Own a piece of northeastern Nevada without draining your savings. This 0.12-acre lot in Elko County is about 5,227 square feet of open high desert, a private campsite-size parcel where you can park an RV, pitch a tent, and settle in under a wide Nevada sky.
+## DESCRIPTION (1483/1500 chars)
+Your own camp in Elko County, Nevada, a 470 foot walk from open BLM public land. $1,500 cash, or $1 down and $75 a month with no credit check.
 
-Start with the numbers, because that is where this one stands out. A comparable lot nearby recently sold for $2,500. This one is priced at $1,500 cash, a full thousand dollars under that recent sale. If you would rather spread it out, the owner financing keeps the entry almost nothing:
-- $1 down to lock it in
-- $75 a month for 24 months
-- One-time $249 document fee
+Picture parking the RV, building a fire, and walking onto public ground at first light to hunt. Montello, the nearest town, is 7.3 miles away, about 11 minutes.
 
-A dollar to start, then $75 a month for two years, and you know your full cost up front. At that price there is almost nothing to risk in getting started. The land is zoned for rural recreation, so camping, RV parking, and hunting are all allowed from day one. Open BLM public land sits nearby, which means room to hunt, ride the ATV, and roam well past your own property line. A power line runs nearby, so building down the road is easier than on raw off-grid ground.
+The lot:
+- 0.12 acre, about 5,227 square feet: room for an RV and a fire ring
+- Zoning: rural recreation, so camping, RV parking, and hunting are allowed with nothing to apply for
+- BLM land: 470 feet away, so your hunting isn't limited to your own lot lines
+- Power: about 1,100 to 1,500 feet away, off-grid today with a hookup you can look into later
+- Access: legal, by public easement over natural dirt, no graded road
+- Taxes: $17.47 a year, so holding it costs almost nothing
 
-Cheap recreational lots in Elko County move when buyers spot the price against nearby sales. Once this one is claimed, the next may not come in under a recent $2,500 comp. If you have wanted your own land in Nevada and hated the idea of a big down payment, a dollar gets you started here.
+The price:
+- $1,500 cash
+- Or $1 down, then $75 a month for 24 months, no credit check
+- $249 document fee
 
-Reach out today and we will send you everything you need to decide. (Property: Sage Basin)
+Title passes by warranty deed. On owner financing it records in your name at payoff, you can camp on the lot while you pay, and there's no prepayment penalty.
+
+A nearby lot sold for $2,500. All in with the fee, cash is $1,749 and financed is $2,050, so either way you pay less than that sale.
+
+Message us and we'll send the GPS coordinates and the county parcel record so you can drive out and walk it yourself before you buy.
+
+There's one lot at this price, below what the nearby lot sold for whether you pay cash or finance, and $1 down takes it off the market. (Property: Sage Basin)
 
 ## Why this angle
-Land Century's deal-hunters lead on price, so the headline pairs the below-comp value with the full financing terms and the body opens on the numbers.
+Land Century titles the listing itself, so the lead line skips acreage and puts the 470-foot BLM walk, the $17 taxes and the terms up front.
 
 ## DREAMS
-All six categories Pass (2 cycles).
+GATE FAILED: Headline 8/10, Description 9/10 (see dreams-review.md)

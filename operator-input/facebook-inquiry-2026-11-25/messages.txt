@@ -1,0 +1,30 @@
+# Facebook Marketplace inquiries, 2026-11-25
+
+# Winnifords, doc fee waiver on the $5,000 offer (thread 1834252727816431, 2.27 acres near Montello NV, APN 011-108-042)
+
+No new message from the buyer since our Nov 22 9:59 PM follow-up; the thread showed "Seen by Winnifords Attic at Monday 2:37am" (Nov 23) with no reply. Read-only Chrome pass confirmed the thread first (files in /tmp/fb-reply-winnifords-2026-11-25/).
+
+SENT by the agent via a `claude -p --chrome` send pass at Daniel's instruction ("Message back the Winnifords and state if the doc fee is a deal breaker we can waive it for them"), about 3:00 PM browser clock. Daniel reviewed the wording before it went out and removed a "Daniel here" opener (no name openers in Messenger DMs). Thread confirmed by buyer name, listing title and the two prior offer messages before typing and before Enter; bubble showed Sent, sent once.
+
+Hi Winnifords, I wanted to circle back on your $5,000 out the door offer. If the $249 doc fee is the deal breaker, we can waive it for you and do $5,000 all in, with nothing added for the deed and recording. If that works, just send me the name or names you want on the warranty deed, a mailing address, and the best email for the paperwork, and I will get the purchase agreement and payment details over to you. And if you have gone another direction, no hard feelings, just let me know.
+
+Decision recorded: the Winnifords can close at $5,000 total with the doc fee waived, if they accept.
+
+
+# James (James Mooney), 1 acre near Fairplay CO (Marketplace Selling inbox, chat popup, no /messages/t/ URL; listing title "1 Acre of Wooded Land near Fairplay CO, Under 2 Hours from Denver. $40,999 or $12,000 Down")
+
+RECEIVED (James, 11:56 AM browser clock, first message in the thread): Do you have any other lots perhaps in other areas?
+
+Note: a different James (thread 1414886210684857, Eudora lot) has not replied since our Nov 6 "last note"; a Messenger search for every James thread settled which one asked (files in /tmp/fb-james-2026-11-25/).
+
+SENT by the agent at Daniel's instruction ("Reply to James about our other available properties"), bridge session, two read passes then a send pass through `claude -p --chrome`, about 7:35 PM browser clock. Inventory and terms from the repo: Montello 2.27 ac (task fd524b, the 2026-11-18 price, FB listing 897478979657979), Montello 0.12 ac Sage Basin (task 4rn9bk / bo28kt, $249 doc fee from the task metadata, landmodo link), Eudora 0.1 ac (task 61sjgf, still available per the Nov 24 Jason reply, landmodo link); "nothing in Utah" per Daniel's own Nov 23 answer to Phillip. Five paragraphs sent as one message with Shift+Enter breaks; thread confirmed by name, listing title and his message before typing and before Enter; bubble showed Sent. Daniel did not review the wording.
+
+Hi James, yes, a few. Besides the Fairplay acre I have three other lots right now, each in a different part of the country:
+
+Nevada: 2.27 acres near Montello in Elko County, open sagebrush with mountain views, legal dirt road access, off-grid, no HOA, taxes about $29 a year. $5,500 cash, or $1 down and $150 a month for 45 months, plus a one-time $249 doc fee for the deed and recording. Listing: https://www.facebook.com/marketplace/item/897478979657979/ and photos with the lot lines: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/
+
+Nevada: a 0.12 acre camp lot in the same area near Montello, 470 feet from BLM public land. It is a basecamp for hunting, camping or an RV trip rather than a place to build. $1,500 cash, or $1 down and $75 a month for 24 months, plus the same $249 doc fee. https://www.landmodo.com/properties/415202/elko-county-nevada/0-12-ac-elko-co-hunt-camp-470-ft-to-blm-1-down-75-mo
+
+Arkansas: a 0.1 acre in-town lot on a paved street in Eudora, in the southeast corner of the state about 10 minutes from Grand Lake, with city water at the street, power on the block and no HOA. $1,395 cash, or $200 down and $110 a month for 12 months, plus a $299 doc fee. https://www.landmodo.com/properties/420369/chicot-county-arkansas/0-1-acre-eudora-ar-town-lot-by-grand-lake-200-down-110-mo
+
+That is the whole list at the moment, nothing in Utah or anywhere else yet, and I will let you know when the next one is ready. What area are you hoping for, and what would you use the land for? If one of these fits I can send the map pin and the parcel record, and the Fairplay acre is still available too if Colorado stays in the running.

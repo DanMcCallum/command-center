@@ -1,0 +1,34 @@
+Subject: Re: Your Land.com inquiry
+
+DRAFT 2026-11-17. Saved to Fastmail Drafts (replacing the empty reply draft opened 2026-11-17 18:37 UTC); not sent. Seller: Becky Newman, beckynewman10@outlook.com, phone from the Land.com lead 786-819-5570. Lead arrived 2026-10-27 ("I'd like to learn more about your services"), Daniel replied 2026-10-29, Becky answered 2026-11-16: she owns a vacant lot in Eden, Utah and wants help "managing the sales process", evaluating, finding buyers, marketing and negotiating, which is an agent's job. Daniel's steer: we are not agents, offer to buy the lot at a wholesale price, be honest that it is not top dollar, and explain why agents put little effort into marketing land.
+
+--- EMAIL ---
+
+Hi Becky,
+
+No problem at all, and thanks for the details. An Eden lot is close to home for me, I am in Ogden, so I can drive up and walk it.
+
+One thing to clear up first so I don't waste your time: I'm not a real estate agent and don't list property for other people. Aloha Property Investments buys land directly, so what I can offer is to buy your lot from you.
+
+Here is the honest trade-off. We buy at a wholesale price, which means our offer will be below what the lot might bring after a long retail listing. In return you skip everything that comes with listing it: no commission, no showings, no months of waiting, no buyer financing to fall through, and no back-and-forth. You pick the closing date, we close through a local title company, and we pay the closing costs. The number I give you is the number you walk away with.
+
+I will also say this plainly: if getting the highest possible price matters more to you than speed and simplicity, an agent may be the better route, and I will tell you that once I have looked at the lot. The catch with agents on vacant land is that the commission on a lot is small compared with a house, so a lot often gets a sign, a bare MLS listing and not much else, and it sits for months or a year.
+
+If you'd like a cash offer, send me whatever you have handy and I will put a number together within a few days:
+
+- The parcel number or address, and the lot size
+- Whether there is an HOA, and whether taxes and any assessments are current
+- What is at the street: power, water, sewer or septic
+- Whether you have a price in mind, and how soon you'd like it sold
+
+A quick call works too if that is easier, (385) 462-6366, or tell me a good time and I will call you.
+
+Daniel
+
+--- NOTES ---
+
+- "We pay the closing costs" and "you pick the closing date" are standard land-buyer terms, not something confirmed for this deal (operator to confirm before Send; delete the sentence if you would rather decide after seeing the numbers).
+- Eden is Ogden Valley, Weber County, near Powder Mountain and Snowbasin. Vacant lots there run well into six figures, so a wholesale offer is a bigger gap than on the NV and AR lots. Pull the Weber County parcel record (and confirm the owner name matches Becky Newman) before quoting anything.
+- Lead oddities, not mentioned in the email: a Miami area code (786) for an Eden lot, Outlook mail routed through a European server, and the phrase "evaluating the items" reads like a form letter. Harmless if she sends a real parcel number; treat it as unverified until then.
+- The email ends with just "Daniel"; the Fastmail signature adds company, email and phone. The draft was created through the API, so check the signature is present before Send.
+- Record the send time above the EMAIL line once it goes out.

@@ -1,32 +1,33 @@
 # Land-listings.com
 
-## HEADLINE (94/100 chars)
-2.27 Acres in Elko County, NV. APN 011108042, Check It With the County. $5,500 or $150 a Month
+## HEADLINE (99/100 chars)
+2.27 Acres in Elko County, NV, $1,000 Under Same-Size Median at $5,500, or $150/mo, No Credit Check
 
-## DESCRIPTION (1484/1500 chars)
-Wide open Nevada with your name on the deed, 2.27 acres of it in Elko County, for $5,500. Everything you need to compare it against the other tabs you have open is below.
+## DESCRIPTION (1460/1500 chars)
+Picture your own 2.27 acres of Elko County high desert with a home site on it, a garden going, and room for solar and a water tank. No credit check on the terms, and a 30-day money-back guarantee, less the doc fee, if it turns out wrong for you.
 
 The facts:
 
 - 2.27 acres, about 98,881 square feet
-- Elko County, Nevada
-- APN 011108042
-- Zoning: Agricultural/Residential
-- Cash price: $5,500, which is $2,422 per acre
-- Terms: $150 a month for 45 months, plus a $299 doc fee
+- Elko County, Nevada, APN 011108042, which the county assessor will confirm
+- Zoning: Agricultural/Residential, so a home and farm use need no rezoning and no wait
+- Cash price: $5,500, or $2,422 per acre
+- Terms: $150 a month for 45 months, $6,750 in total
+- $299 doc fee
+- No credit check, no bank, no prepayment penalty
+- Median of eight sold 2.27 acre county lots: $6,500 (range $4,699 to $7,800)
+- Photos posted with this listing, map pin on request
 
-Start with the parcel number, 011108042. Pull it up with Elko County yourself and confirm the acreage and the zoning before you pay a dollar. That is the fastest way to know a listing is real.
+Pay cash and you are $1,000 under that median. Four of those eight sales closed in 2025, and two of the four closed above $7,400.
 
-The zoning tells you what you can do. Agricultural/Residential means the county already allows a home site or farm use, so you are not buying first and asking permission later.
+Buy on terms and the payment period is your planning time: visit, walk the lot, and pick where the home site and garden go. The build comes at payoff, when the warranty deed records in your name. Pay cash and it records now, and either way the 30-day guarantee covers you.
 
-On price, eight sold 2.27 acre lots in this county closed between $4,699 and $7,800, with a $6,500 midpoint. Four of the eight closed in 2025. This one is $5,500, and it is a full 2.27 acres against the 2.06 acre lots that fill a lot of this market.
+Straight answer on access and utilities: I do not have them confirmed for this parcel yet, and I will not guess. Ask and you get everything I have before you pay, and the guarantee covers you either way.
 
-Financing is straight from the owner. No bank, no loan officer, no underwriting. You pay $150 a month for 45 months and then it is yours, and the $299 doc fee covers the paperwork. That is $5 a day, and $1,250 more than the cash price across the whole term.
-
-Drive out and walk it before you commit, and ask me for photos and the map location. One parcel, one number, and the cheap end of this county moves first. Message me today. (Property: Homestead Corner)
+Call or text 385-462-6366, or message me. I reply within 24 hours. (Property: Homestead Corner)
 
 ## Why this angle
-Verification as the hook for comparison shoppers: the APN is in the title so they can confirm acreage and zoning with Elko County before anything else.
+Comparison-shopper framing: a high desert home site below county comps with no credit check in the title, and every fact a filtering buyer needs in one bullet block up top.
 
 ## DREAMS
-All six categories Pass (3 cycles)
+GATE FAILED: Headline 7/10 (run 1), Description 7/10 (run 1). See dreams-review.md

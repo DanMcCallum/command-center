@@ -1,0 +1,54 @@
+Subject: Land.com inquiry on the 0.12 ac Montello, NV lot (APN 015-101-077), reply by text or email
+
+DRAFT 2026-11-04. Not sent. Buyer: Vivek Kumar, (773) 996-9300, shyamkumar.cps@gmail.com. Inquiry via https://www.land.com/property/0-12-acres-in-elko-county-nevada/29073975/ : "I would like directions to this property. Thank you"
+
+--- VERSION 1 (text): lot is available, send the pin and links ---
+
+Hi Vivek, this is Daniel. You asked on Land.com for directions to the 0.12 acre lot near Montello, NV. Thanks for reaching out, it's still available.
+
+The lot is about 7 miles south of Montello, an 11 minute drive. Here's the pin: https://maps.google.com/?q=41.20695,-114.19640 and driving directions from town: https://www.google.com/maps/dir/Montello,+NV+89830/41.20695,-114.19640
+
+One heads up: the last stretch is a public easement over open dirt, not a graded road, so take a truck or SUV, and drive it before you ever tow anything in. It's open ground, so you're welcome to walk it anytime. This 3D tour shows the lot lines over the terrain if you want a look first: https://parcelview.com/listing/744578cc4134b5e1385c5bfbf65af249/
+
+Parcel number is 015-101-077. BLM public land is about 470 feet away. It's $1,500 cash, or $1 down and $75 a month for 24 months, no credit check.
+
+Are you planning to drive out soon, or would you like more photos first?
+
+--- VERSION 1 (email): same content, email shape ---
+
+Subject: Directions to the 0.12 acre lot near Montello, NV
+
+Hi Vivek,
+
+Thanks for reaching out on Land.com about the 0.12 acre lot in Elko County. It's still available, and here's how to find it.
+
+The lot sits about 7 miles south of Montello, NV 89830, roughly an 11 minute drive. GPS: 41.20695, -114.19640
+
+Map pin: https://maps.google.com/?q=41.20695,-114.19640
+Driving directions from Montello: https://www.google.com/maps/dir/Montello,+NV+89830/41.20695,-114.19640
+3D parcel tour with the lot lines drawn over the terrain: https://parcelview.com/listing/744578cc4134b5e1385c5bfbf65af249/
+
+The last stretch is a public easement over natural dirt, not a graded or paved road, so a truck or SUV is the right vehicle, and I'd drive it before towing anything in. It's open ground and you're welcome to walk it anytime. BLM public land starts about 470 feet from the lot.
+
+Parcel number: 015-101-077
+Price: $1,500 cash, or $1 down and $75 a month for 24 months, no banks and no credit check.
+
+If you tell me when you're heading out I'll make sure you have everything you need, and I'm happy to answer any questions by email or text.
+
+Daniel
+
+[operator's standard email signature follows: name, Aloha Property Investments LLC, email, office phone]
+
+--- VERSION 2: lot is under contract, keep the lead warm ---
+
+Hi Vivek, this is Daniel. Thanks for asking about the 0.12 acre lot near Montello on Land.com.
+
+Honest update: that lot went under contract recently. I own several lots in the same block, same size and the same $1,500 or $1 down and $75 a month, so if you're planning a trip out I can send you the pin for one that's open. Want me to do that?
+
+--- Notes ---
+
+- No turn-by-turn directions exist in the repo, only "7.3 miles from Montello, 11 minutes" and "public easement over dirt". The draft uses the pin and a Google Maps directions link instead of invented turns. If you know the actual route (which road out of Montello, where it turns off), add a sentence after the links.
+- "7 miles south" comes from the pin: 41.207 vs Montello at about 41.26 latitude, same longitude, so roughly 4 miles south in a straight line and 7.3 by road. Check it against the map once before sending.
+- Numbers match the live Land.com ad and task metadata: $1,500 cash, $1 down then $75/mo x 24, 470 ft to BLM, 7.3 mi to Montello. The $249 doc fee and 30 day money back are left out for length; state both before any agreement goes out.
+- Chicago area code, so an in-person visit may be a while off; the closing question is there to learn whether this is a real trip or a browse.
+- If he asks about living on it full time, use the same answer as Jack's reply 2 (NZ, unbuildable, campsite use; cross-sell Homestead Corner 2.27 ac if a homesite is the goal).

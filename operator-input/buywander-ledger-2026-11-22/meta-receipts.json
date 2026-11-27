@@ -1,0 +1,914 @@
+[
+ {
+  "received": "2026-11-21",
+  "amount": 20.87,
+  "range": "Nov 19, 2026, 12:00\u202fAM - Nov 20, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Nov 19, 2026.",
+  "txn": "30173794055641387-29794865333534262",
+  "ref": "MPMP3HADJ4"
+ },
+ {
+  "received": "2026-11-20",
+  "amount": 34.0,
+  "range": "Nov 17, 2026, 12:00\u202fAM - Nov 20, 2026, 5:38\u202fAM",
+  "reason": "You're being billed because you reached your $34.00 payment threshold.",
+  "txn": "30129667800054013-29747600324927426",
+  "ref": "U33CBGJDJ4"
+ },
+ {
+  "received": "2026-11-18",
+  "amount": 34.0,
+  "range": "Nov 16, 2026, 12:00\u202fAM - Nov 18, 2026, 2:45\u202fPM",
+  "reason": "You're being billed because you reached your $34.00 payment threshold.",
+  "txn": "29783615381325922-29708341585519965",
+  "ref": "YFCLYGWCJ4"
+ },
+ {
+  "received": "2026-11-17",
+  "amount": 33.76,
+  "range": "Nov 14, 2026, 12:00\u202fAM - Nov 16, 2026, 5:40\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29641225948898196-29656350034052462",
+  "ref": "PT5PDFSCJ4"
+ },
+ {
+  "received": "2026-11-10",
+  "amount": 2.24,
+  "range": "Nov 8, 2026, 12:00\u202fAM - Nov 8, 2026, 11:59\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29522378447449617-29670235402663921",
+  "ref": "7KBZ8ESDJ4"
+ },
+ {
+  "received": "2026-11-08",
+  "amount": 4.42,
+  "range": "Nov 6, 2026, 12:00\u202fAM - Nov 8, 2026, 6:48\u202fAM",
+  "reason": "No reason available.",
+  "txn": "29391522200535239-29666599669694158",
+  "ref": "HKN4FEJDJ4"
+ },
+ {
+  "received": "2026-11-08",
+  "amount": 0.19,
+  "range": "Nov 7, 2026, 12:00\u202fAM - Nov 7, 2026, 11:59\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29528641440156648-29666601413027317",
+  "ref": null
+ },
+ {
+  "received": "2026-11-06",
+  "amount": 0.89,
+  "range": "Nov 6, 2026, 12:00\u202fAM - Nov 6, 2026, 12:20\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29614352488252214-29499123073108485",
+  "ref": "PUW3PDSDJ4"
+ },
+ {
+  "received": "2026-11-06",
+  "amount": 3.45,
+  "range": "Nov 4, 2026, 12:00\u202fAM - Nov 6, 2026, 12:20\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29605277425826383-29606569229030539",
+  "ref": "V9KXWD2DJ4"
+ },
+ {
+  "received": "2026-11-05",
+  "amount": 3.2,
+  "range": "Nov 3, 2026, 12:00\u202fAM - Nov 4, 2026, 7:20\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29492169903803808-29480564421631019",
+  "ref": "E2PDND2DJ4"
+ },
+ {
+  "received": "2026-11-05",
+  "amount": 0.01,
+  "range": "Nov 4, 2026, 12:00\u202fAM - Nov 4, 2026, 7:20\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29361979003489559-29453372547683546",
+  "ref": "VAZDHD6DJ4"
+ },
+ {
+  "received": "2026-11-04",
+  "amount": 3.0,
+  "range": "Nov 2, 2026, 12:00\u202fAM - Nov 2, 2026, 11:59\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29431151036572358-29561523856868410",
+  "ref": "P2C94HNDJ4"
+ },
+ {
+  "received": "2026-11-04",
+  "amount": 3.34,
+  "range": "Nov 2, 2026, 12:00\u202fAM - Nov 3, 2026, 10:14\u202fPM",
+  "reason": "No reason available.",
+  "txn": "29568614549492675-29465121529841975",
+  "ref": "7RVJDEADJ4"
+ },
+ {
+  "received": "2026-06-11",
+  "amount": 6.54,
+  "range": "Jun 8, 2026, 12:00\u202fAM - Jun 9, 2026, 11:59\u202fPM",
+  "reason": "No reason available.",
+  "txn": "27504488912571922-27509539285400221",
+  "ref": "7GMKPWRDJ2"
+ },
+ {
+  "received": "2026-06-08",
+  "amount": 10.5,
+  "range": "Jun 7, 2026, 12:00\u202fAM - Jun 8, 2026, 7:42\u202fAM",
+  "reason": "No reason available.",
+  "txn": "27374689398885209-27475063438847807",
+  "ref": "PADMPSVDJ2"
+ },
+ {
+  "received": "2026-06-07",
+  "amount": 23.5,
+  "range": "May 26, 2026, 12:00\u202fAM - Jun 7, 2026, 6:24\u202fAM",
+  "reason": "No reason available.",
+  "txn": "27356695757351240-27362372506783565",
+  "ref": "2XQ4LSVDJ2"
+ },
+ {
+  "received": "2026-06-07",
+  "amount": 0.04,
+  "range": "Jun 7, 2026, 12:00\u202fAM - Jun 7, 2026, 6:24\u202fAM",
+  "reason": "No reason available.",
+  "txn": "27455895320764618-27347484174939071",
+  "ref": "PFNB8WRDJ2"
+ },
+ {
+  "received": "2026-05-27",
+  "amount": 4.32,
+  "range": "May 24, 2026, 12:00\u202fAM - May 27, 2026, 1:33\u202fAM",
+  "reason": "No reason available.",
+  "txn": "27299978496356303-27191199587234193",
+  "ref": "6QGMKRMDJ2"
+ },
+ {
+  "received": "2026-05-23",
+  "amount": 1.58,
+  "range": "May 22, 2026, 12:00\u202fAM - May 22, 2026, 11:59\u202fPM",
+  "reason": "No reason available.",
+  "txn": "27185854071102081-27542145285472957",
+  "ref": "EMSKRQ9DJ2"
+ },
+ {
+  "received": "2026-05-21",
+  "amount": 6.99,
+  "range": "May 16, 2026, 12:00\u202fAM - May 19, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since May 16, 2026.",
+  "txn": "27113461831674641-27518029457884540",
+  "ref": "EW76HQVDJ2"
+ },
+ {
+  "received": "2026-05-14",
+  "amount": 2.57,
+  "range": "May 12, 2026, 12:00\u202fAM - May 14, 2026, 1:49\u202fPM",
+  "reason": "No reason available.",
+  "txn": "27130353986652088-27137733415914146",
+  "ref": "4CBE5QMDJ2"
+ },
+ {
+  "received": "2026-05-13",
+  "amount": 2.12,
+  "range": "May 11, 2026, 12:00\u202fAM - May 13, 2026, 6:22\u202fAM",
+  "reason": "No reason available.",
+  "txn": "27025313133822843-27136806956006788",
+  "ref": "5649NP5DJ2"
+ },
+ {
+  "received": "2026-05-12",
+  "amount": 2.22,
+  "range": "May 10, 2026, 12:00\u202fAM - May 12, 2026, 2:49\u202fAM",
+  "reason": "No reason available.",
+  "txn": "27393043790383108-27037099965977493",
+  "ref": "LNU5ZSRDJ2"
+ },
+ {
+  "received": "2026-05-11",
+  "amount": 3.24,
+  "range": "May 8, 2026, 12:00\u202fAM - May 11, 2026, 6:22\u202fAM",
+  "reason": "No reason available.",
+  "txn": "26959915077029310-27025311170489706",
+  "ref": "9S3WFQZCJ2"
+ },
+ {
+  "received": "2026-05-07",
+  "amount": 3.16,
+  "range": "May 4, 2026, 12:00\u202fAM - May 7, 2026, 6:21\u202fAM",
+  "reason": "No reason available.",
+  "txn": "26907292885624863-26837753645912120",
+  "ref": "JTF3FSRDJ2"
+ },
+ {
+  "received": "2026-05-07",
+  "amount": 2.16,
+  "range": "May 6, 2026, 12:00\u202fAM - May 6, 2026, 11:59\u202fPM",
+  "reason": "No reason available.",
+  "txn": "26940224025665084-26940224098998410",
+  "ref": "ZAKJTNVDJ2"
+ },
+ {
+  "received": "2026-05-05",
+  "amount": 2.03,
+  "range": "Mar 23, 2026, 12:00\u202fAM - May 4, 2026, 11:59\u202fPM",
+  "reason": "This is your monthly bill.",
+  "txn": "26891653187188833-27012909788396510",
+  "ref": "4ZV8QN5DJ2"
+ },
+ {
+  "received": "2026-03-24",
+  "amount": 12.09,
+  "range": "Mar 21, 2026, 12:00\u202fAM - Mar 23, 2026, 9:57\u202fPM",
+  "reason": "No reason available.",
+  "txn": "26489792144041613-26407043705649789",
+  "ref": "54SWAKZCJ2"
+ },
+ {
+  "received": "2026-03-22",
+  "amount": 6.88,
+  "range": "Mar 21, 2026, 12:00\u202fAM - Mar 21, 2026, 9:56\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26361117500242407-26384865284534295",
+  "ref": "D5KYWHVDJ2"
+ },
+ {
+  "received": "2026-03-21",
+  "amount": 6.26,
+  "range": "Mar 19, 2026, 12:00\u202fAM - Mar 20, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Mar 19, 2026.",
+  "txn": "26482952771392217-26774297978924362",
+  "ref": "GEQRUJHDJ2"
+ },
+ {
+  "received": "2026-03-20",
+  "amount": 11.0,
+  "range": "Mar 18, 2026, 12:00\u202fAM - Mar 19, 2026, 9:56\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26486855797668577-26369055556115270",
+  "ref": "WEBFMJDDJ2"
+ },
+ {
+  "received": "2026-03-20",
+  "amount": 6.0,
+  "range": "Mar 17, 2026, 12:00\u202fAM - Mar 18, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26339888859031941-26486855451001945",
+  "ref": "VM77QHVDJ2"
+ },
+ {
+  "received": "2026-03-12",
+  "amount": 8.23,
+  "range": "Mar 10, 2026, 12:00\u202fAM - Mar 10, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26269167449437415-26381726971514798",
+  "ref": "D4WJWHDDJ2"
+ },
+ {
+  "received": "2026-03-10",
+  "amount": 13.02,
+  "range": "Mar 9, 2026, 12:00\u202fAM - Mar 10, 2026, 7:06\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26150201324667359-26261725966848231",
+  "ref": "VPP8TGVCJ2"
+ },
+ {
+  "received": "2026-03-09",
+  "amount": 18.72,
+  "range": "Mar 7, 2026, 12:00\u202fAM - Mar 9, 2026, 11:53\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26351316554555840-26351316591222503",
+  "ref": "YCQSQGVCJ2"
+ },
+ {
+  "received": "2026-03-08",
+  "amount": 8.0,
+  "range": "Mar 7, 2026, 12:00\u202fAM - Mar 8, 2026, 7:06\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26630636619957166-26234933719527461",
+  "ref": "6PECKHHDJ2"
+ },
+ {
+  "received": "2026-02-24",
+  "amount": 19.42,
+  "range": "Feb 21, 2026, 12:00\u202fAM - Feb 22, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26138231725864326-26118031904550972",
+  "ref": "RSDDGFVCJ2"
+ },
+ {
+  "received": "2026-02-22",
+  "amount": 6.0,
+  "range": "Feb 20, 2026, 12:00\u202fAM - Feb 20, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26171823479171815-26192106080476888",
+  "ref": "UDWPJGZCJ2"
+ },
+ {
+  "received": "2026-02-22",
+  "amount": 26.39,
+  "range": "Feb 19, 2026, 12:00\u202fAM - Feb 21, 2026, 8:02\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26098843696469793-26007868158900677",
+  "ref": "N8GUAFVCJ2"
+ },
+ {
+  "received": "2026-02-21",
+  "amount": 1.76,
+  "range": "Feb 19, 2026, 12:00\u202fAM - Feb 19, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Feb 19, 2026.",
+  "txn": "26183730897981073-26076373508716809",
+  "ref": "E8TGCF9DJ2"
+ },
+ {
+  "received": "2026-02-10",
+  "amount": 4.89,
+  "range": "Feb 8, 2026, 12:00\u202fAM - Feb 9, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Feb 8, 2026.",
+  "txn": "25984300141257483-26378774595143371",
+  "ref": "T4PVBEVDJ2"
+ },
+ {
+  "received": "2026-02-09",
+  "amount": 6.44,
+  "range": "Feb 6, 2026, 12:00\u202fAM - Feb 8, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25958739380480225-26062701593417339",
+  "ref": "SW7J4FHDJ2"
+ },
+ {
+  "received": "2026-02-07",
+  "amount": 6.0,
+  "range": "Feb 6, 2026, 12:00\u202fAM - Feb 7, 2026, 12:07\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26042307218790109-26042867642067401",
+  "ref": "3P8H2EVDJ2"
+ },
+ {
+  "received": "2026-02-07",
+  "amount": 0.62,
+  "range": "Feb 6, 2026, 12:00\u202fAM - Feb 6, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26042867942067371-26076726525348175",
+  "ref": "ES8H2EVDJ2"
+ },
+ {
+  "received": "2026-02-03",
+  "amount": 3.49,
+  "range": "Feb 1, 2026, 12:00\u202fAM - Feb 2, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25806930295661132-26006367729050726",
+  "ref": "MUFELEHDJ2"
+ },
+ {
+  "received": "2026-02-02",
+  "amount": 13.86,
+  "range": "Feb 1, 2026, 12:00\u202fAM - Feb 1, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Feb 1, 2026.",
+  "txn": "25909891725364991-26296891669998331",
+  "ref": "QTQKSEZCJ2"
+ },
+ {
+  "received": "2026-02-01",
+  "amount": 28.0,
+  "range": "Jan 30, 2026, 12:00\u202fAM - Feb 1, 2026, 1:16\u202fPM",
+  "reason": "You're being billed because you reached your $28.00 payment threshold.",
+  "txn": "26004636905890471-25806929312327897",
+  "ref": "7W32MD9DJ2"
+ },
+ {
+  "received": "2026-01-31",
+  "amount": 4.33,
+  "range": "Jan 30, 2026, 12:00\u202fAM - Jan 30, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Jan 30, 2026.",
+  "txn": "25976665998687566-26010762068611288",
+  "ref": "XVA3CEDDJ2"
+ },
+ {
+  "received": "2026-01-30",
+  "amount": 10.0,
+  "range": "Jan 30, 2026, 12:00\u202fAM - Jan 30, 2026, 3:34\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25915023118185189-25789771474043681",
+  "ref": "MPKAAEDDJ2"
+ },
+ {
+  "received": "2026-01-30",
+  "amount": 0.02,
+  "range": "Jan 30, 2026, 12:00\u202fAM - Jan 30, 2026, 3:34\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25864554769898685-26273509849003180",
+  "ref": "LRKAAEDDJ2"
+ },
+ {
+  "received": "2026-01-28",
+  "amount": 12.9,
+  "range": "Jan 25, 2026, 12:00\u202fAM - Jan 27, 2026, 5:47\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "26224165673937598-25889065487447619",
+  "ref": "MK8KQGRDJ2"
+ },
+ {
+  "received": "2026-01-27",
+  "amount": 3.75,
+  "range": "Jan 25, 2026, 12:00\u202fAM - Jan 25, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Jan 25, 2026.",
+  "txn": "25934680806219418-25881977851489716",
+  "ref": "YT5WXDDDJ2"
+ },
+ {
+  "received": "2026-01-26",
+  "amount": 24.91,
+  "range": "Jan 24, 2026, 12:00\u202fAM - Jan 25, 2026, 5:47\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25740944095593086-25837337119287119",
+  "ref": "FZ5U5EZCJ2"
+ },
+ {
+  "received": "2026-01-26",
+  "amount": 2.0,
+  "range": "Jan 24, 2026, 12:00\u202fAM - Jan 24, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25901065159580984-25740943855593110",
+  "ref": "QA8QXCVDJ2"
+ },
+ {
+  "received": "2026-01-25",
+  "amount": 1.04,
+  "range": "Jan 23, 2026, 12:00\u202fAM - Jan 23, 2026, 11:59\u202fPM",
+  "reason": "Ads spend since Jan 23, 2026.",
+  "txn": "25815401624814008-26217367014617464",
+  "ref": "5UC4BDMDJ2"
+ },
+ {
+  "received": "2026-01-13",
+  "amount": 11.77,
+  "range": "Jan 10, 2026, 12:00\u202fAM - Jan 12, 2026, 11:36\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25675163238837840-25707476528939847",
+  "ref": "34ZFSBVCJ2"
+ },
+ {
+  "received": "2026-01-11",
+  "amount": 5.03,
+  "range": "Dec 15, 2025, 12:00\u202fAM - Jan 9, 2026, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25585110547843109-25815520961468734",
+  "ref": "MN6NMBVCJ2"
+ },
+ {
+  "received": "2026-01-11",
+  "amount": 13.01,
+  "range": "Jan 9, 2026, 12:00\u202fAM - Jan 10, 2026, 11:35\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25780583331629167-25602088956145268",
+  "ref": "JMKXKCHDJ2"
+ },
+ {
+  "received": "2025-12-16",
+  "amount": 6.61,
+  "range": "Dec 15, 2025, 12:00\u202fAM - Dec 15, 2025, 11:59\u202fPM",
+  "reason": "Ads spend since Dec 15, 2025.",
+  "txn": "25513537955000376-25479634325057402",
+  "ref": "T5GE7AMDJ2"
+ },
+ {
+  "received": "2025-12-15",
+  "amount": 2.97,
+  "range": "Dec 14, 2025, 12:00\u202fAM - Dec 15, 2025, 10:12\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25860079067012929-25860079107012925",
+  "ref": "Z7PBS99DJ2"
+ },
+ {
+  "received": "2025-12-15",
+  "amount": 9.22,
+  "range": "Dec 14, 2025, 12:00\u202fAM - Dec 14, 2025, 11:00\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25552765264410977-25375684562119043",
+  "ref": "LC33JADDJ2"
+ },
+ {
+  "received": "2025-12-14",
+  "amount": 6.13,
+  "range": "Dec 12, 2025, 12:00\u202fAM - Dec 13, 2025, 11:59\u202fPM",
+  "reason": "Ads spend since Dec 12, 2025.",
+  "txn": "25545037031850466-25370101246010708",
+  "ref": "TXVGP99DJ2"
+ },
+ {
+  "received": "2025-12-13",
+  "amount": 5.31,
+  "range": "Dec 12, 2025, 12:00\u202fAM - Dec 13, 2025, 10:11\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25575226828831483-25537899935897509",
+  "ref": "UHQKG9VCJ2"
+ },
+ {
+  "received": "2025-12-13",
+  "amount": 2.93,
+  "range": "Dec 11, 2025, 12:00\u202fAM - Dec 12, 2025, 6:26\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25569365419417624-25357267233960776",
+  "ref": "99TRK99DJ2"
+ },
+ {
+  "received": "2025-12-12",
+  "amount": 4.46,
+  "range": "Dec 11, 2025, 12:00\u202fAM - Dec 11, 2025, 11:59\u202fPM",
+  "reason": "Ads spend since Dec 11, 2025.",
+  "txn": "25431711423183032-25832657889755047",
+  "ref": "7EFDV9MDJ2"
+ },
+ {
+  "received": "2025-12-11",
+  "amount": 0.86,
+  "range": "Dec 11, 2025, 12:00\u202fAM - Dec 11, 2025, 10:11\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25825228980497938-25436760692678099",
+  "ref": "TXG6B9VCJ2"
+ },
+ {
+  "received": "2025-12-11",
+  "amount": 6.0,
+  "range": "Dec 10, 2025, 12:00\u202fAM - Dec 11, 2025, 10:11\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25396523570035143-25825228713831298",
+  "ref": "2757C95DJ2"
+ },
+ {
+  "received": "2025-12-10",
+  "amount": 5.03,
+  "range": "Dec 9, 2025, 12:00\u202fAM - Dec 9, 2025, 11:59\u202fPM",
+  "reason": "Ads spend since Dec 9, 2025.",
+  "txn": "25426139937073508-25404277589259741",
+  "ref": "X38ZGAZCJ2"
+ },
+ {
+  "received": "2025-12-02",
+  "amount": 4.0,
+  "range": "Nov 29, 2025, 12:00\u202fAM - Nov 30, 2025, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25434424596245044-25386950794325760",
+  "ref": "QD6SG9DDJ2"
+ },
+ {
+  "received": "2025-11-30",
+  "amount": 6.16,
+  "range": "Nov 28, 2025, 12:00\u202fAM - Nov 29, 2025, 7:06\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25245690808451753-25335558946131608",
+  "ref": "9XL9P9ZCJ2"
+ },
+ {
+  "received": "2025-11-29",
+  "amount": 13.02,
+  "range": "Nov 27, 2025, 12:00\u202fAM - Nov 29, 2025, 9:13\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25721099480910889-25453935544293946",
+  "ref": "7GSCN9ZCJ2"
+ },
+ {
+  "received": "2025-11-24",
+  "amount": 1.42,
+  "range": "Nov 22, 2025, 12:00\u202fAM - Nov 23, 2025, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25288984564122380-25278179238536252",
+  "ref": "6N54Z7VCJ2"
+ },
+ {
+  "received": "2025-11-24",
+  "amount": 7.76,
+  "range": "Nov 21, 2025, 12:00\u202fAM - Nov 22, 2025, 11:59\u202fPM",
+  "reason": "Ads spend since Nov 21, 2025.",
+  "txn": "25288005734220263-25266763956344439",
+  "ref": "L8NV685DJ2"
+ },
+ {
+  "received": "2025-11-22",
+  "amount": 9.88,
+  "range": "Nov 20, 2025, 12:00\u202fAM - Nov 22, 2025, 4:27\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25307932342227606-25269585816062256",
+  "ref": null
+ },
+ {
+  "received": "2025-11-21",
+  "amount": 5.37,
+  "range": "Nov 19, 2025, 12:00\u202fAM - Nov 20, 2025, 11:59\u202fPM",
+  "reason": "Ads spend since Nov 19, 2025.",
+  "txn": "25252982534389256-25299609356393238",
+  "ref": "FTE6FBRDJ2"
+ },
+ {
+  "received": "2025-11-20",
+  "amount": 3.05,
+  "range": "Sep 8, 2025, 12:00\u202fAM - Nov 20, 2025, 4:26\u202fAM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "25236177482736428-25374490582238443",
+  "ref": "V9WZL7VCJ2"
+ },
+ {
+  "received": "2025-09-08",
+  "amount": 17.8,
+  "range": "Sep 6, 2025, 12:00\u202fAM - Sep 8, 2025, 3:15\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "24521246854229490-24616620554692123",
+  "ref": "9BXS62DDJ2"
+ },
+ {
+  "received": "2025-09-06",
+  "amount": 9.0,
+  "range": "Sep 5, 2025, 12:00\u202fAM - Sep 6, 2025, 3:14\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "24646581878362654-24445249798495862",
+  "ref": "RZT84ZUCJ2"
+ },
+ {
+  "received": "2025-08-19",
+  "amount": 1.21,
+  "range": "Aug 16, 2025, 12:00\u202fAM - Aug 17, 2025, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "24498465963174247-24345782938442550",
+  "ref": "NRX3F3RDJ2"
+ },
+ {
+  "received": "2025-08-16",
+  "amount": 21.0,
+  "range": "Aug 15, 2025, 12:00\u202fAM - Aug 16, 2025, 4:54\u202fPM",
+  "reason": "You're being billed because you reached your $21.00 payment threshold.",
+  "txn": "24335206146166904-24329747813379398",
+  "ref": "WNTAHXUCJ2"
+ },
+ {
+  "received": "2025-08-16",
+  "amount": 19.0,
+  "range": "Aug 15, 2025, 12:00\u202fAM - Aug 16, 2025, 6:43\u202fAM",
+  "reason": "You're being billed because you reached your $19.00 payment threshold.",
+  "txn": "24314536124900565-24423489197338595",
+  "ref": "HX9XZXLDJ2"
+ },
+ {
+  "received": "2025-08-16",
+  "amount": 17.0,
+  "range": "Aug 15, 2025, 12:00\u202fAM - Aug 15, 2025, 9:46\u202fPM",
+  "reason": "You're being billed because you reached your $17.00 payment threshold.",
+  "txn": "24314048578282653-24257992950554882",
+  "ref": "J9WKJX4DJ2"
+ },
+ {
+  "received": "2025-08-16",
+  "amount": 15.0,
+  "range": "Aug 15, 2025, 12:00\u202fAM - Aug 15, 2025, 8:18\u202fPM",
+  "reason": "You're being billed because you reached your $15.00 payment threshold.",
+  "txn": "24725183470502500-24375434908810692",
+  "ref": "CYHNZXLDJ2"
+ },
+ {
+  "received": "2025-08-13",
+  "amount": 6.17,
+  "range": "Aug 10, 2025, 12:00\u202fAM - Aug 11, 2025, 11:59\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "24302797046074475-24400738699613645",
+  "ref": "PKKUGX8DJ2"
+ },
+ {
+  "received": "2025-08-11",
+  "amount": 11.0,
+  "range": "Aug 10, 2025, 12:00\u202fAM - Aug 11, 2025, 8:48\u202fAM",
+  "reason": "You're being billed because you reached your $11.00 payment threshold.",
+  "txn": "24681791001508414-24292932860394233",
+  "ref": "WJAZZXGDJ2"
+ },
+ {
+  "received": "2025-08-11",
+  "amount": 10.0,
+  "range": "Aug 10, 2025, 12:00\u202fAM - Aug 10, 2025, 8:02\u202fPM",
+  "reason": "You're being billed because you reached your $10.00 payment threshold.",
+  "txn": "24267272646293580-24288109940876525",
+  "ref": "S3CZ8X8DJ2"
+ },
+ {
+  "received": "2025-08-10",
+  "amount": 8.0,
+  "range": "Aug 9, 2025, 12:00\u202fAM - Aug 10, 2025, 12:48\u202fAM",
+  "reason": "You're being billed because you reached your $8.00 payment threshold.",
+  "txn": "24414681868219324-24263187256702119",
+  "ref": "3D8WYWUCJ2"
+ },
+ {
+  "received": "2025-08-09",
+  "amount": 7.0,
+  "range": "Aug 9, 2025, 12:00\u202fAM - Aug 9, 2025, 4:45\u202fPM",
+  "reason": "You're being billed because you reached your $7.00 payment threshold.",
+  "txn": "24266281539726026-24260460996974745",
+  "ref": "UWGK2X4DJ2"
+ },
+ {
+  "received": "2025-08-09",
+  "amount": 6.0,
+  "range": "Aug 9, 2025, 12:00\u202fAM - Aug 9, 2025, 12:17\u202fPM",
+  "reason": "You're being billed because you reached your $6.00 payment threshold.",
+  "txn": "24278739245146923-24280568608297320",
+  "ref": "G3822X4DJ2"
+ },
+ {
+  "received": "2025-08-09",
+  "amount": 5.0,
+  "range": "Aug 8, 2025, 12:00\u202fAM - Aug 9, 2025, 7:49\u202fAM",
+  "reason": "You're being billed because you reached your $5.00 payment threshold.",
+  "txn": "24407825082238336-24275282795492573",
+  "ref": "8ML35X8DJ2"
+ },
+ {
+  "received": "2025-08-09",
+  "amount": 4.0,
+  "range": "Aug 8, 2025, 12:00\u202fAM - Aug 8, 2025, 10:18\u202fPM",
+  "reason": "You're being billed because you reached your $4.00 payment threshold.",
+  "txn": "24259516357069211-24359518713735644",
+  "ref": "PBLR4X8DJ2"
+ },
+ {
+  "received": "2025-08-09",
+  "amount": 3.0,
+  "range": "Aug 8, 2025, 12:00\u202fAM - Aug 8, 2025, 7:18\u202fPM",
+  "reason": "You're being billed because you reached your $3.00 payment threshold.",
+  "txn": "24263087096712138-24358422510511931",
+  "ref": "BG7URXGDJ2"
+ },
+ {
+  "received": "2025-05-17",
+  "amount": 2.86,
+  "range": "May 15, 2025, 12:00\u202fAM - May 16, 2025, 11:59\u202fPM",
+  "reason": "You requested this manual payment.",
+  "txn": "9889487891165301-9908655402581881",
+  "ref": "Q68Q6RUDJ2"
+ },
+ {
+  "received": "2025-05-17",
+  "amount": 2.86,
+  "range": "May 15, 2025, 12:00\u202fAM - May 16, 2025, 11:59\u202fPM",
+  "reason": "You requested this manual payment.",
+  "txn": "9889487891165301-9908655402581881",
+  "ref": "Q68Q6RUDJ2"
+ },
+ {
+  "received": "2025-05-16",
+  "amount": 3.0,
+  "range": "May 14, 2025, 12:00\u202fAM - May 16, 2025, 10:47\u202fAM",
+  "reason": "You're being billed because you reached your $3.00 payment threshold.",
+  "txn": "23971124119241776-9759724444141640",
+  "ref": "JL7TWRGDJ2"
+ },
+ {
+  "received": "2025-05-16",
+  "amount": 3.0,
+  "range": "May 14, 2025, 12:00\u202fAM - May 16, 2025, 10:47\u202fAM",
+  "reason": "You're being billed because you reached your $3.00 payment threshold.",
+  "txn": "23971124119241776-9759724444141640",
+  "ref": "JL7TWRGDJ2"
+ },
+ {
+  "received": "2025-05-16",
+  "amount": 3.0,
+  "range": "May 15, 2025, 12:00\u202fAM - May 15, 2025, 9:31\u202fPM",
+  "reason": "You're being billed because you reached your $3.00 payment threshold.",
+  "txn": "9926256787488410-9827768030670618",
+  "ref": "RZ642RUDJ2"
+ },
+ {
+  "received": "2025-05-16",
+  "amount": 3.0,
+  "range": "May 15, 2025, 12:00\u202fAM - May 15, 2025, 9:31\u202fPM",
+  "reason": "You're being billed because you reached your $3.00 payment threshold.",
+  "txn": "9926256787488410-9827768030670618",
+  "ref": "RZ642RUDJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 15, 2025, 12:00\u202fAM - May 15, 2025, 4:30\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9890223227758432-9871257106321713",
+  "ref": "N6V2CUQDJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 15, 2025, 12:00\u202fAM - May 15, 2025, 4:30\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9890223227758432-9871257106321713",
+  "ref": "N6V2CUQDJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 15, 2025, 12:00\u202fAM - May 15, 2025, 12:57\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9965276780253073-9922927204488035",
+  "ref": "MQPCURGDJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 15, 2025, 12:00\u202fAM - May 15, 2025, 12:57\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9965276780253073-9922927204488035",
+  "ref": "MQPCURGDJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 14, 2025, 12:00\u202fAM - May 15, 2025, 8:04\u202fAM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9808218215958932-9868158519964905",
+  "ref": "VKHJTQ4DJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 14, 2025, 12:00\u202fAM - May 15, 2025, 8:04\u202fAM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9808218215958932-9868158519964905",
+  "ref": "VKHJTQ4DJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 13, 2025, 12:00\u202fAM - May 14, 2025, 8:37\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9804088536371900-9818581331589288",
+  "ref": "6QPCSQ4DJ2"
+ },
+ {
+  "received": "2025-05-15",
+  "amount": 2.0,
+  "range": "May 13, 2025, 12:00\u202fAM - May 14, 2025, 8:37\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9804088536371900-9818581331589288",
+  "ref": "6QPCSQ4DJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.0,
+  "range": "May 14, 2025, 12:00\u202fAM - May 14, 2025, 2:51\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "23954430830911105-9880792798701475",
+  "ref": "ADM66SYCJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.0,
+  "range": "May 14, 2025, 12:00\u202fAM - May 14, 2025, 2:51\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "23954430830911105-9880792798701475",
+  "ref": "ADM66SYCJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.0,
+  "range": "May 13, 2025, 12:00\u202fAM - May 14, 2025, 10:00\u202fAM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9808730372574381-9859955277451896",
+  "ref": "FNGL5SYCJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.0,
+  "range": "May 13, 2025, 12:00\u202fAM - May 14, 2025, 10:00\u202fAM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9808730372574381-9859955277451896",
+  "ref": "FNGL5SYCJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.0,
+  "range": "May 13, 2025, 12:00\u202fAM - May 13, 2025, 10:01\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9873861172727971-23947539764933545",
+  "ref": "B22BSQUCJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.0,
+  "range": "May 13, 2025, 12:00\u202fAM - May 13, 2025, 10:01\u202fPM",
+  "reason": "You're being billed because you reached your $2.00 payment threshold.",
+  "txn": "9873861172727971-23947539764933545",
+  "ref": "B22BSQUCJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.03,
+  "range": "Aug 23, 2023, 12:00\u202fAM - May 13, 2025, 6:14\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "9853666084747482-23946065975080924",
+  "ref": "J3FHUQUDJ2"
+ },
+ {
+  "received": "2025-05-14",
+  "amount": 2.03,
+  "range": "Aug 23, 2023, 12:00\u202fAM - May 13, 2025, 6:14\u202fPM",
+  "reason": "A manual payment was requested on this account.",
+  "txn": "9853666084747482-23946065975080924",
+  "ref": "J3FHUQUDJ2"
+ }
+]

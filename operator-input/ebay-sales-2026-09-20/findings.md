@@ -135,28 +135,56 @@ already knows what he wants. His original order 109 should be cancelled in Selle
 "Buyer asked to cancel," per the late-bid-cancellation guidance in seller-terms.md; no metrics
 hit) once he confirms cash or terms on the 0.12 ac lot.
 
-Drafted, not yet sent: `draft-message-heberlein-2.txt`. Confirms the switch, states the 2.27 ac
-order will be cancelled, gives cash ($1,749 total) vs terms ($250 now then $75/mo x 24) on Desert
-Basecamp, and asks for deed name, mailing address, and a cash-or-terms answer.
+SENT 2026-09-23 6:07 pm, as a reply in the hebe-2984 thread: `draft-message-heberlein-2.txt`.
+Confirms the switch, states the 2.27 ac order would be cancelled, gives cash ($1,749 total) vs
+terms ($250 now then $75/mo x 24) on Desert Basecamp, asks for deed name, mailing address, and a
+cash-or-terms answer. Order 109 was cancelled the same day (confirmed by the "You successfully
+canceled an order" emails in the inbox).
 
-Separately, mpro_1306 (Marshall Olsen) has still sent no messages and the Sep 23 5:40 pm PDT
-payment deadline on order 108 has now passed with no payment and no reply. Drafted, not yet sent:
-`draft-message-olsen-followup.txt`. Recaps the terms, asks him to confirm he still wants the lot,
-and states the lot goes back up for sale if there is no reply within 48 hours.
+Separately, `draft-message-olsen-followup.txt` was ALSO already sent, on 2026-09-23 at 6:09 pm,
+recapping terms and warning the lot goes back up if there's no reply within 48 hours. This had
+not been logged here before now; found by reading the live thread on 2026-10-02.
 
-Both drafts are operator review only; nothing has been sent to either buyer since the 2026-09-21
-round.
+## Correction 2026-10-02: Olsen did reply, and eBay.ai auto-answered him
+
+The mpro_1306 thread shows Olsen replied the same evening, Sep 23 6:16 pm: "Zawg I ain't got 2k."
+He is reading the $1,749 cash total as the only option and does not have it.
+
+At 6:36 pm the thread shows a reply offering financing: "If you want you could finance the
+property. You'd just owe the 269.50 up front and monthly payments of $75 for 24 months." This
+was NOT sent by the operator through this workflow. The thread banner reads "eBay.ai has been
+enabled," so this looks like eBay's own AI assistant auto-answering on the seller's behalf. The
+numbers it gave (269.50 down, $75 x 24) are correct per the listing terms, but this happened
+without operator review and without being logged here, which is how it went unnoticed for over a
+week.
+
+Olsen had not replied since the 6:36 pm auto-answer (as of 2026-10-02, nine days of silence,
+despite already being told about the financing option he was missing).
+
+SENT 2026-10-02 3:23 pm, as a reply in the mpro_1306 thread: a final nudge confirming the
+financing terms ($269.50 down, $75/mo x 24) and explicitly giving him an out ("if it's not the
+right fit right now, no hard feelings, just let me know and I'll release the lot") since the
+read on his silence is that he has lost interest, not that he is still deciding. Asks for deed
+name and mailing address if he wants to proceed. No reply yet.
+
+Both Heberlein messages were sent via Claude operating the operator's logged-in eBay session
+directly (Chrome automation), confirmed sent by reading the live thread afterward, not just by
+checking this folder.
 
 ## Still open
 
-- Both 2026-09-24 drafts above need operator review and sending.
-- Order 109 (Heberlein, 2.27 ac) needs cancelling in Seller Hub once he confirms cash/terms on
-  the 0.12 ac lot, so the cancellation reason matches what actually happened.
+- Heberlein (hebe-2984): sent a follow-up 2026-10-02 (no reply as of yet to either the 09-23 or
+  10-02 message). Still waiting on cash/terms, deed name, and mailing address for Desert
+  Basecamp.
+- Olsen (mpro_1306): sent a final nudge 2026-10-02 that explicitly offers him an easy out, since
+  his silence after being told about financing reads as lost interest rather than still deciding.
+  No reply yet. If none comes, next step is relisting Sage Basin.
 - Desert Basecamp has no APN on file and has never been listed; needs both before a contract can
   go out, and a decision on whether it gets a proper eBay listing or is sold as a private-treaty
   deal referencing the existing ad copy.
-- If Olsen does not respond within 48 hours of the follow-up, decide whether to cancel order 108
-  and relist Sage Basin, per the same late-bid-cancellation pattern as order 107.
+- Watch for more eBay.ai auto-answers on either thread; it is answering buyer messages without
+  going through operator review and was not caught here for over a week. Worth checking the eBay
+  account's AI assistant settings if it should not be doing this.
 - The interest-rate decision in "Decisions needed" above is still unresolved and now also applies
   to Desert Basecamp's terms, not just the original two lots.
 - Legal descriptions for all three lots (Sage Basin, Homestead Corner, Desert Basecamp) still need

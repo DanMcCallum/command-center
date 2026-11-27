@@ -1,0 +1,65 @@
+# Facebook Marketplace inquiry, 2026-11-19: Michael, 2.27 acres near Montello NV (APN 011-108-042, Poplar Flats / Homestead Corner)
+
+Listing: https://www.facebook.com/marketplace/item/897478979657979/ (thread title still reads "Escape the City - 2.27 Acres in Montello, Nevada for Only $160/month!"). Thread 1147536708128237 in the Messenger Marketplace folder. Michael started the chat.
+
+RECEIVED (Michael, 12:44 AM browser clock): can I get more info?
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("reply to michael on FB messenger"), shown as Sent in-thread about 12:50 AM browser clock. Corrected terms (2026-11-18), corrected access wording and elevation (2026-11-18 Matthew thread), no phone number:
+
+Hi Michael, happy to. It is 2.27 acres in Elko County, Nevada, parcel 011-108-042, about 6.5 miles southwest of Montello in open sagebrush country at roughly 5,500 feet, with a gentle slope and mountain views. It is off-grid: no power, water or sewer to the lot, so folks out there run solar or a generator and haul water or drill a well. Zoned Agricultural/Residential, no HOA, taxes about $29 a year, and public land is close by for hunting, ATVs and camping. On access, the lot fronts Poplar St, a platted street in the Sunland Acres subdivision, but that street was never graded, so the last stretch is across open ground and a high-clearance vehicle is the way to get there. Price: the ad title is carrying an old number, and the right terms are lower: $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way, no credit check. Map pin: https://www.google.com/maps/place/41.20675,-114.2954 . Photos and details: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ (that page shows $250 down, but for Facebook buyers it is $1 down). You are welcome to drive out and walk it anytime. What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+Notes:
+- Two other Michaels appear in the main chat list (a personal contact and a group chat); this was the only unread Michael and the only one in the Marketplace folder.
+- Katherine was told on 2026-11-19 to drive out any time but her thread still carries the old "legal access on a dirt road" line and no high-clearance note (see katherine-inquiry-2026-11-15/messages.txt).
+
+# Michael, power (same thread)
+
+RECEIVED (Michael, 1:01 AM browser clock): what are we talking to get power there
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Michael replied again asking about power"), in-thread at 1:07 AM browser clock:
+
+Straight answer, Michael: I would plan on solar, not the grid. There is no power line at the lot, and I do not have a utility quote for running one out there, so I will not guess at a number. The utility for that area is Wells Rural Electric (main office 775-752-3328). A new line is quoted per job through their new construction request, the owner provides the easements, and once it is built there is a monthly minimum charge whether you use power or not. Rural line extensions usually run well into five figures once you are any real distance from the nearest line, so for a lot like this it rarely pencils out. What people actually do out there is solar with batteries and a generator for backup. As a rough guide only, a setup for a camper or weekend use is a few thousand dollars or less, and a full-time cabin system is more like $10,000 to $20,000 depending on what you run. If grid power is a must for your plans, call Wells Rural Electric with the parcel number 011-108-042 before you commit and they can tell you where their nearest line is. What are you hoping to run out there?
+
+## What is behind that reply (2026-11-19)
+
+- Checked: wrec.coop lists offices in Wells (775-752-3328), Carlin and West Wendover, and its Building & New Construction page says the applicant provides easements and pays the monthly minimum or facility charge once facilities are built. It gives no prices.
+- Not checked: that Wells Rural Electric is the utility for this parcel (their site does not list Montello; a business directory does), the distance to the nearest power line (the OpenStreetMap query was refused), and any line extension price. The "well into five figures" line and the solar cost ranges are general ballparks, not quotes.
+- First attempt went wrong: the click meant for the compose box opened a different chat (A Gnostic Trek Channel, a read-only broadcast channel), so the typed text went nowhere and nothing was posted there. The message was then retyped in Michael's thread, checked by screenshot, and sent once.
+
+# Michael, rivers and streams (same thread)
+
+RECEIVED (Michael, 1:11 AM browser clock): thank you... not quite sure yet just maybe looking for property to retire on. is there any rivers or streams nearby
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Michael was asking about nearby rivers and streams"), in-thread at 1:47 AM browser clock, sent once:
+
+A retirement spot is a good reason to look out there, Michael, so here is the honest picture on water. There is no river nearby, and no year-round stream close to the lot. This is high desert. I checked the USGS stream maps: a small dry wash runs right by the lot and only carries water after a big storm or snowmelt, and the nearest named drainages are seasonal too, Loray Wash about 2 miles off, Immigrant Creek about 3.5 miles and Montello Creek about 5 miles. The closest water that runs all year is roughly 12 to 14 miles away in a straight line, McDonald Creek to the southeast in the Pilot Range and Thousand Springs Creek to the north, with Dake Reservoir out that way too. So for a home there, water means a well or hauling it in, not a creek. If living near running water is high on your list, this lot is probably not the one, and I would rather tell you that now. If quiet, open space and big views are the draw, it fits well. Which matters more to you?
+
+## Stream data (USGS National Hydrography Dataset, hydro.nationalmap.gov NHD MapServer layers 6 and 12, 2026-11-19)
+
+Straight-line miles from the pin 41.20675, -114.2954; nearest point of each feature.
+
+- Unnamed ephemeral flowline (fcode 46007): 0.04 mi (about 200 ft) from the pin, at 41.2064, -114.2948, so it is on or beside the lot. Whether it crosses the lot was not worked out; the reply says "right by".
+- Intermittent (46003): Loray Wash 2.29; Immigrant Creek 3.50; Montello Creek 4.96; Hoppie Creek 5.67; Charley Creek 6.71; Pilot Creek 7.63; Gamble Creek 10.55.
+- Perennial (46006): McDonald Creek 12.31 (41.0850, -114.1227); East Pequop Creek 13.57; Thousand Springs Creek 13.87; Bettridge Creek 16.84; Pilot Creek upper reach 18.19.
+- Waterbodies: two tiny ponds or stock tanks (0.001 sq km) at 4.3 and 5.4 mi; Dake Reservoir 14.28 mi (0.226 sq km).
+- "In the Pilot Range" for McDonald Creek is from its position, not a named source. "After a big storm or snowmelt" is the general meaning of ephemeral, not an observation of this wash.
+
+# Donavon, 2.27 acres near Montello (Marketplace inbox, Selling tab)
+
+RECEIVED (Donavon Mortensen, 10:13 PM browser clock): What do the lots look like
+
+SENT by the agent at Daniel's instruction ("Reply to Donavon and Natalia on FB messenger"), 2026-11-19. This session had no claude-in-chrome tools (bridge session), so it ran two `claude -p --chrome` sonnet subprocesses from the worker box: one read-only pass to read the threads, one send pass that confirmed the buyer name and listing title in the chat header before typing and before Enter. Shown as Sent in-thread with a ParcelView link preview. Corrected terms, corrected access wording, no phone number:
+
+Hi Donavon, happy to show you. It is one lot, 2.27 acres, and here are the 10 photos of it and the surrounding area, with the map and GPS points for all four corners: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ and a 3D map with the lot lines drawn over the terrain so you can spin around and see how it sits: https://parcelview.com/embed/20ead15e044d75f5e02a7c6c75ad72b0/ . In plain words, it is open sagebrush country in Elko County, Nevada, about 6.5 miles southwest of Montello, at roughly 5,500 feet, with a gentle slope and mountain views. No trees and no buildings, just high desert and sky. It is off-grid, so no power, water or sewer to the lot, and the platted street it fronts was never graded, so the last stretch is across open ground and a high-clearance vehicle is the way in. No HOA, taxes about $29 a year, and public land is close by for hunting, ATVs and camping. One thing to know on price: the ad title is carrying an old number, and the right terms are lower: $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way, no credit check. That listing page shows $250 down, but for Facebook buyers it is $1 down. Map pin if you want to drive out and walk it, any time: https://www.google.com/maps/place/41.20675,-114.2954 . What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+Next: he has not said what he wants the lot for. Answer to that use, then how the purchase works.
+
+# Natalia, Breville Bambino Plus espresso machine (item ad task-1794258587213-a5gv7p, listing https://www.facebook.com/marketplace/item/2192629087997478/)
+
+RECEIVED (Jaimes Ortiz Natalia, 11:22 PM browser clock, in Spanish): Funciona perfecto ?
+
+SENT by the agent the same way, 2026-11-19, in Spanish. Nothing in the repo says the unit has been tested since the 2026-11-09 purchase, so the reply stays with the warehouse grade and the photos, as the ad does. Pickup said as Ogden, no phone number:
+
+Hola Natalia, gracias por preguntar. Te soy honesto: todavía no la he probado yo mismo. Viene de un lote de liquidación y la bodega la calificó como poco usada. En una de las fotos se ven las luces del panel encendidas, pero no he preparado un café ni probado el vaporizador. Tiene manchas de agua y rayitas finas en la bandeja de arriba y algo de residuo de café en la base debajo de la bandeja de goteo, como se ve en las fotos. En las fotos no aparece el portafiltro ni la jarra de leche, así que no cuento con que vengan incluidos. Si te interesa, la enchufamos y la revisas con calma antes de pagar, sin compromiso. La recogida es en Ogden. Daniel
+
+Open for Daniel: has the Breville been plugged in or run yet, and is the portafilter in the lot? If so, tell Natalia (and fix the ad), since the reply says it is untested and the portafilter is not expected.

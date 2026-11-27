@@ -2,16 +2,17 @@
  * Sale price for resale items (BuyWander lots sold on eBay, Facebook
  * Marketplace and KSL). Browser-safe: no node imports.
  *
- * There is exactly one price, and it is the value the nightly BuyWander scan
- * already recommended on: the eBay sold median for the product. The scan's
- * max bid is derived from that median with the bid rule (eBay fee, target
- * margin, buyer cost), so listing at the median is what makes the bid
- * recommendation and the ad agree. The same price goes on every platform.
+ * There is exactly one price, the same on every platform: 75% of the eBay
+ * sold median the nightly BuyWander scan found for the product, rounded up to
+ * a price ending in 5 or 9 (operator decision 2026-11-19; ads at the full
+ * median were selling too slowly). The scan's max bid is sized against the
+ * same share (DEFAULT_BID_RULE.sale_price_share), so the bid recommendation
+ * and the ad agree.
  *
- * This module only rounds that value to a shelf price and reports what it
- * means against the price actually paid, using the same bid rule constants:
- * expected net after eBay fees, profit, margin, and a warning when the margin
- * falls under the target the scan assumed.
+ * This module also reports what that price means against the price actually
+ * paid, using the same bid rule constants: expected net after eBay fees,
+ * profit, margin, and a warning when the margin falls under the target the
+ * scan assumed.
  */
 import { DEFAULT_BID_RULE } from './buywander-types';
 
@@ -30,12 +31,15 @@ export interface PricingOptions {
   ebayPerOrderFee: number;
   /** Margin the nightly bid rule targeted; below it the panel warns. */
   targetMargin: number;
+  /** Share of the eBay sold median to ask, e.g. 0.75. */
+  salePriceShare: number;
 }
 
 export const DEFAULT_PRICING_OPTIONS: PricingOptions = {
   ebayFeeRate: DEFAULT_BID_RULE.ebay_fee_rate,
   ebayPerOrderFee: 0.4,
   targetMargin: DEFAULT_BID_RULE.target_margin,
+  salePriceShare: DEFAULT_BID_RULE.sale_price_share ?? 1,
 };
 
 export interface PricingSuggestion {
@@ -65,6 +69,15 @@ export function shelfPrice(n: number): number {
   return p;
 }
 
+/** Up to the next whole price ending in 5 or 9 (187.5 -> 189, 375 stays, 228.75 -> 229). */
+export function quickSalePrice(n: number): number {
+  if (!isMoney(n)) return 0;
+  let p = Math.max(1, Math.ceil(n - 1e-9));
+  if (p < 20) return p;
+  while (p % 10 !== 5 && p % 10 !== 9) p += 1;
+  return p;
+}
+
 export function suggestItemPrice(
   input: PricingInput,
   opts: Partial<PricingOptions> = {},
@@ -90,9 +103,13 @@ export function suggestItemPrice(
   }
 
   const median = input.median;
-  const listPrice = shelfPrice(median);
+  const discounted = o.salePriceShare < 1;
+  const listPrice = discounted ? quickSalePrice(median * o.salePriceShare) : shelfPrice(median);
+  const comps = `${input.compCount ? ` from ${input.compCount} comps` : ''}${loose ? ' (loose match)' : ''}`;
   basis.push(
-    `Sale price $${listPrice}: the eBay sold median $${median.toFixed(2)}${input.compCount ? ` from ${input.compCount} comps` : ''}${loose ? ' (loose match)' : ''} that the nightly scan recommended on, rounded to a shelf price. Same price on every platform.`,
+    discounted
+      ? `Sale price $${listPrice}: ${Math.round(o.salePriceShare * 100)}% of the eBay sold median $${median.toFixed(2)}${comps}, the price the nightly scan sized its bid on, rounded up to a price ending in 5 or 9. Same price on every platform.`
+      : `Sale price $${listPrice}: the eBay sold median $${median.toFixed(2)}${comps} that the nightly scan recommended on, rounded to a shelf price. Same price on every platform.`,
   );
 
   const expectedEbayNet = listPrice * (1 - o.ebayFeeRate) - o.ebayPerOrderFee;
@@ -129,4 +146,24 @@ export function suggestItemPrice(
     basis,
     warnings,
   };
+}
+
+/**
+ * eBay asking price for an item that ships free: the local asking price plus
+ * the shipping estimate and the per-order fee, grossed up for the final
+ * value fee (which eBay charges on the whole sale), rounded up to a price
+ * ending in 5 or 9. The seller then nets about the local price after the fee
+ * and the label (operator decision 2026-11-21: eBay listings sit above the
+ * 75% local price to cover fees and shipping).
+ */
+export function ebayShippedPrice(
+  localPrice: number,
+  shippingEstimate: number,
+  opts: Partial<PricingOptions> = {},
+): { price: number; expectedNet: number } | null {
+  const o = { ...DEFAULT_PRICING_OPTIONS, ...opts };
+  if (!isMoney(localPrice) || !(shippingEstimate >= 0) || !(o.ebayFeeRate < 1)) return null;
+  const price = quickSalePrice((localPrice + shippingEstimate + o.ebayPerOrderFee) / (1 - o.ebayFeeRate));
+  const expectedNet = price * (1 - o.ebayFeeRate) - o.ebayPerOrderFee - shippingEstimate;
+  return { price, expectedNet };
 }

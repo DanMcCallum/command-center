@@ -1,0 +1,607 @@
+{
+  "scored_at": "2026-11-02T04:38:59+00:00",
+  "judge_model": "opus",
+  "threshold": 9,
+  "platforms": {
+    "facebook_marketplace": {
+      "platform": "facebook_marketplace",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/facebook_marketplace.md",
+      "scored_at": "2026-11-02T04:38:46+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "7389a9db-e4ad-4572-b29b-031901135953",
+      "judge_cost_usd": 0.17084020000000003,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 6,
+          "A": 9,
+          "M": 5,
+          "S": 7
+        },
+        "strengths": [
+          "Opens with acreage and a plain place name, so a Marketplace buyer knows right away it is land in Eudora, Arkansas and not an object",
+          "'10 Min to Grand Lake' is a concrete standout a buyer can picture, and it carries a unit",
+          "'City Water' is a real buildability reason that sets a town lot apart from raw land",
+          "The price and the terms are both there, exact and easy to read: $1,395 cash or $200 down and $110/Month"
+        ],
+        "weaknesses": [
+          "Nothing in it answers a fear; the 'No credit check' and 'no HOA' points that would stop a mainstream buyer's thumb are left to the description",
+          "Five comma-separated pieces at the full 99 characters read like a spec list on a phone, and the offer is jammed onto the end",
+          "No reason to act now, although the description has a strong comp (the lowest-cost town lot in Eudora) that could have gone here"
+        ],
+        "suggestions": [
+          "Swap a weaker piece for an objection killer, since a payment buyer's first worry is approval; for example, 'No Credit Check' in place of 'City Water' if the photo or the first line can carry the water point.",
+          "Use one separator to split the lot from the offer so a scrolling buyer sees two parts, not five, and the price stands out; keep the full line at 99 characters or less.",
+          "If space opens up, a short value anchor based on the real comps (the cheapest town lot in Eudora) would give a reason to tap now, but put it below the standout and the offer in priority."
+        ],
+        "chars": 99,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 9,
+          "E": 8,
+          "A": 8,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "Every feature has its practical payoff: the paved street means you can drive by, and city water means no well to pay for",
+          "The comps are real and named ($4,500 and $9,500 town lots), which backs up a believable 'lowest total cost' claim",
+          "The cash total includes the $299 document fee, so there is no surprise at closing",
+          "The trust section explains the state tax deed in plain words and offers to send the deed and parcel record before payment",
+          "The 'Good to know' disclosures (sewer not confirmed, clay soil, water rebuild timeline) build credibility and come with next steps",
+          "Short lists with one fact per line and clear headers work well on a phone, and it ends with a clear close and a phone number"
+        ],
+        "weaknesses": [
+          "'No credit check' is the last few words of the payments line, more than halfway down, where a mainstream payment buyer may never reach it",
+          "The payment option gives no total cost, unlike the cash option, so a buyer has to work out what the plan costs in all",
+          "The opening is one picture and then turns straight to utilities; it says little about what living there feels like beyond 'quiet street'",
+          "The second sentence of the opening repeats facts that come again in the list, which uses up the most-read line on a phone"
+        ],
+        "suggestions": [
+          "Move 'no credit check' and the $200 down up into the first two lines, because that is the fear a Marketplace payment buyer has before they read on; for example, 'No credit check, $200 down.'",
+          "Add the total cost of the payment plan next to the monthly figure, as the cash line does, so the two options can be compared at a glance and the buyer trusts the math.",
+          "Use the second opening sentence for a lifestyle detail instead of repeating the utilities, such as a morning on Grand Lake or the small-town pace, if that fits the area.",
+          "Think about putting the comp line closer to the top, since 'lowest-cost town lot in Eudora' is the strongest reason to act and is now in the middle."
+        ],
+        "chars": 1955,
+        "pass": false
+      },
+      "biggest_opportunity": "Bring 'No credit check' and the $200 down offer to the top of both the headline and the description's first lines, because for a mainstream Marketplace buyer, approval worries come before everything else this solid ad already covers.",
+      "pass": false
+    },
+    "land_century": {
+      "platform": "land_century",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/land_century.md",
+      "scored_at": "2026-11-02T04:38:44+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "0ed3f299-cfe4-4f5d-a006-3cccb6fdc185",
+      "judge_cost_usd": 0.192692,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 8,
+          "E": 6,
+          "A": 9,
+          "M": 5,
+          "S": 8
+        },
+        "strengths": [
+          "Leads with acreage and place, then a standout, then the offer, in the right order for a lead line above the body",
+          "City water and power at a $1,395 price is a real reason: it tells a buyer this is buildable in-town land, not a raw parcel",
+          "Cash price and full terms ($200 down, $110/mo) are exact and readable in two seconds",
+          "Near Grand Lake gives a buyer something to picture beyond the lot itself"
+        ],
+        "weaknesses": [
+          "No value anchor even though the cap leaves room for one, and the description has a strong one (cheapest lot listed in Eudora)",
+          "No objection-killing clause such as no credit check, which matters most to this deal-hunter audience",
+          "Uses most of the cap on utilities and lake, so the message is a list of specs more than one sharp standout",
+          "Missing the 'mo' in a currency sense is fine, but the term length is absent, so $110/mo reads open-ended"
+        ],
+        "suggestions": [
+          "The biggest gap is urgency: the copy proves this is the cheapest lot listed in town, and saying so in the headline gives a deal-hunter a reason to click now. Trim a word elsewhere to fit it, for example 'Cheapest Lot in Town'.",
+          "Add a short reassurance clause for the low-down-payment buyer, since 'no credit check' is the fear this audience brings and it costs only about 16 characters; consider dropping 'and Power' or 'Home Site' to make room.",
+          "If space allows after those, signal that the monthly is short-term (12 months), because a buyer who sees an open-ended $110/mo may assume a long note on a cheap lot."
+        ],
+        "chars": 97,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 7,
+          "E": 9,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "The opening is specific and sensory (porch light, paved street, crappie at Grand Lake) and lets a buyer picture living there",
+          "Pricing is exceptionally clear: cash and terms both show down payment, doc fee, monthly, term length and total paid",
+          "Comps are named and real (Lot 9 Barrett St asking, 457 N Mabry St sale), which makes 'cheapest lot listed in Eudora' believable rather than hype",
+          "Strong trust building: deed source explained, documents sent first for title company review, recording terms stated plainly",
+          "The 'Know before you buy' block answers fears before the buyer asks and builds credibility through candor",
+          "Short blocks, bullets and white space make it easy to read on a phone"
+        ],
+        "weaknesses": [
+          "The water line raises a question it does not answer: a buyer reading about a new well and a pending rebuild may wonder whether town water has had problems, and the copy does not say what it means for them",
+          "Several specs stay specs: city water and power at the street, paved street and zoning are listed without the practical payoff (no well or solar cost, year-round access, a house is allowed)",
+          "'Building waits until then' on terms is honest but sits as a bare restriction with no framing, which can cool the low-down-payment buyer this platform attracts",
+          "Grand Lake appears only in the opening and does no further work as a reason to buy"
+        ],
+        "suggestions": [
+          "Either connect the water update to a buyer benefit or cut it: as written it hints at a problem without resolving it, which costs trust at the moment a buyer is deciding. If the rebuild means newer, more reliable service, say that plainly, for example 'so the system you hook into is being renewed'.",
+          "Attach a practical payoff to the utilities bullet, since city water and power at a $1,395 lot is the strongest buyability fact you have and buyers comparing raw land need to hear what it saves them, for example 'no well to drill'.",
+          "Give the terms-buyer restriction a short reason or an upside so it reads as a fair rule rather than a catch; if a 12-month payoff means building could start within a year, say so.",
+          "If the lake offers more than fishing (boat ramp, public access, distance by road), one more line in the lot or where block would turn the opening image into a reason to act."
+        ],
+        "chars": 1458,
+        "pass": false
+      },
+      "biggest_opportunity": "Bring the 'cheapest lot listed in Eudora' value anchor and a no-credit-check clause up into the headline, and in the body either explain the water system update as a benefit or drop it so it stops raising a fear the copy never settles.",
+      "pass": false
+    },
+    "land_com": {
+      "platform": "land_com",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/land_com.md",
+      "scored_at": "2026-11-02T04:38:45+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "eee9b62f-948b-4757-b6e9-3172680c5391",
+      "judge_cost_usd": 0.197708,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 6,
+          "A": 9,
+          "M": 4,
+          "S": 8
+        },
+        "strengths": [
+          "Leads cleanly with acreage plus place, so the buyer knows what and where in the first few words.",
+          "City water and power is a real reason on a tiny town lot. It tells the buyer this lot is ready to build on and needs no well or long power line.",
+          "The offer is exact and complete: cash price, down payment and monthly payment, each with its unit.",
+          "Reads cold in a logical order with no jargon beyond the standard state abbreviation."
+        ],
+        "weaknesses": [
+          "No picture of being there. Utilities are a practical reason, but nothing makes a buyer imagine living on this lot rather than any other serviced lot.",
+          "No reason to act now, even though the description has a strong one: this is the cheapest of only three town lots on the market.",
+          "The low monthly payment is shown, but the strongest fear-killer for a terms buyer, no credit check, is left out.",
+          "The full stop after Power splits the headline into two fragments, and the second one reads like a price tag pasted on."
+        ],
+        "suggestions": [
+          "The headline has no reason to click today. If space allows, swap a weaker word for the scarcity fact from the description, for example \"Cheapest Town Lot\", so the price reads as a deal and not just a number.",
+          "Terms buyers scanning results worry most about credit. A short no-credit-check clause would turn the monthly figure into a reason to call, so consider trading part of the place or utility wording to fit it under 75 characters.",
+          "City Water & Power is a utility list, not a place. If you can keep the utility point in fewer words, put the freed space toward one concrete thing a buyer would picture, such as the paved street or the neighborhood.",
+          "Replace the full stop with a separator a scanner reads as one line, so the offer feels like part of the pitch rather than a second sentence."
+        ],
+        "chars": 72,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 6,
+          "R": 9,
+          "E": 9,
+          "A": 10,
+          "M": 7,
+          "S": 9
+        },
+        "strengths": [
+          "Pricing is very clear: cash and terms are both shown with the doc fee and the total paid, so there are no surprises.",
+          "Every feature comes with its practical benefit: flat means little site work, and water and power at the street mean no well or long power line.",
+          "Strong, honest objection handling: who issues the deed, an offer to send the deed and parcel record before closing, recording rules for cash and terms, GPS for a drive-by, and taxes with no HOA.",
+          "Upfront disclosures (sewer not confirmed, with the City Hall number, plus drainage) build trust with the serious Land.com buyer.",
+          "Real comps with addresses and dates, and a scarcity fact backed by the listing count.",
+          "Short labeled sections and bullets make it easy to read on a phone."
+        ],
+        "weaknesses": [
+          "The opening vision belongs to a lake 10 minutes away, and the next line says the lot is somewhere else. The lot itself never gets a picture of daily life.",
+          "The sold comp may hurt the value case. A lot about twice this size sold for $2,000, so a sharp buyer may decide this one costs more per square foot, and nothing explains why it is still a good deal.",
+          "The ad ends with three cautions right before a bare phone number. The last thing the buyer reads is risk, with no next step or reason to call now.",
+          "The scarcity line sits in the middle of the comps where a skimmer may miss it."
+        ],
+        "suggestions": [
+          "Tie the opening to the lot itself so the dream starts where the buyer would live. Keep the lake as the payoff, for example \"a short drive to the crappie on Grand Lake\", but open on what an evening on this quiet paved street feels like.",
+          "Explain the $2,000 sale so it supports the price instead of undercutting it. If the Mabry St lot lacked utilities, paving or financing, say so, or lean on the listed comps and the all-in cost compared with them.",
+          "Close with a next step after the cautions so the ad ends on action, not risk. Say what happens when someone calls or texts, for example that you send the deed and parcel record the same day.",
+          "Move the one-of-three-town-lots fact higher, near the price block or right after it, so even a skimmer sees the reason to act now.",
+          "If the street is quiet or the neighborhood has mature trees or nearby homes, add one sensory line in the lot section so the buyer can picture the small home they would build."
+        ],
+        "chars": 1973,
+        "pass": false
+      },
+      "biggest_opportunity": "Move the reason to act now, cheapest of only three town lots, into the headline and higher in the description, and explain the $2,000 sold comp so it backs up the price instead of hurting it.",
+      "pass": false
+    },
+    "landflip": {
+      "platform": "landflip",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/landflip.md",
+      "scored_at": "2026-11-02T04:38:41+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "edd04712-aa7f-4429-9398-36b7a59f3363",
+      "judge_cost_usd": 0.18677200000000002,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 4,
+          "R": 6,
+          "E": 4,
+          "A": 9,
+          "M": 5,
+          "S": 8
+        },
+        "strengths": [
+          "Leads with acreage and place, so a buyer knows the size and town at a glance",
+          "Price is in the headline and unambiguous",
+          "City water is a concrete utility, more useful than a generic label like 'raw land'",
+          "Uses all 35 characters with no wasted words"
+        ],
+        "weaknesses": [
+          "No destination hook: Grand Lake, the strongest picture in the ad, is missing",
+          "No objection killer such as no credit check, no HOA, or paved street",
+          "City water is a spec; it does not tell a buyer why this lot beats the next town lot",
+          "No hint of terms, which is the main pull for a $1,395 lot buyer"
+        ],
+        "suggestions": [
+          "The lake proximity is the only lifestyle hook in the copy and it is absent here, so the headline reads like every other utility lot; test a version that swaps the utility for the lake (example: 'near Grand Lake').",
+          "At this price many buyers search for terms, and a headline that only shows cash misses them; if room allows, trade a word for a terms signal such as a low monthly figure.",
+          "If you keep city water, consider whether 'Ark' could become 'AR' to free two characters toward a qualifier like paved or no HOA."
+        ],
+        "chars": 35,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 8,
+          "E": 9,
+          "A": 9,
+          "M": 6,
+          "S": 9
+        },
+        "strengths": [
+          "Opening paints a specific, believable picture: crappie fishing after work and home by dark",
+          "Cash and terms are spelled out with totals, no credit check, and no prepayment penalty",
+          "Real comps with addresses, sizes, and a sold date give the land-savvy Landflip buyer a value anchor",
+          "Strong trust building: deed source explained, documents offered before purchase, recording process described for both cash and terms",
+          "Honest fair-warning section on sewer and clay drainage heads off later disputes and builds credibility",
+          "Short blocks and bullets read fast on mobile; GPS and legal location are easy to find"
+        ],
+        "weaknesses": [
+          "The value line opens with a negative ('Per acre it is not the cheapest') and reads awkwardly, weakening the comp section's payoff",
+          "Motivation relies only on lowest total cost; there is no factual reason to act now",
+          "Up-front cash on terms ($200 plus the $299 doc fee) is not totaled, so a buyer has to do the math",
+          "Feature-to-benefit links are thin in the lot block; flat and paved street are stated without what they save the buyer"
+        ],
+        "suggestions": [
+          "The comp section ends on an apology, which leaves the buyer with doubt right where the value should land; lead with the total-cost advantage and keep the per-acre honesty as a brief second clause.",
+          "Buyers on terms care most about what they pay to start, so state the combined due-at-signing figure in the terms bullet (example: '$499 to start').",
+          "Urgency is the weakest category; if it is factual that this is the only town lot under a stated price, or that the comps show few town lots listed, say so in one plain line.",
+          "Tie one or two lot specs to a practical payoff, for instance what a flat lot on a paved street means for setup cost or year-round access, without adding new facts."
+        ],
+        "chars": 1442,
+        "pass": false
+      },
+      "biggest_opportunity": "Bring Grand Lake into the headline and reframe the comp line around lowest total cost so both the click and the value case lead with a reason, not a spec or a caveat.",
+      "pass": false
+    },
+    "landhub": {
+      "platform": "landhub",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/landhub.md",
+      "scored_at": "2026-11-02T04:38:55+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "e048a35f-46e9-4c97-a6eb-3840c954c507",
+      "judge_cost_usd": 0.21560200000000002,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 7,
+          "A": 9,
+          "M": 5,
+          "S": 8
+        },
+        "strengths": [
+          "Leads with acreage and place, then a concrete standout a buyer can picture: 10 minutes to Grand Lake fishing",
+          "The full offer is readable in two seconds: cash price, down payment and monthly payment, each with a unit",
+          "No HOA is a short objection killer that costs only a few characters"
+        ],
+        "weaknesses": [
+          "No value anchor or scarcity at a 100-character cap, even though the description has a strong one (the lowest priced of three town lots in Eudora)",
+          "'Lot' reads as raw land; nothing says it is an in-town lot with city water and power at the street, which is the biggest practical reason a 0.1 acre buyer would click",
+          "The offer clause takes almost 40 characters, which crowds out the reason to act now"
+        ],
+        "suggestions": [
+          "Compress the offer clause (for example, drop 'a Month' for 'Mo' and 'Cash or' wording) to free room for the value anchor, because 'lowest priced lot in town' is the one fact that makes a buyer click this over the next listing (example: 'Lowest Priced Lot in Town').",
+          "Signal that this is a serviced town lot, since city water and power at the street turn a tiny lot from a curiosity into a buildable homesite in the buyer's mind (example: 'Town Lot w/ City Water').",
+          "If both cannot fit, keep the value anchor over 'No HOA', because a 0.1 acre in-town lot rarely raises an HOA fear on a land-savvy marketplace while price against a real comp drives clicks."
+        ],
+        "chars": 100,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 8,
+          "A": 9,
+          "M": 6,
+          "S": 9
+        },
+        "strengths": [
+          "The opening is a vivid, specific scene (boat in after work, home before dark) tied to a real ramp and real fish species",
+          "Pricing is clear: both paths show the doc fee and the total, with no credit check and no prepayment penalty",
+          "A named comp (Lot 9 Barrett St at $4,500) and 'least of three for sale' give a real value anchor",
+          "Strong trust building: deed source explained, documents sent before purchase, title company welcome, county recording named",
+          "Specs turned into benefits: flat means little site work, utilities at the street, internet speed, $14 a year taxes",
+          "Honest 'Good to know' notes with a City Hall phone number build credibility"
+        ],
+        "weaknesses": [
+          "The comp is easy to undercut: the comparison lot is almost three times bigger, so on price per acre the gap shrinks and a careful buyer may notice",
+          "Sewer is left as homework for the buyer, which raises a doubt about whether a home can go on this lot",
+          "'Building waits until then' on the terms path is stated as a restriction with no reassurance, which is the line most likely to scare off a terms buyer",
+          "Urgency rests on the comp alone; the funded water rebuild by end of 2026 is a reason to act now but is filed under caveats instead of framed as upside",
+          "After the opening, the lifestyle picture fades; the lot section is all specs with no picture of the finished home"
+        ],
+        "suggestions": [
+          "Reframe the terms line so the short payoff carries it: if true, say the 12 months goes quickly and the deed records the day you pay off, so the wait reads as a step, not a barrier.",
+          "If you can confirm with City Hall that a sewer main runs on Pine St, state it as a fact with the tap fee, because an unconfirmed sewer is the biggest open question a home buyer has.",
+          "Move the funded water rebuild out of 'Good to know' and frame it as a reason to buy now, since improved city services usually support lot values (example: 'a funded water rebuild lands by end of 2026').",
+          "Make the comp harder to argue with by noting it is one of the few town lots for sale at all, rather than leaning only on the $4,500 sticker against a bigger lot.",
+          "Add one line in the lot section that pictures the finished use, such as a small home or cabin with the boat parked out front, so the specs connect back to the opening scene."
+        ],
+        "chars": 1462,
+        "pass": false
+      },
+      "biggest_opportunity": "The best fact in this ad, that it is the cheapest of only three town lots in Eudora, never reaches the headline, so tightening the offer clause to make room for that value anchor would do the most to get this listing clicked over the others.",
+      "pass": false
+    },
+    "land_listings": {
+      "platform": "land_listings",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/land_listings.md",
+      "scored_at": "2026-11-02T04:38:54+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "350645d4-a711-42f7-b36a-c94cc4388512",
+      "judge_cost_usd": 0.23381580000000002,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 6,
+          "R": 7,
+          "E": 8,
+          "A": 9,
+          "M": 4,
+          "S": 7
+        },
+        "strengths": [
+          "Price and terms are exact and readable at a glance: $1,395 cash or $200 down and $110/mo",
+          "City water and paved street are real reasons that set an in-town lot apart from raw rural parcels",
+          "No HOA kills a common objection in two words",
+          "Every number carries its unit and the place is named with state"
+        ],
+        "weaknesses": [
+          "It opens with 'Quiet Paved Street' instead of acreage plus place, so a comparison shopper filtering by size and state reads an adjective before the facts they sort on",
+          "No value anchor, even though the copy has one (lowest total cost against lots listed in town at $4,500 and $9,500); on a 100-character cap that omission costs clicks",
+          "The standout is spread across three modest features (paved, water, no HOA) rather than one sharp reason, so nothing pulls the eye in a wall of results",
+          "'Quiet' is an unverifiable label that uses space a fact could fill"
+        ],
+        "suggestions": [
+          "Add the comp anchor, because a sub-$1,500 town lot next to $4,500 listings is the strongest reason to click; trade 'Quiet' for it to stay under 100 characters (example: 'lowest-priced lot in town').",
+          "Lead with the size and place the buyer filters on, then the standout, then the offer, so the headline reads in the order a scanner expects.",
+          "Pick one utility standout rather than listing several; city water already signals a buildable town lot, and the freed space can carry the anchor."
+        ],
+        "chars": 96,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 8,
+          "E": 9,
+          "A": 9,
+          "M": 6,
+          "S": 9
+        },
+        "strengths": [
+          "Opening line gives a picture (a small house on a quiet Delta street, 10 minutes to the Grand Lake boat ramp) and names the utilities in the same breath",
+          "Pricing is complete and honest: cash and terms each show the doc fee and an all-in total, with no credit check and no prepayment penalty",
+          "Objection handling is excellent: deed source explained, documents sent first for title review, recording terms stated, GPS and lot legal given, City Hall number to verify sewer",
+          "Honest notes on drainage and the water rebuild build trust instead of hiding surprises",
+          "Clean plain-text structure with short paragraphs and dash bullets that survive the platform's formatting"
+        ],
+        "weaknesses": [
+          "The comp paragraph gives acreage for Barrett St but not for Clayton St, so the buyer cannot judge that comparison on equal terms",
+          "Urgency rests only on the comps; nothing says why this price will not last or why a buyer should call this week",
+          "Destination vision stops after one sentence; the Grand Lake mention is the most vivid hook and it never returns",
+          "'Building waits until then' on terms is a real limit stated without the upside of a 12-month payoff, so it reads as a drawback"
+        ],
+        "suggestions": [
+          "Give the Clayton St lot's acreage or drop it, because an unmatched comp weakens the strongest motivational fact in the ad.",
+          "Ground the urgency in the facts you already have, such as being the cheapest lot in town by thousands, so the call to action has a reason behind it (example: 'At this price it is the cheapest way into town').",
+          "Pair the terms building limit with the short payoff so it reads as a plan, not a catch; if early payoff lets them build sooner, say so.",
+          "Add one more line of lifestyle near the top tying the lot to Grand Lake or small-town living, so the opening carries a buyer past the facts."
+        ],
+        "chars": 1438,
+        "pass": false
+      },
+      "biggest_opportunity": "Put the comp anchor in the headline, since being the lowest-priced lot in town against $4,500 and $9,500 listings is the fact most likely to win the click from a price-filtering shopper.",
+      "pass": false
+    },
+    "landmodo": {
+      "platform": "landmodo",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/landmodo.md",
+      "scored_at": "2026-11-02T04:38:55+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "62224301-e848-47f3-b1af-aba43a8dbc30",
+      "judge_cost_usd": 0.2388694,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 7,
+          "E": 6,
+          "A": 9,
+          "M": 5,
+          "S": 8
+        },
+        "strengths": [
+          "Leads with acreage and place, so a buyer knows right away what and where it is",
+          "Town Lot by Grand Lake is a real standout: it tells a buyer this is an in-town lot with a lake nearby, not another remote parcel",
+          "The offer is cut down to its two sharpest numbers, $200 down and $110/mo, and both carry units",
+          "Uses the full 60-character cap with no wasted words"
+        ],
+        "weaknesses": [
+          "by Grand Lake is a little vague: the buyer can't tell if the lake is next door or a drive away, so the picture stays fuzzy",
+          "Nothing in it answers a fear. Town Lot hints at utilities and road access but never says so",
+          "The down payment and the monthly run together with no separator, so the end reads like a string of fragments when scanned cold"
+        ],
+        "suggestions": [
+          "The town-lot angle is the biggest point in this lot's favor on a site full of remote parcels, but the headline only hints at it. If space allows, trade a weaker word for a short clause that says utilities are ready (example: City Water) so the standout also answers the buyer's first fear.",
+          "by Grand Lake might promise more than the lot delivers, since the lake is 10 minutes away. Pick wording that matches the real distance, or lean on the in-town utilities instead, so the click doesn't end in disappointment.",
+          "A comma or slash between the down payment and the monthly would make the offer quicker to read on mobile, if a character can be found for it."
+        ],
+        "chars": 60,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 9,
+          "E": 9,
+          "A": 9,
+          "M": 7,
+          "S": 9
+        },
+        "strengths": [
+          "The opening paints a picture you can believe: a small home, a quiet paved street, crappie fishing at a lake 10 minutes away",
+          "Cash and terms are both laid out with exact totals, the doc fee is shown, and no credit check plus no prepayment penalty are stated",
+          "Each feature comes with its benefit: city water and power at the street mean no well and no long power line, and flat ground means cheap site prep",
+          "The price claim is backed by a real, named comp (Lot 9 Barrett St, 0.27 acre at $4,500), which makes it believable",
+          "The deed source, the paperwork sent before purchase, the recording county, and the GPS coordinates head off trust and sight-unseen fears",
+          "The Straight talk section is honest about sewer, clay soil, and building waiting until payoff, which earns trust with first-time buyers"
+        ],
+        "weaknesses": [
+          "The water system rebuild line has no frame around it, so a buyer can't tell if it is good news (new system coming) or a warning (current system failing)",
+          "There's no reason to act now beyond the cheapest-listing claim, and nothing says what a buyer loses by waiting",
+          "The opening's second sentence slips back into plat details (Powell's Addition) before the dream has fully landed",
+          "The comp works on total price but doesn't compare per acre or show the savings in dollars, so the buyer has to do the math"
+        ],
+        "suggestions": [
+          "Say what the water rebuild means for the owner. Today it reads like a possible problem dropped in a disclosure block. If the rebuild means more reliable service for future homes, say that in plain words so honesty doesn't turn into worry.",
+          "Turn the comp into a figure the buyer can see at a glance, such as the dollar gap or the price per acre against the Barrett St lot (example: about a third of the next-cheapest ask). This makes the value point land harder.",
+          "Add one factual reason not to wait, built on what's already in the copy: it's the cheapest town lot listed, and there may be only one like it. Avoid generic urgency.",
+          "Keep the first paragraph about life on the lot, and move the Powell's Addition plat detail down to the Where line, which already covers it."
+        ],
+        "chars": 1448,
+        "pass": false
+      },
+      "biggest_opportunity": "The ad is close: the biggest gain is reframing the water rebuild line so it reads as a benefit or a neutral fact rather than an unexplained risk, and turning the comp into a dollar gap a buyer sees instantly.",
+      "pass": false
+    },
+    "parcelview": {
+      "platform": "parcelview",
+      "file": "workers/workspace/outputs/task-1793567568077-61sjgf/parcelview.md",
+      "scored_at": "2026-11-02T04:38:59+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "dda2b4fc-475b-4ad0-bf6d-1dc5efa9ea02",
+      "judge_cost_usd": 0.2120182,
+      "threshold": 9,
+      "headline": {
+        "score": 7,
+        "categories": {
+          "D": 5,
+          "R": 7,
+          "E": 8,
+          "A": 9,
+          "M": 4,
+          "S": 8
+        },
+        "strengths": [
+          "The offer reads in two seconds: cash price, down payment and monthly figure are all exact and in order.",
+          "City Water is a practical reason that tells the buyer this lot is buildable without a well.",
+          "No HOA removes a common fear in three words.",
+          "Lead names the town and state, so the buyer knows where it is immediately."
+        ],
+        "weaknesses": [
+          "Town Lot names a category, not a standout. Nothing says why this lot beats the next town lot in the results.",
+          "No motivation trigger, even though the description has a strong, factual one: it is the cheapest town lot listed, well under the comps.",
+          "No destination cue. City water and no HOA are useful, but they do not help a buyer picture being there."
+        ],
+        "suggestions": [
+          "Swap in the strongest fact in the copy, the price gap against other town lots, because a value anchor makes a $1,395 lot read as a find instead of a throwaway (example: 'Cheapest Lot in Town'). Trim elsewhere to stay inside 75 characters.",
+          "If space is tight after adding the anchor, keep City Water and shorten or drop No HOA, since a town-lot buyer worries more about whether they can build than about dues.",
+          "If it fits without losing the offer, add a short place hook buyers recognize, such as the nearby lake, because a destination cue lifts clicks on a bare town-lot headline."
+        ],
+        "chars": 72,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 9,
+          "E": 8,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "The opening paints a specific picture (porch coffee, boat hitched, lake 10 minutes away), and the line about what the parcel map does not show suits the ParcelView layout.",
+          "Pricing is very clear: both options list the doc fee and the all-in total, with no credit check and no prepayment penalty spelled out.",
+          "Features come with real-life benefits: flat ground means little site work, and water and power at the street mean no well and no long power line.",
+          "Named comps with prices and sizes, plus 'one of only three for sale', give factual urgency instead of hype.",
+          "Honest disclosures (water system rebuild, slow-draining clay, deed type, building waits until payoff on terms) build trust, and the deed and parcel record are offered for checking up front.",
+          "Short blocks with bullets and headers scan well on mobile next to a map panel."
+        ],
+        "weaknesses": [
+          "Sewer at the lot is left unconfirmed. For a buyer planning a house on a 50 by 87 foot town lot, that is the biggest open objection, and it is handed off to the buyer to chase.",
+          "The closing section stacks several cautions (limited warranty deed from tax-forfeited land, recording only at payoff, building waits) without saying what they mean in practice, so a cautious buyer may read it as risk instead of transparency.",
+          "The call to action is bare. It gives no reason to call now and does not say what happens when the buyer reaches out."
+        ],
+        "suggestions": [
+          "Settle the sewer question before posting if you can, because an unconfirmed sewer main on a small town lot is the objection most likely to stop a builder from calling. If the main does serve the lot, say so in the Ready to build block; if not, say what the alternative is.",
+          "Add one plain sentence after the deed details explaining what the buyer ends up holding and how they can make title insurable, so the honesty reads as reassurance instead of a warning. If a quiet title or title policy path exists, name it.",
+          "Tie the call line to the scarcity you already proved, because a closing line that just gives a number misses the moment the buyer is most persuaded (example: 'Text to hold it while you check the parcel record')."
+        ],
+        "chars": 1966,
+        "pass": false
+      },
+      "biggest_opportunity": "The headline hides the ad's strongest fact: this is the cheapest town lot listed, well under nearby comps. Putting that value anchor in the headline, and confirming sewer at the lot in the description, would do the most to get more clicks and calls.",
+      "pass": false
+    }
+  },
+  "errors": [],
+  "pass": false,
+  "failing": [
+    "facebook_marketplace",
+    "land_century",
+    "land_com",
+    "landflip",
+    "landhub",
+    "land_listings",
+    "landmodo",
+    "parcelview"
+  ]
+}

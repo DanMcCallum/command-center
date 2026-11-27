@@ -1,31 +1,43 @@
 # Land.com
 
-## HEADLINE (90/100 chars)
-0.12 Ac Elko County, NV. Power Line Nearby for Easier Hookup. Sold Comp $2,500. Buy $1,500
+## HEADLINE (69/75 chars)
+Hunting Camp 470 Ft From BLM, Elko Co NV | $1,500 or $1 Down + $75/mo
 
-## DESCRIPTION (1466/1500 chars)
-Own your own slice of the northeastern Nevada high desert. This 0.12-acre lot in Elko County is open, quiet country, about 5,227 square feet where you can park an RV, set up camp, and get well away from the crowd.
+## DESCRIPTION (1828/2000 chars)
+Picture a weekend in Elko County, Nevada. You park the RV on your own lot, get a fire going, and the next morning you walk 470 feet onto open BLM land looking for game.
 
 Property at a glance:
-- Size: 0.12 acre, roughly 5,227 square feet
-- Location: Elko County, northeastern Nevada
-- Zoning: rural recreation, allowing camping, RV parking, and hunting
-- Access to open BLM public land nearby
-- Power line nearby
+- Price: $1,500 cash, or $1 down and $75 a month for 24 months, no credit check
+- Size: 0.12 acre, about 5,227 square feet
+- Location: Elko County, NV, 7.3 miles from Montello (about 11 minutes)
+- Access: public easement over natural dirt, no graded or paved road
+- Zoning: rural recreation, which allows camping, RV parking, and hunting
+- BLM public land: 470 feet away
+- Power: about 1,100 to 1,500 feet away
+- Taxes: $17.47 a year
+- Deed: warranty deed
+- Document fee: $249
 
-For a hunter or a recreational buyer, the draw is the public land. Open BLM ground sits close by, so you can step off your lot to hunt, ride the ATV, hike, and cover country far beyond your own boundaries. Come back to your own patch to park the RV, camp, and build a fire under a quiet sky. A power line running nearby means a future hookup is simpler than starting from bare off-grid desert.
+Your lot is the base camp. The public land is where the hunting, scouting, hiking, and riding happen, and you come back to your own fire at night.
 
-The price makes sense against the neighbors. A comparable lot nearby recently sold for $2,500. This one is $1,500 cash, a full thousand under that sale, or you can own it on owner-financed terms:
-- $1 down
-- $75 a month for 24 months
-- One-time $249 document fee
+The zoning lets you use it the first weekend you own it. The lot fits the RV with room for a fire ring. Camp off-grid now, and if you decide later to look into a hookup, the line is already close.
 
-At a dollar down there is little to risk in getting started. Well-priced recreational lots in Elko County do not stay listed long once buyers compare them to nearby sales. If you have been looking for affordable Nevada land to hunt, camp, and hold, this is a clean place to plant your flag.
+Legal access comes by public easement, so you can always get to your lot. There's no graded road, which keeps it quiet backcountry, and Montello is 11 minutes out.
 
-Contact us today for full details. (Property: Sage Basin)
+On owner financing the warranty deed records in your name at payoff, you can camp on the lot while you pay, and you can pay it off early with no prepayment penalty.
+
+The numbers, against a nearby lot that sold for $2,500:
+- Cash, all in with the $249 fee: $1,749, $751 under that sale
+- Financed, all in with the fee: $2,050, $450 under it
+- Payments: $75 a month, about $2.50 a day
+- Holding cost: $17.47 a year in taxes
+
+Message us and we'll send the GPS coordinates and the county parcel record so you can drive out and walk it yourself before you buy.
+
+There's one lot at this price, and $1 down takes it off the market. (Property: Sage Basin)
 
 ## Why this angle
-Land.com's serious out-of-state buyers scan for specs and comps, so the headline leads with the buildability standout (power nearby) and the body opens with a specs table.
+Land.com's serious buyers scan specs and comps, so the headline pairs 470 feet to BLM with the $2,500 comp and the body explains each fact.
 
 ## DREAMS
-All six categories Pass (2 cycles).
+GATE FAILED: Headline 8/10, Description 8/10 (9/10 in run 1 on identical text) (see dreams-review.md)

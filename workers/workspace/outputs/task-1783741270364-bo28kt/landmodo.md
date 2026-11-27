@@ -1,28 +1,35 @@
 # Landmodo
 
-## HEADLINE (57/60 chars)
-0.12 Ac Elko County NV. Hunt BLM Out Back. $1 Down $75/mo
+## HEADLINE (60/60 chars)
+0.12 Ac Elko NV Hunting Camp 470 Ft From BLM, $1 Down $75/mo
 
-## DESCRIPTION (1433/1500 chars)
-Picture your own quiet corner of the northeastern Nevada high desert. This 0.12-acre lot sits in Elko County, wide open country where you can pull in, park the RV, and get away from the city.
+## DESCRIPTION (1481/1500 chars)
+Picture parking your RV on your own lot in Elko County, Nevada. You light a fire, and in the morning you walk 470 feet to open BLM (Bureau of Land Management) public land to hunt or hike. It's yours for $1 down and $75 a month, no credit check.
 
-The lot runs about 5,227 square feet, plenty of room to set up a campsite, park a trailer, and spread out around a fire. Rural recreation zoning here means camping, RV parking, and hunting are all on the table, so you can use the land the way you actually want to from day one.
+The lot is 0.12 acre, about 5,227 square feet, 7.3 miles from Montello, about an 11 minute drive. That's room for an RV, a truck, and a fire ring.
 
-Open BLM public land sits nearby. For a hunter that is the real draw: walk off your lot and onto public ground to hunt, run the ATV, hike, or just roam. A power line runs nearby too, so you are not starting completely from scratch when the time comes to build.
+The price:
+- $1,500 cash, or
+- $1 down, then $75 a month for 24 months
+- No credit check on the owner financing
+- $249 document fee
+- Property taxes: $17.47 a year
 
-Here is what makes the price easy to say yes to. A comparable lot nearby recently sold for $2,500. You can own this one for $1,500 cash.
+A nearby lot sold for $2,500. Pay cash and you're about $750 under that sale, even with the fee. Finance it and you're still about $450 under.
 
-You can also make payments. Owner financing keeps the entry tiny:
-- $1 down to get started
-- $75 a month for 24 months
-- One-time $249 document fee
+What you can do with it:
+- Camp and park your RV. Rural recreation zoning allows both.
+- Hunt. The zoning allows hunting on the lot, and the public land is there for scouting and longer hunts.
+- Plan ahead. Power is about 1,100 to 1,500 feet away if you want a hookup later.
 
-At a dollar down, there is almost nothing to risk in getting started, and you know your full cost going in. Lots this cheap in a hunting area do not sit around long, and once it is gone the next one may not be priced the same. If you have been waiting for a low-cost way to own recreational land in Nevada, a dollar gets you started here.
+Getting there: legal access by public easement over natural dirt. There's no graded or paved road, so it stays quiet backcountry.
 
-Message us today and we will get you the details. (Property: Sage Basin)
+Title passes by warranty deed. On owner financing it records in your name at payoff, there's no prepayment penalty, and you can camp on the lot while you pay.
+
+This is the only lot at this price, so the $1 holds it. Message us and we'll send the GPS coordinates and the county parcel record so you can drive out and walk it yourself before you buy. (Property: Sage Basin)
 
 ## Why this angle
-Landmodo's low-down-payment audience clicks on the near-zero entry, so the tight 60-char title keeps the hunting-onto-BLM standout and leads the body with the $1 down.
+Landmodo's first-time, low-down-payment buyers get the 470 feet to BLM as the standout and $1 down plus $75/mo as the offer.
 
 ## DREAMS
-All six categories Pass (2 cycles).
+GATE FAILED: Headline 8/10, Description 9/10 (see dreams-review.md)

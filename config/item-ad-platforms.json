@@ -84,7 +84,7 @@
         "Local pickup line always present when metadata.local_pickup is true: the pickup_area in plain words, no street address. If shipping is also offered, one line saying so with who pays.",
         "Payment line: cash, Venmo or Zelle at pickup, from knowledge-base/items/seller-terms.md. No holds without payment. No financing words of any kind (down payment, payments, monthly, no credit check): Marketplace reviews those as financial products.",
         "Condition stated honestly in the first lines and again in a short CONDITION list; liquidation items say 'open box' or 'retail return' in plain words. Never 'new' unless metadata.condition is New.",
-        "Phone number allowed (from seller-terms) but the primary call to action is 'message me on Marketplace'. No external links.",
+        "No phone number and no 'call or text' anywhere (operator decision 2026-11-10 after scam calls to the listed number). Contact is 'message me on Marketplace'. No external links.",
         "Posted by hand through the dashboard's Post by hand card: the copy must paste cleanly as plain text (no markdown emphasis, no headers with #).",
         "No brand-name stuffing, no emoji walls, no 'DM for price' (the price is always stated)."
       ],
@@ -105,13 +105,13 @@
         "Used, fair": "Used - Fair, normal wear",
         "For parts": "Used - Damaged, parts only"
       },
-      "buyer_profile": "Utah's own classifieds, used along the Wasatch Front the way other states use Craigslist. Buyers are local households and small contractors who expect to drive over, look at the item and pay in person; many search KSL first for furniture, appliances, tools and baby gear because they can skip shipping. They respond to a city name they recognise (Salt Lake City, Murray, West Valley, Sandy), a price that is clearly under retail, and plain honest wording about condition. KSL readers are comfortable calling or texting, so the phone number works here. They distrust listings that read like national ads or that hide the price. Structure: first line says what it is and the price, then condition, then what is included, then pickup city and how to reach us.",
+      "buyer_profile": "Utah's own classifieds, used along the Wasatch Front the way other states use Craigslist. Buyers are local households and small contractors who expect to drive over, look at the item and pay in person; many search KSL first for furniture, appliances, tools and baby gear because they can skip shipping. They respond to a city name they recognise (Salt Lake City, Murray, West Valley, Sandy), a price that is clearly under retail, and plain honest wording about condition. KSL readers reach the seller through KSL messaging, which forwards to the operator's phone; no phone number is published (scam calls, 2026-11-10). They distrust listings that read like national ads or that hide the price. Structure: first line says what it is and the price, then condition, then what is included, then pickup city and how to reach us.",
       "rules": [
         "Title is 95 characters, hard limit (KSL's own 2022 blog figure; not re-confirmed on the form). Plain words first, then brand and model, then the key spec.",
         "Description is 2000 characters, a conservative hard limit set by us because KSL publishes no figure.",
         "The asking price appears in the first line of the description and in the price field.",
         "Pickup city or area from metadata.pickup_area appears in the description; no street address. Say 'cash or Venmo at pickup' (seller-terms); no holds without payment.",
-        "Phone number and 'call or text' are allowed and encouraged; KSL's own messaging is the alternative. No external links.",
+        "No phone number and no 'call or text' anywhere (operator decision 2026-11-10, on KSL's advice after scam calls). Contact is 'message me through KSL'. No external links.",
         "Condition honest in the first lines: 'open box' or 'retail return' in plain words; 'new' only when metadata.condition is New.",
         "No financing or payment-plan words. No 'OBO' unless metadata.accept_offers is true, then write 'reasonable offers considered'.",
         "Shipping: KSL is a local marketplace; mention shipping only when metadata.shipping is not 'Local pickup only', as one line with who pays.",

@@ -1,0 +1,21 @@
+# Facebook Marketplace inquiry, 2026-11-11: Bernard Keyes, Samsung T9 2TB SSD (item-ad task task-1794258580111-b6u8ep)
+
+Listing: https://www.facebook.com/marketplace/item/1359160152851967/ ($305). Buyer profile: https://www.facebook.com/marketplace/profile/100001035848788/
+
+RECEIVED (Bernard, 7:49 PM browser clock): "Hi, is this available?"
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Reply to Bernard about the Portable SSD"), confirmed in-thread at 7:54 PM. No phone number, Marketplace messaging only, per the 2026-11-10 rule:
+
+Hi Bernard, yes, the Samsung T9 2TB is still available at $305. It is new and still sealed in the retail box; I bought it from a liquidation auction and have not opened it, so you can look the box over before you pay. Pickup in the Salt Lake City area, cash, Venmo or Zelle when we meet. When would you like to pick it up, and what part of the valley are you coming from? I can suggest a spot that works for both of us.
+
+Next: if Bernard names a time and area, pick a public meeting spot; sealed box, no holds without payment.
+
+RECEIVED (Bernard, 8:0x PM): "I stay in Nola" (New Orleans).
+
+Daniel checked the live Facebook listing (screenshot 2026-11-11 1:05 PM phone): location 84405 (Ogden), delivery method Shipping & local pickup, USPS Ground Advantage prepaid label $8.07 with "Cover the shipping cost so buyers have free shipping" ticked, estimated payout $266.43 after the 10% fee. The task metadata still says Local pickup only; the live listing is the truth.
+
+SENT by the agent via Claude in Chrome, confirmed in-thread at 8:07 PM:
+
+Hi Bernard, good news: this listing is set up for shipping, and shipping is free, so New Orleans is no problem. Just use the Buy button on the listing and check out through Facebook. It goes out by USPS Ground Advantage within two business days of your order, with tracking, and arrives in about 2 to 5 days. The box is still sealed, so it ships exactly as pictured. Let me know if you have any questions before you order.
+
+Next: if Bernard orders, Facebook provides the prepaid USPS label; ship within two business days.

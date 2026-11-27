@@ -1,0 +1,37 @@
+Subject: Reply 2 to the Land.com lead on the 0.12 ac Montello, NV lot (APN 015-101-077)
+
+DRAFT 2026-11-06. Version 1 (email) SENT 2026-11-06 by the operator. The 2026-11-04 reply came back from shyamkumar.cps@gmail.com signed Syam Kumar, so the buyer is Syam (resident of India) and the (773) number on the lead is the uncle, who will contact the operator. Syam wrote: "But there is one problem i am an indian resident so, how i will be manage ths process can you tell me. As soon as possible my uncle reach to you. Please try to reply me early"
+
+--- VERSION 1 (email): buying from India is fine, here is the process ---
+
+Subject: Re: Directions to the 0.12 acre lot near Montello, NV
+
+Hi Syam,
+
+No problem at all. You do not need to be a US citizen or resident to own land in Nevada, and I have no restriction on who I sell to. The whole thing is done by email, so you can do it from India, and your uncle is welcome to be part of it or to handle it for you.
+
+Here is how it works. You tell me the exact name (or names) you want on the deed and a mailing address, which can be your uncle's US address or yours in India. I email you a short purchase agreement, which you sign electronically on your phone or computer. No notary or in-person signing is needed on your side. Once payment clears, I sign the warranty deed, have it notarized, and record it with Elko County, and you get a copy of the recorded deed by email. The county will mail the yearly tax bill to whatever address is on the deed, so it should be one that gets checked.
+
+Payment runs through GeekPay.io, which is how all my buyers pay. Once we have the name for the deed, I email you the purchase agreement for e-signature together with a GeekPay payment link. The link takes a US bank account (ACH) or a debit card, and the monthly payments on a payment plan run through the same GeekPay account with an email reminder before each one. Since your bank is in India, the easiest path is for your uncle to pay through that link from his US account or card, and the deed can still be in your name. The cash price is $1,500 plus a one-time $249 document and recording fee, $1,749 total, or $1 down plus $249 and then $75 a month for 24 months with no credit check.
+
+One thing I always say clearly up front: this is a 0.12 acre campsite lot, not a homesite. Elko County does not allow building a house or living on a lot this size, so it suits camping, an RV visit, or simply owning a piece of land near the BLM public land next door. If a homesite is the goal, I have larger parcels and can send details.
+
+I am happy to talk with your uncle when he reaches out. If you reply with the name for the deed and whether you want the cash price or the payment plan, I will send the agreement and the GeekPay link the same day.
+
+Daniel
+
+[operator's standard email signature follows: name, Aloha Property Investments LLC, email, office phone]
+
+--- VERSION 2 (short, if replying by text to the uncle's number) ---
+
+Hi, this is Daniel with the Montello, NV lot. Syam let me know you'd be in touch. Buying from India is no problem: everything is done by email, the deed can go in any name you choose, and payment goes through a GeekPay.io link that takes a US bank account or debit card, so it can come from you on Syam's behalf. Cash price is $1,500 plus a $249 document fee, or $1 down and $75 a month. I can send the agreement and payment link as soon as you tell me the name for the deed.
+
+--- Notes ---
+
+- No foreign-buyer policy exists in the repo, so the draft states what is generally true: no residency or citizenship requirement to hold title to Nevada land, buyer signs no notarized document on a cash sale, the seller's deed is what gets notarized and recorded. Check before sending that this matches how you actually close (e-sign tool, who records the deed).
+- Payment: per the operator (2026-11-06) the message names GeekPay.io only, since every sale so far has run through it; the wire/PayPal/Zelle alternatives from `seller-terms.md` are left out. The draft says the GeekPay link takes a US bank account (ACH via Actum) or a debit card, which is what earlier buyer messages said; confirm whether GeekPay also takes a non-US card before promising it, otherwise the uncle's US account or card is the path.
+- Financing: the draft now offers the payment plan through GeekPay with the uncle as payer. If you would rather not finance a buyer outside the US at all, cut the financing clause and offer cash only.
+- FIRPTA and other withholding rules apply when a foreign person SELLS US property, not when they buy, so nothing extra is needed at this closing. A foreign owner may later need a US taxpayer id (ITIN) when they sell; not worth raising now.
+- Tax bill: the Elko County assessor mails to the deed address. The draft suggests the uncle's US address so bills are not missed.
+- The 30-day money-back guarantee (minus the doc fee) is still unstated in this thread; add it to the agreement email.
+- Still unconfirmed: that APN 015-101-077 is free (no Jack contract). Check before sending.

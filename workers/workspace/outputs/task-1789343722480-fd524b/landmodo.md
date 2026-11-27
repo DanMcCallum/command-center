@@ -1,30 +1,35 @@
 # Landmodo
 
 ## HEADLINE (59/60 chars)
-2.27 Ac Elko County, NV. Farm, Homestead, or Build. $150/mo
+2.27 Acres Elko NV, Ag/Residential Zoned, $150/mo No Credit
 
-## DESCRIPTION (1491/1500 chars)
-Wake up on your own 2.27 acres of open Elko County, Nevada, with a deed in your name and room around you in every direction. That is what this one is for.
+## DESCRIPTION (1498/1500 chars)
+Picture your own 2.27 acres of Elko County high desert: a home site, a garden, and 98,881 square feet with room for solar, a water tank, and a shop. The zoning is Agricultural/Residential, so the county already lists a home and farm use for this land.
 
-The county zoning here is Agricultural/Residential. In plain terms that means the land is set up for a home site or farm use, which is the question most people want answered before they send money on raw desert land.
+Verify it yourself:
 
-Two ways to buy it:
+- APN 011108042 with the Elko County assessor shows the acreage and zoning
+- Map pin sent on request so you can drive out and walk it first
 
-- $5,500 cash
-- $150 a month for 45 months, plus a $299 doc fee
+Straight answer on access and utilities: I do not have them confirmed for this parcel yet, and I will not guess. Ask and you get everything I have before you pay, and if the lot turns out wrong for you, the 30-day money-back guarantee, less the doc fee, gets your money back.
 
-Forty five payments and the land is yours. No bank sits in the middle of this, so there is no loan officer and no underwriting file. You are buying straight from the owner who holds the paper.
+The deal:
 
-On price, this one is under the middle of the market. I pulled eight sold 2.27 acre lots in Elko County: they ran $4,699 to $7,800, with a $6,500 midpoint. This one is $5,500.
+- $150 a month for 45 months, about $5 a day
+- $299 doc fee
+- No credit check, no bank, no prepayment penalty
+- Or $5,500 cash
 
-The parcel number is 011108042. Look it up with Elko County yourself before you pay a dollar. Ask me and I will send photos and the map location, and you are welcome to drive out and walk it first.
+The 45 payments total $6,750, which is $1,250 over cash, and that is the whole cost of the financing.
 
-At 2.27 acres you have 98,881 square feet to work with, which is room for a solar setup, water storage, and a place to put a building. Run the use you have in mind past Elko County planning before you buy, and I will help you get an answer.
+On price, I pulled eight sold 2.27 acre lots in Elko County. They ran $4,699 to $7,800 with a $6,500 median, and two of the 2025 sales closed above $7,400. This one is $1,000 under that median.
 
-One parcel, one APN, one buyer. The cheap end of this county keeps getting bought up by first time land owners, and at $150 a month this one will go the same way. Message me for the details. (Property: Homestead Corner)
+Buy on terms and the payment period is your planning time: visit, walk the lot, and pick where the home site and garden go. The build comes at payoff, when the warranty deed records in your name. Pay cash and it records now, and either way the 30-day guarantee covers you.
+
+Call or text 385-462-6366, or message me. I reply within 24 hours. (Property: Homestead Corner)
 
 ## Why this angle
-Zoning as the standout: Agricultural/Residential tells an off-grid buyer the county already allows a home site or farm use, and the $150 monthly gets a first-time buyer in the door.
+Zoning as the standout for a first-time, off-grid Landmodo buyer: the title names a home site and the no-credit-check monthly, the body carries the comp anchor the 60-character cap cannot.
 
 ## DREAMS
-All six categories Pass (3 cycles)
+GATE FAILED: Headline 7/10 (run 1), Description 8/10 (run 1). See dreams-review.md

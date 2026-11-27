@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { deletePurchase, getPurchase, updatePurchase, type PurchasePatch } from '@/lib/buywander-purchases';
+import { deletePurchase, getPurchase, isOrderId, updatePurchase, type PurchasePatch } from '@/lib/buywander-purchases';
 import { isRecord } from '@/lib/buywander';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +13,7 @@ export async function GET(_req: Request, { params }: Params) {
   return NextResponse.json({ purchase });
 }
 
-/** Body { paid_usd?, notes?, task_id? }; other keys are ignored. */
+/** Body { paid_usd?, notes?, task_id?, order_id? }; other keys are ignored. */
 export async function PATCH(request: Request, { params }: Params) {
   const { auctionId } = await params;
   let body: unknown;
@@ -32,7 +32,11 @@ export async function PATCH(request: Request, { params }: Params) {
   if (body.task_id !== undefined && body.task_id !== null && typeof body.task_id !== 'string') {
     return NextResponse.json({ error: 'task_id must be a string or null' }, { status: 400 });
   }
+  if (body.order_id !== undefined && body.order_id !== null && !isOrderId(body.order_id)) {
+    return NextResponse.json({ error: 'order_id must be a BuyWander order id (8-4-4-4-12 hex)' }, { status: 400 });
+  }
   const patch: PurchasePatch = {};
+  if ('order_id' in body) patch.order_id = body.order_id as string | null;
   if ('paid_usd' in body) patch.paid_usd = body.paid_usd as number | null;
   if ('notes' in body) patch.notes = body.notes as string;
   if ('task_id' in body) patch.task_id = body.task_id as string | null;

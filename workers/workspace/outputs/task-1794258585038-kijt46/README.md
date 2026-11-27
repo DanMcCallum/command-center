@@ -26,8 +26,8 @@ Local pickup convenience plus honest condition. The asking price is only $5 unde
 ## Variants
 | Platform | Headline chars | Description chars |
 |---|---|---|
-| fb_item | 84/99 | 1399/2000 |
-| ksl | 77/95 | 1387/2000 |
+| fb_item | 84/99 | 1465/2000 |
+| ksl | 77/95 | 1453/2000 |
 
 ## Open questions for the operator
 - Brand Costway is read from the photos, not the metadata. Confirm it on the unit before posting.

@@ -23,6 +23,20 @@ Wording here is a fact list, not finished copy.
 - Park County zoning for Redhill Forest Filing 3 lots is R (Residential). (Park County assessor parcel export, `land-comps/data/county/park/parcels.csv`)
 - Elevation at Lot 366, Filing 3 (R0037546): about 9,580 ft. (USGS EPQS, 2026-10-02)
 
+### Building rules (ACC Packet Rev. 25, April 2024; covenants recorded 1977; setback variance policy 2017; copies in `operator-input/redhill-hoa-docs/`, summary in `building-restrictions.md` there; read 2026-10-22)
+- R-1: one single-family home per lot. Site-built or modular (off-frame, on a foundation). Not allowed: mobile homes, tiny homes, camping cabins, shipping containers, outhouses, sheds before a house.
+- Minimum 600 sq ft ground floor for one story, 500 sq ft per level for two stories; two stories max; at least 20 ft wide; block or concrete foundation, no open crawl space; roofline at least 14 ft above grade; asphalt shingle or standing seam metal roof; earth-tone exterior (brown, green, natural wood).
+- Setbacks 50 ft from the road line, 25 ft side and rear, measured to overhangs and porches; septic, utilities and propane 10 ft; RV pads 50 ft road and 30 ft side and rear. ACC can grant down to 30 ft front and 20 ft side and rear for terrain; closer needs a Park County variance ($700, hearing).
+- Process: ACC application with plans through the KC & Associates portal, 30-day review (silence is approval), approval good one year; USAF and water tap paid before construction; county driveway, building and septic permits.
+- Garages, barns and sheds only after the house, matching style and colors, no steel siding. Fences only with a house, no perimeter fencing. Live tree removal only for the building footprint, driveway and septic, no view clearing. Horses allowed by ACC permit.
+- In copy: "build a cabin or a home" is supported; say "site-built or modular, 600 sq ft minimum, earth tones" if a buyer asks. Do not say "no restrictions" or "bring your tiny home".
+
+### Short-term rentals (Park County Ordinance 2026-01, effective 2026-07-19; HOA covenants 1977; details in `operator-input/redhill-hoa-docs/str-rules-2026.md`; read 2026-10-29)
+- Park County licenses STRs countywide with no per-subdivision cap (the February 2026 draft's cap of 5 for Redhill Forest was dropped from the adopted ordinance). One license per parcel, not transferable, expires on sale.
+- The county will not issue a license without written HOA approval. The Redhill Forest covenants do not prohibit rentals (rentals follow single-family occupancy), but the HOA has not confirmed STRs in writing to us; a buyer should get a letter from KC & Associates (303-933-6279) before closing.
+- Fees: $850 new license (includes $300 document review), $300 a year to renew, $150 safety inspection. Occupancy is set by the septic design. A responsible agent must be able to reach the unit within one hour. Guests may not use outdoor fire rings, fireplaces, charcoal grills, RVs or tents.
+- In copy: "short-term rental friendly county, HOA rentals allowed, license required" is supported. Never say "STR approved".
+
 ### Roads and drive distances (road miles from Filing 3, OSRM routing 2026-10-02; round in copy)
 - 22 miles of private roads owned and maintained by the HOA, graded seasonally, plowed when snow reaches 5 inches or more. (HOA "Living" page)
 - Fairplay 11 mi (about 20 min); Hartsel 11 mi; Alma 16 mi; Hoosier Pass 22 mi; Jefferson 26 mi; Spinney Mountain Reservoir 27 mi; Kenosha Pass 31 mi; Breckenridge 33 mi (about 1 hr); Eleven Mile State Park 35 mi; Buena Vista 38 mi; Antero Reservoir 16 mi; Salida 58 mi; Colorado Springs 76 mi (about 1 hr 45 min); Denver 93 mi (about 2 hr 15 min); Denver International Airport 118 mi.
@@ -49,6 +63,8 @@ Wording here is a fact list, not finished copy.
 - Skiing: Breckenridge over Hoosier Pass about 1 hr; Copper, Keystone, A-Basin 60 to 85 min. (skyfall-chalet.com drive-times page, a rental inside Redhill Forest)
 - Fishing and water: Antero, Spinney Mountain, and Eleven Mile reservoirs (Gold Medal waters); Tomahawk State Wildlife Area on the South Platte along Highway 9 between Garo and Hartsel (1,655 acres); Rocky Mountain Land Library at Buffalo Peaks Ranch at Garo. (CPW, Colorado Encyclopedia)
 - Public land: Pike National Forest to the north and east of South Park; three wilderness areas and 12 state wildlife areas in Park County. (exploreparkcounty.com)
+- Wildlife, in the HOA's words: "Large elk herds, mule deer, pronghorn, and moose are frequently seen. More elusive are coyotes, bobcats, bears, and mountain lions." Birds listed include hummingbirds, golden and bald eagles, hawks, osprey, turkey vultures, and ravens. "South Park is brimming with wildlife, and Redhill Forest is a great place to see a lot of it." Nothing lot-specific; do not claim sightings on Lot 366. (HOA home page, read 2026-10-19)
+- Hunting: owners get private access to public land on Reinecker Ridge through an HOA-negotiated easement, with a gate for direct access. The ridge is Colorado Game Management Unit 50, a draw unit (big game licence by lottery). Hunting inside Redhill Forest or Reinecker Ranch subdivisions is prohibited; the access is for owners and their invitees, not the general public. Trout on the Middle Fork easements are browns and rainbows, reported to 20 inches and 3+ pounds. (HOA home page and "Fish/Hunt/Camp" page, read 2026-10-19)
 
 ## Needs operator confirmation
 
@@ -65,4 +81,3 @@ Wording here is a fact list, not finished copy.
 ### Setting
 - Whether Lot 366 has a view of the Mosquito Range or Reinecker Ridge (listings on Redhill Rd mention both; the parcel is on a forested slope).
 - Tree species on the lot (lodgepole, limber, bristlecone, and aspen all occur on the ridge; none named on the lot).
-- Hunting easements: the HOA home page mentions "specially negotiated hunting easements" with no detail.

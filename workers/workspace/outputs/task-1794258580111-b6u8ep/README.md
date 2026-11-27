@@ -26,6 +26,7 @@ Retail gap: a boxed Samsung T9 2TB at $305 against the $574.99 retail value, for
 ## Variants
 | Platform | Headline chars | Description chars |
 |---|---|---|
+| ebay_item | 79/80 | 1499/5000 |
 | fb_item | 90/99 | 1068/2000 |
 | ksl | 90/95 | 1026/2000 |
 
@@ -36,3 +37,4 @@ Retail gap: a boxed Samsung T9 2TB at $305 against the $574.99 retail value, for
 - Once inspected, update the condition lines (they say "I have not opened or inspected it yet").
 - Seller terms marked "(operator to confirm)" relied on: Zelle as a payment method, no holds without payment, local sales sold as is.
 - Condition field on the forms: Facebook "New", KSL "New".
+- eBay variant added 2026-11-15: written with calculated shipping from Ogden plus local pickup, although the task says local pickup only (an SSD ships easily and the comps are shipped sales). It leaves out the $574.99 retail line because that figure looks high. Confirm both before listing.

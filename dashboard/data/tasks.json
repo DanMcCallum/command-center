@@ -920,7 +920,7 @@
     "claudeSessionId": "32951058-ace5-43bd-a14b-727827b2ff98",
     "captainNotes": null,
     "createdAt": "2026-11-09T21:09:40.111Z",
-    "updatedAt": "2026-11-09T21:11:22.748Z",
+    "updatedAt": "2026-11-21T02:17:14.233Z",
     "startedAt": "2026-11-09T21:10:02+00:00",
     "completedAt": null,
     "estimatedMinutes": null,
@@ -950,7 +950,7 @@
       "price_usd": 305,
       "accept_offers": true,
       "local_pickup": true,
-      "pickup_area": "Salt Lake City area",
+      "pickup_area": "Ogden",
       "shipping": "Local pickup only",
       "ebay_median_sold": 305,
       "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Samsung+T9+Portable+SSD+2TB&LH_Sold=1&LH_Complete=1&_ipg=60",
@@ -972,12 +972,57 @@
       },
       "must_include": null,
       "platforms": [
+        "ebay_item",
         "fb_item",
         "ksl"
       ],
       "photoCount": 4,
-      "primaryPhoto": "00_bw-1.jpg"
-    }
+      "primaryPhoto": "00_bw-1.jpg",
+      "ebay": {
+        "price_usd": 279,
+        "local_basis_usd": 229,
+        "shipping_est_usd": 9,
+        "free_shipping": true,
+        "handling_days": 2,
+        "package": {
+          "lb": 0,
+          "oz": 9,
+          "in": [
+            6,
+            4,
+            4
+          ]
+        },
+        "photo_order": [],
+        "rule": "(local price + shipping estimate + $0.40) / (1 - 13.6%), rounded up to a price ending in 5 or 9; package size and weight are estimates, 2026-11-21"
+      }
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T04:13:27Z",
+        "postedAt": "2026-11-10T04:13:27Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82475556"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T04:57:18.458Z",
+        "postedAt": "2026-11-10T04:57:18.458Z",
+        "listingUrl": "https://www.facebook.com/share/1TGmkKL4cd/"
+      },
+      {
+        "platform": "ebay_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T02:17:14Z",
+        "postedAt": "2026-11-21T02:17:14Z",
+        "listingUrl": "https://www.ebay.com/itm/287745102209"
+      }
+    ]
   },
   {
     "id": "task-1794258585038-kijt46",
@@ -987,19 +1032,19 @@
     "tags": [
       "item-ad-builder"
     ],
-    "status": "in_progress",
+    "status": "needs_review",
     "priority": 1,
     "model": "opus",
     "acceptanceCriteria": [],
     "slashCommand": "generate-item-ad",
-    "claudeNotes": "",
-    "completionFile": null,
+    "claudeNotes": "Costway (brand read from photos) 6500 BTU RV window AC with WiFi/voice, $475 asking, offers OK, SLC pickup only. Wrote fb_item.md (title 84/99, desc 1399/2000) and ksl.md (77/95, 1387/2000). Angle: local pickup and honest condition, because the retail gap is only $5 ($479.99). The ads say open box / appears new per BuyWander's grade, untested by us, still in bubble wrap, box torn and re-wrapped. They list only parts the photos show, and retailer specs are stated as the maker's claims. Confirm before posting: brand Costway on the unit; model (manual seems to read FP11211US, left out); power-on test; parts vs manual list (remote? window kit?); weight/box size. Assumed seller terms used: Zelle, no holds, sold as is, power-on at pickup. Condition field: FB Used - Like New, KSL Like New. No must_include.",
+    "completionFile": "workers/workspace/outputs/task-1794258585038-kijt46/README.md",
     "workspacePath": "workers/workspace/outputs/task-1794258585038-kijt46",
     "parentTaskId": null,
-    "claudeSessionId": null,
+    "claudeSessionId": "190d9ffe-c5f5-41c9-8b64-c3c10c2778d1",
     "captainNotes": null,
     "createdAt": "2026-11-09T21:09:45.038Z",
-    "updatedAt": "2026-11-09T21:15:02.047Z",
+    "updatedAt": "2026-11-20T06:11:25.173Z",
     "startedAt": "2026-11-09T21:15:01+00:00",
     "completedAt": null,
     "estimatedMinutes": null,
@@ -1023,13 +1068,13 @@
       "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"AppearsNew\". Do not claim anything about the unit beyond that grade and what the BuyWander photos show.",
       "included": null,
       "defects": null,
-      "dimensions": "6500 BTU",
+      "dimensions": "Outdoor half 17 x 8 x 14 in, indoor half 17 x 7 x 12 in, 23 in connector, 53 lbs (Costway product page, read 2026-11-20; not measured)",
       "retail_value": 479.99,
       "paid_usd": 80.5,
       "price_usd": 475,
       "accept_offers": true,
       "local_pickup": true,
-      "pickup_area": "Salt Lake City area",
+      "pickup_area": "Ogden",
       "shipping": "Local pickup only",
       "ebay_median_sold": 479.99,
       "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=6500+BTU+RV+window+air+conditioner+wifi&LH_Sold=1&LH_Complete=1",
@@ -1052,9 +1097,27 @@
         "fb_item",
         "ksl"
       ],
-      "photoCount": 4,
+      "photoCount": 5,
       "primaryPhoto": "00_bw-1.jpg"
-    }
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T04:13:27Z",
+        "postedAt": "2026-11-10T04:13:27Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82475574"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T05:04:17Z",
+        "postedAt": "2026-11-10T05:04:17Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/3215438771993947/"
+      }
+    ]
   },
   {
     "id": "task-1794258587213-a5gv7p",
@@ -1064,20 +1127,20 @@
     "tags": [
       "item-ad-builder"
     ],
-    "status": "pending",
+    "status": "needs_review",
     "priority": 1,
     "model": "opus",
     "acceptanceCriteria": [],
     "slashCommand": "generate-item-ad",
-    "claudeNotes": "",
-    "completionFile": null,
-    "workspacePath": null,
+    "claudeNotes": "Breville Bambino Plus, black stainless, $249 (offers OK, retail $499.95), Used/good, SLC pickup only. Wrote fb_item.md (81/99 title, 1170/2000 desc) and ksl.md (79/95, 1072/2000). Angle: honest condition, price vs retail, visible wear listed (scratches and water spots on the cup tray, coffee residue on the base), invite to plug it in before paying. KEY QUESTION: none of the 4 BuyWander photos shows a portafilter, milk jug or box; the ad says so. Confirm what is in the lot and test it (shot and steam), then update Included/Condition and maybe the price. No dimensions known. All 4 photos are warehouse shots; photo 03 is blurry, replace with your own. Relied on '(operator to confirm)' terms: Zelle, no holds, sold as is at pickup. FB condition: Used - Good; KSL: Good.",
+    "completionFile": "workers/workspace/outputs/task-1794258587213-a5gv7p/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1794258587213-a5gv7p",
     "parentTaskId": null,
-    "claudeSessionId": null,
+    "claudeSessionId": "f8e8cd14-4c6c-4ad3-a05b-a504bb2a710b",
     "captainNotes": null,
     "createdAt": "2026-11-09T21:09:47.213Z",
-    "updatedAt": "2026-11-09T21:09:50.383Z",
-    "startedAt": null,
+    "updatedAt": "2026-11-20T03:24:53.772Z",
+    "startedAt": "2026-11-09T21:20:01+00:00",
     "completedAt": null,
     "estimatedMinutes": null,
     "metadata": {
@@ -1103,10 +1166,10 @@
       "dimensions": "One Size",
       "retail_value": 499.95,
       "paid_usd": 117.3,
-      "price_usd": 249,
+      "price_usd": 189,
       "accept_offers": true,
       "local_pickup": true,
-      "pickup_area": "Salt Lake City area",
+      "pickup_area": "Ogden",
       "shipping": "Local pickup only",
       "ebay_median_sold": 250,
       "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Breville+Bambino+Plus&LH_Sold=1&LH_Complete=1&_ipg=60",
@@ -1133,6 +1196,1451 @@
       ],
       "photoCount": 4,
       "primaryPhoto": "00_bw-1.jpg"
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T04:13:27Z",
+        "postedAt": "2026-11-10T04:13:27Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82475649"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T05:08:54Z",
+        "postedAt": "2026-11-10T05:08:54Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/2192629087997478/"
+      }
+    ]
+  },
+  {
+    "id": "task-1794284481646-5egtc7",
+    "title": "Item ad: AISIN AFTERMARKET TURCH-00072 Turbocharger with Actuator · $495",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: AISIN AFTERMARKET TURCH-00072 Turbocharger with Actuator\n- Brand: AISIN\n- Model: TURCH-00072\n- Category: Replacement Parts\n- Condition: Used, good\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"GentlyUsed\". Do not claim anything about the unit beyond that grade and what the BuyWander photos show. Fitment (Dodge Ram 2500/3500 2004-2007, 5.9L L6) comes from the retailer copy; say the buyer must confirm fitment by part number.\n- Dimensions or weight: L: 22.4 cm x W: 12.6 cm x H: 11.6 cm\n- Retail value: $499.99\n- Price paid (context only, never in the ad): $150.65\n- Asking price: $495\n- Offers: accepted\n- Local pickup: yes, Salt Lake City area\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df3d36-0c55-c540-0a58-a9feac020000 (SKU SLC-738181)\n- Source URL: https://buywander.com/auctions?auctionId=08df3d36-0c55-c540-0a58-a9feac020000\n- eBay sold median: $500\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=AISIN+TURCH-00072+turbocharger&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 1 sold AISIN turbo with actuator Aug 12 $499.99\n- Source description (retailer copy): 711 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 4 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "AISIN TURCH-00072 turbo with actuator (SLC-738181), $495, offers accepted, local pickup SLC. Written: fb_item.md (title 96/99, desc 1168/2000), ksl.md (title 88/95, desc 1107/2000). Angle: honest condition plus fitment by part number; ads say Used, good (BuyWander grade gently used), not yet inspected, not tested, surface rust on the turbine housing near the clamp (photo 2), and fitment (04-07 Ram 2500/3500 5.9L, ref part numbers, HE351CW, 325 HP) as the maker's claim with confirm-by-part-number. Open questions: inspect before listing if possible; $495 is only $5 under the $499.99 retail for a used uninspected unit, single comp, so consider a lower ask (retail comparison left out); metadata dimensions 22.4x12.6x11.6 cm look too small for an HE351CW, left out; is the box included; add 'Cummins' only if you are sure; assumed terms Zelle and sold as is.",
+    "completionFile": "workers/workspace/outputs/task-1794284481646-5egtc7/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1794284481646-5egtc7",
+    "parentTaskId": null,
+    "claudeSessionId": "42711cab-368d-45c0-a966-0d8a8fbe7648",
+    "captainNotes": null,
+    "createdAt": "2026-11-10T04:21:21.645Z",
+    "updatedAt": "2026-11-21T02:17:14.277Z",
+    "startedAt": "2026-11-10T04:25:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df3d36-0c55-c540-0a58-a9feac020000",
+      "bwsku": "SLC-738181",
+      "source_url": "https://buywander.com/auctions?auctionId=08df3d36-0c55-c540-0a58-a9feac020000",
+      "source_description": "[About AISIN Aftermarket] - Leveraging AISIN's legacy as an automotive leader since 1965, our aftermarket turbochargers are engineered for seamless airflow, optimized combustion, and enduring performance—delivering the confident thrust that defines true driving power. [Compatibility] - Compatible with Dodge Ram 2500 2004-2007, Ram 3500 2004-2007 - L6 5.9L [Easy Installation] - The precise structural design of the product ensures a solid installation and prevents it from falling off during driving. Quick and easy installation, perfect match [Reference Part Number] - 4089797, 4089798, 4089673, 4043600 [Product Specifications] - Turbo Model: HE351CW, Horse Power: 325HP, Material: Aluminum Alloy, Cast Iron",
+      "source_images": [
+        "https://cdn.buywander.com/items/17940732804733706560485167509012-627bc86e-fd8c-4f84-82c4-8e6f04aa0a3c.webp",
+        "https://cdn.buywander.com/items/17940732916948036991038168815287-ff98dc11-f1e2-4db4-926d-26682654f449.webp",
+        "https://cdn.buywander.com/items/1794073309999479997755111030262-517aeafb-2c0e-4106-bb7d-c1eacb715358.webp",
+        "https://cdn.buywander.com/items/17940733276716290329973859978518-664f1d0c-662c-4b6b-ab9f-605f12047c2c.webp"
+      ],
+      "item_title": "AISIN AFTERMARKET TURCH-00072 Turbocharger with Actuator",
+      "brand": "AISIN",
+      "model": "TURCH-00072",
+      "category": "Replacement Parts",
+      "condition": "Used, good",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"GentlyUsed\". Do not claim anything about the unit beyond that grade and what the BuyWander photos show. Fitment (Dodge Ram 2500/3500 2004-2007, 5.9L L6) comes from the retailer copy; say the buyer must confirm fitment by part number.",
+      "included": null,
+      "defects": null,
+      "dimensions": "L: 22.4 cm x W: 12.6 cm x H: 11.6 cm",
+      "retail_value": 499.99,
+      "paid_usd": 150.65,
+      "price_usd": 399,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 499.99,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=AISIN+TURCH-00072+turbocharger&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "1 sold AISIN turbo with actuator Aug 12 $499.99",
+      "pricing": {
+        "list_price": 495,
+        "expected_ebay_net": 427.28000000000003,
+        "expected_ebay_profit": 276.63,
+        "expected_ebay_margin": 0.5588484848484848,
+        "confidence": "low",
+        "basis": [
+          "Sale price $495: the eBay sold median $499.99 from 1 comps that the nightly scan recommended on, rounded to a shelf price. Same price on every platform.",
+          "On eBay: net about $427.28 after the 13.6% fee and $0.40 order fee, so $276.63 profit on $150.65 paid (56% margin). Local cash sale: $344.35 profit."
+        ],
+        "warnings": [],
+        "rule": "the eBay sold median the nightly BuyWander scan recommended on, rounded to a shelf price; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "ebay_item",
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 4,
+      "primaryPhoto": "00_bw-1.jpg",
+      "ebay": {
+        "price_usd": 495,
+        "local_basis_usd": 375,
+        "shipping_est_usd": 52,
+        "free_shipping": true,
+        "handling_days": 2,
+        "package": {
+          "lb": 18,
+          "oz": 0,
+          "in": [
+            14,
+            14,
+            14
+          ]
+        },
+        "photo_order": [],
+        "rule": "(local price + shipping estimate + $0.40) / (1 - 13.6%), rounded up to a price ending in 5 or 9; package size and weight are estimates, 2026-11-21",
+        "package_note": "eBay's estimate from similar listings, kept on the form; the 45 lb / $52 used for the price was a guess. Weigh it."
+      }
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T04:29:29Z",
+        "postedAt": "2026-11-10T04:29:29Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82475730"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-10T05:08:54Z",
+        "postedAt": "2026-11-10T05:08:54Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1773248063966241/"
+      },
+      {
+        "platform": "ebay_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T02:17:14Z",
+        "postedAt": "2026-11-21T02:17:14Z",
+        "listingUrl": "https://www.ebay.com/itm/287745115284"
+      }
+    ]
+  },
+  {
+    "id": "task-1794345301488-f15cy3",
+    "title": "Item ad: Nespresso Creatista Plus Espresso Machine by Breville, Brush · $245",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Nespresso Creatista Plus Espresso Machine by Breville, Brushed Stainless Steel\n- Brand: Breville\n- Category: Kitchen & Dining\n- Condition: Used, good\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"GentlyUsed\". Do not claim anything about the unit beyond that grade and what the BuyWander photos show. Do not claim the milk jug, capsules or any accessory is included unless a BuyWander photo shows it.\n- Retail value: $649.95\n- Price paid (context only, never in the ad): $139.15\n- Asking price: $245\n- Offers: accepted\n- Local pickup: yes, Salt Lake City area\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df3d36-0c55-ea69-0a58-a9feac020000 (SKU SLC-741426)\n- Source URL: https://buywander.com/auctions?auctionId=08df3d36-0c55-ea69-0a58-a9feac020000\n- eBay sold median: $250\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=Nespresso+Creatista+Plus+Breville&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 9 sold Creatista Plus, Nov, $200-$300; ignored parts and $599/$838 outliers\n- Source description (retailer copy): 37 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 4 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "Nespresso Creatista Plus (Breville), $245, offers OK, pickup SLC area. Wrote fb_item.md (title 95/99, desc 1047/2000) and ksl.md (title 85/95, desc 967/2000). Angle: honest condition, used and not yet inspected, $245 vs $650 retail, inclusion list taken only from the 4 BuyWander warehouse photos (machine, steam wand, drip tray, power cord, a 10-pack of Rosso Caffe Meteorite capsules), plus a plug-it-in check at pickup. Form fields: FB category Home & Garden > Appliances, condition Used - Good; KSL condition Used - Good, minimal wear. Open questions: once it is in hand, test it (power, shot, steam) and add the result; is the milk jug there (none in photos, the ads say so); water tank, wear, retail box, model number and size not claimed. Relied on seller terms marked operator to confirm: Zelle at pickup, no holds, sold as is. No must_include. Note: the template's worked example 2 is this lot with invented inputs; none of them were used.",
+    "completionFile": "workers/workspace/outputs/task-1794345301488-f15cy3/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1794345301488-f15cy3",
+    "parentTaskId": null,
+    "claudeSessionId": "5c1d068b-e90e-440d-996d-10379dea14de",
+    "captainNotes": null,
+    "createdAt": "2026-11-10T21:15:01.488Z",
+    "updatedAt": "2026-11-20T03:24:53.920Z",
+    "startedAt": "2026-11-10T21:15:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df3d36-0c55-ea69-0a58-a9feac020000",
+      "bwsku": "SLC-741426",
+      "source_url": "https://buywander.com/auctions?auctionId=08df3d36-0c55-ea69-0a58-a9feac020000",
+      "source_description": "single serve capsule espresso machine",
+      "source_images": [
+        "https://cdn.buywander.com/items/17940660044895713743828710486366-561cc9a9-0119-41e1-bb87-84925e5d59c3.webp",
+        "https://cdn.buywander.com/items/17940660135868818140090037202023-73c8bdfb-f8ab-4561-9b36-b70f49b76e0e.webp",
+        "https://cdn.buywander.com/items/17940660233177405500354635390159-23e38f86-e350-44e7-892a-1451481c6239.webp",
+        "https://cdn.buywander.com/items/17940660337381926207688610816685-a045f421-8c89-4082-8c44-0326f5a55141.webp"
+      ],
+      "item_title": "Nespresso Creatista Plus Espresso Machine by Breville, Brushed Stainless Steel",
+      "brand": "Breville",
+      "model": null,
+      "category": "Kitchen & Dining",
+      "condition": "Used, good",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"GentlyUsed\". Do not claim anything about the unit beyond that grade and what the BuyWander photos show. Do not claim the milk jug, capsules or any accessory is included unless a BuyWander photo shows it.",
+      "included": null,
+      "defects": null,
+      "dimensions": null,
+      "retail_value": 649.95,
+      "paid_usd": 139.15,
+      "price_usd": 245,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 249.99,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Nespresso+Creatista+Plus+Breville&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "9 sold Creatista Plus, Nov, $200-$300; ignored parts and $599/$838 outliers",
+      "pricing": {
+        "list_price": 245,
+        "expected_ebay_net": 211.28,
+        "expected_ebay_profit": 72.13,
+        "expected_ebay_margin": 0.2944081632653061,
+        "confidence": "high",
+        "basis": [
+          "Sale price $245: the eBay sold median $249.99 from 9 comps that the nightly scan recommended on, rounded to a shelf price. Same price on every platform.",
+          "On eBay: net about $211.28 after the 13.6% fee and $0.40 order fee, so $72.13 profit on $139.15 paid (29% margin). Local cash sale: $105.85 profit."
+        ],
+        "warnings": [
+          "Margin 29% is under the 40% the nightly bid rule targeted; you paid more than its max bid, or the comps moved."
+        ],
+        "rule": "the eBay sold median the nightly BuyWander scan recommended on, rounded to a shelf price; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 4,
+      "primaryPhoto": "00_bw-1.jpg"
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "failed",
+        "attempts": 0,
+        "queuedAt": "2026-11-10T21:16:53Z",
+        "lastError": "Purchase 08df3d36-0c55-ea69-0a58-a9feac020000 has no BuyWander order id and was not confirmed by the operator; add the order id on /deals before posting."
+      },
+      {
+        "platform": "fb_item",
+        "status": "failed",
+        "attempts": 0,
+        "queuedAt": "2026-11-10T21:16:53Z",
+        "lastError": "Purchase 08df3d36-0c55-ea69-0a58-a9feac020000 has no BuyWander order id and was not confirmed by the operator; add the order id on /deals before posting."
+      }
+    ]
+  },
+  {
+    "id": "task-1794461298333-8c6a0a",
+    "title": "Item ad: Provitalize Probiotic Weight Management Supplement, 60 Acid- · $16",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Provitalize Probiotic Weight Management Supplement, 60 Acid-Resistant Capsules, Better Body Co\n- Brand: Better Body Co.\n- Model: Provitalize, 60 capsules\n- Category: Vitamins & Supplements\n- Condition: Appears new / open box\n- Condition notes: One bottle out of a factory master case of 120 individually boxed bottles (BuyWander lot graded Appears New). Not yet inspected by the seller; the bottle, its seal, lot number and expiration date are to be read at pickup. Do not claim sealed or an expiration date until the operator confirms them.\n- Included: One bottle of 60 capsules in its retail box\n- Dimensions or weight: One 60-capsule bottle in a small retail box, under 1 lb\n- Retail value: $49.99\n- Price paid (context only, never in the ad): $0.37\n- Asking price: $16\n- Offers: accepted\n- Local pickup: no\n- Shipping: Buyer pays calculated shipping\n- Must include: This ad is for ONE bottle (60 capsules), not the case. Say it is a single bottle in its retail box. Selling many of the same unit, so write copy that can be relisted as is. Supplements: no health claims beyond the label wording (probiotic, weight management support), no cure or treatment language.\n\n## Platforms\nebay_item, fb_item\n\n## Photos\n2 BuyWander photos imported, 00_ is the cover.\n",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "Provitalize (Better Body Co.), 1 bottle of 60 capsules, $16 (retail $49.99), offers accepted, buyer-paid shipping from Ogden. Files: ebay_item.md 75/80 title, 1697/5000 description; fb_item.md 99/99, 896/2000. Angle: the retail gap, one bottle out of a factory case of 120, seal and expiration date stated as not checked. Form fields: eBay condition New: Open box (use New other if the category has no Open box), category Health & Beauty > Vitamins & Lifestyle Supplements > Weight Management (operator to confirm); FB condition Used - Like New, category Family > Health & Beauty. Open questions: (1) read one bottle's seal, lot number and expiration date before the eBay listing, because eBay expects sealed, in-date supplements; (2) the lot photo shows plain brown boxes, not printed retail boxes, so the copy says 'individual box'; (3) FB has local pickup set to no, so it has no payment method line. Decide between Ogden pickup and Marketplace shipping; (4) on eBay, list this as one listing with Quantity set; (5) the soy, dairy and gluten free label claims come from the stock photo. must_include: its first sentence is in verbatim, the rest was followed as instructions. Relied on seller terms still marked to confirm: carriers, 2-day handling, eBay 30-day returns.",
+    "completionFile": "workers/workspace/outputs/task-1794461298333-8c6a0a/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1794461298333-8c6a0a",
+    "parentTaskId": null,
+    "claudeSessionId": "815c3b6b-7773-4e92-9bed-4ee459c932b5",
+    "captainNotes": null,
+    "createdAt": "2026-11-12T05:28:18.333Z",
+    "updatedAt": "2026-11-12T05:30:36.861Z",
+    "startedAt": "2026-11-12T05:28:20+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df3ec8-5d84-2561-0a58-a9feac020000",
+      "bwsku": "SLC-746441",
+      "source_url": "https://buywander.com/auctions?auctionId=08df3ec8-5d84-2561-0a58-a9feac020000",
+      "source_description": "Box of 120 provitalize-60-acid-resistant-capsules",
+      "source_images": [
+        "https://cdn.buywander.com/items/1000001224-44cc5c47-8252-4438-ba32-0a39ddff84a0.webp",
+        "https://cdn.buywander.com/items/17942456639367216174285540126949-3c7f1053-1f7d-4acb-af74-5547cdb958a4.webp"
+      ],
+      "item_title": "Provitalize Probiotic Weight Management Supplement, 60 Acid-Resistant Capsules, Better Body Co",
+      "brand": "Better Body Co.",
+      "model": "Provitalize, 60 capsules",
+      "category": "Vitamins & Supplements",
+      "condition": "Appears new / open box",
+      "condition_notes": "One bottle out of a factory master case of 120 individually boxed bottles (BuyWander lot graded Appears New). Not yet inspected by the seller; the bottle, its seal, lot number and expiration date are to be read at pickup. Do not claim sealed or an expiration date until the operator confirms them.",
+      "included": "One bottle of 60 capsules in its retail box",
+      "defects": null,
+      "dimensions": "One 60-capsule bottle in a small retail box, under 1 lb",
+      "retail_value": 49.99,
+      "paid_usd": 0.37,
+      "price_usd": 16,
+      "accept_offers": true,
+      "local_pickup": false,
+      "pickup_area": null,
+      "shipping": "Buyer pays calculated shipping",
+      "ebay_median_sold": 16.49,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Provitalize+60+capsules&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "6 sold single 60-count bottles, Oct-Nov, $14-$25; lot says 'box of 120' so unit count unclear, median is per bottle",
+      "pricing": {
+        "list_price": 16,
+        "expected_ebay_net": 13.42,
+        "expected_ebay_profit": 13.05,
+        "expected_ebay_margin": 0.815625,
+        "confidence": "high",
+        "basis": [
+          "Sale price $16: the eBay sold median $16.49 from 6 comps that the nightly scan recommended on, rounded to a shelf price. Same price on every platform.",
+          "On eBay: net about $13.42 after the 13.6% fee and $0.40 order fee, so $13.05 profit on $0.37 paid (82% margin). Local cash sale: $15.63 profit."
+        ],
+        "warnings": [],
+        "rule": "the eBay sold median the nightly BuyWander scan recommended on, rounded to a shelf price; one price on every platform"
+      },
+      "must_include": "This ad is for ONE bottle (60 capsules), not the case. Say it is a single bottle in its retail box. Selling many of the same unit, so write copy that can be relisted as is. Supplements: no health claims beyond the label wording (probiotic, weight management support), no cure or treatment language.",
+      "platforms": [
+        "ebay_item",
+        "fb_item"
+      ],
+      "photoCount": 2,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false
     }
+  },
+  {
+    "id": "task-1794461299317-e3qhhn",
+    "title": "Item ad: UPPAbaby Soma Smart Bassinet with MotionSync, Mattress, Shee · $495",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: UPPAbaby Soma Smart Bassinet with MotionSync, Mattress, Sheet & Storage\n- Brand: UPPAbaby\n- Model: Soma Smart Bassinet\n- Category: Nursery\n- Condition: Appears new / open box\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Appears New\". The BuyWander photos show the bassinet still packed in its factory foam inside the retail carton, with the fabric basket, mattress and power cord visible. Not powered on or tested yet. Do not claim anything beyond the grade and what the photos show.\n- Included: Bassinet, mattress, fitted sheet, storage basket and power cord per the retail box listing; contents to be checked against the box at pickup\n- Dimensions or weight: Retail carton, roughly 35 x 22 x 15 in\n- Retail value: $599.99\n- Price paid (context only, never in the ad): $299.03\n- Asking price: $495\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Platforms\nfb_item, ksl\n\n## Photos\n4 BuyWander photos imported, 00_ is the cover.\n",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "UPPAbaby Soma Smart Bassinet with MotionSync (SLC-710374), $495 asking with offers accepted, retail $599.99, pickup only in Ogden. Files written: fb_item.md (headline 88/99, description 939/2000) and ksl.md (headline 88/95, description 879/2000). Selling angle: about $105 under retail and still in its factory foam. The buyer can open the box, check the parts and plug it in before paying. Form fields: Facebook category Family > Baby & Kids, condition Used - Like New. KSL condition Used - Excellent, like new. Both ads say open box, appears new (BuyWander grade), and that it has not been unpacked, powered on or tested. They also disclose the box wear seen in the photos (scuffed, retaped, small puncture). Open questions: (1) the carton size in the metadata (35x22x15 in) conflicts with the box label in photo 03 (about 26.6x10.9x36.3 in), so the size was left out of both ads. Measure the box if you want it in. (2) The mattress and fitted sheet are not clearly visible in the photos. The ads list them 'per the retail box listing'. (3) A power-on check would let the ads say it works. (4) The ads use these seller terms that are still marked operator to confirm: Zelle at pickup, no holds, sold as is. No must_include text was set.",
+    "completionFile": "workers/workspace/outputs/task-1794461299317-e3qhhn/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1794461299317-e3qhhn",
+    "parentTaskId": null,
+    "claudeSessionId": "b02979e0-4e6d-468c-80cf-c14d0dd81b5e",
+    "captainNotes": null,
+    "createdAt": "2026-11-12T05:28:19.317Z",
+    "updatedAt": "2026-11-12T05:37:42.279Z",
+    "startedAt": "2026-11-12T05:30:48+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df3d36-0c55-d47c-0a58-a9feac020000",
+      "bwsku": "SLC-710374",
+      "source_url": "https://buywander.com/auctions?auctionId=08df3d36-0c55-d47c-0a58-a9feac020000",
+      "source_description": "The Soma Smart Bassinet blends smart technology, premium materials, and advanced safety features to create a customized sleep environment for baby. With a breathable mattress and patented motion technology, it's designed to give you both the restful sleep and support you deserve.",
+      "source_images": [
+        "https://cdn.buywander.com/items/462b1f4d-8d21-4802-aec3-e7ac65f6744e",
+        "https://cdn.buywander.com/items/419334e7-8785-499f-9f3b-c5a644d63002",
+        "https://cdn.buywander.com/items/65ca6300-4b7e-45f4-bd68-8ea4fa9e8bf2",
+        "https://cdn.buywander.com/items/079ac44f-389a-4c1f-b614-204f7db46298"
+      ],
+      "item_title": "UPPAbaby Soma Smart Bassinet with MotionSync, Mattress, Sheet & Storage",
+      "brand": "UPPAbaby",
+      "model": "Soma Smart Bassinet",
+      "category": "Nursery",
+      "condition": "Appears new / open box",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Appears New\". The BuyWander photos show the bassinet still packed in its factory foam inside the retail carton, with the fabric basket, mattress and power cord visible. Not powered on or tested yet. Do not claim anything beyond the grade and what the photos show.",
+      "included": "Bassinet, mattress, fitted sheet, storage basket and power cord per the retail box listing; contents to be checked against the box at pickup",
+      "defects": null,
+      "dimensions": "Retail carton, roughly 35 x 22 x 15 in",
+      "retail_value": 599.99,
+      "paid_usd": 299.03,
+      "price_usd": 495,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 499.99,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=UPPAbaby+Soma+Smart+Bassinet+MotionSync&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "1 sold Soma bassinet Sep 13 $500; Mamaroo swings ignored",
+      "pricing": {
+        "list_price": 495,
+        "expected_ebay_net": 427.28,
+        "expected_ebay_profit": 128.25,
+        "expected_ebay_margin": 0.2590909090909091,
+        "confidence": "low",
+        "basis": [
+          "Sale price $495: the eBay sold median $499.99 from 1 comps that the nightly scan recommended on, rounded to a shelf price. Same price on every platform.",
+          "On eBay: net about $427.28 after the 13.6% fee and $0.40 order fee, so $128.25 profit on $299.03 paid (26% margin). Local cash sale: $195.97 profit."
+        ],
+        "warnings": [
+          "Margin 26% is under the 40% the nightly bid rule targeted; you paid more than its max bid, or the comps moved."
+        ],
+        "rule": "the eBay sold median the nightly BuyWander scan recommended on, rounded to a shelf price; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 4,
+      "primaryPhoto": "00_bw-1.jpg"
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-12T05:33:05Z",
+        "postedAt": "2026-11-12T05:35:34Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82488161"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-12T05:35:34Z",
+        "postedAt": "2026-11-12T05:37:42Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1114655324689306/"
+      }
+    ]
+  },
+  {
+    "id": "task-1795156007479-v2kq7k",
+    "title": "Item ad: Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick · $215",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel\n- Brand: HexClad\n- Model: Commercial 7-Piece Hybrid Tri-Ply Cookware Set\n- Category: Baking & Cooking\n- Condition: Used, good\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Gently Used\" (the scan called it the best of the three HexClad Commercial sets by condition). Photo 00_ is a stock image of the set; the other photos are BuyWander's shots of this actual set. Do not claim anything beyond the grade and what the photos show.\n- Included: 7-piece set per the listing: pans with lids, hybrid stainless/nonstick, tri-ply; exact pieces to be checked against the photos and at pickup\n- Retail value: $487\n- Price paid (context only, never in the ad): $112.45\n- Asking price: $215\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df4511-8afc-ff66-0a58-a9feac020000 (SKU SLC-767484)\n- Source URL: https://buywander.com/auctions?auctionId=08df4511-8afc-ff66-0a58-a9feac020000\n- eBay sold median: $285\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=Hexclad+Commercial+7+piece+cookware+set+tri-ply&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 5 sold HexClad Commercial/7pc tri-ply sets, Sep-Oct, $265-$315; mixed new and open box, shared by all three Hexclad Commercial lots\n- Source description (retailer copy): 2,540 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 5 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "HexClad Commercial 7-piece cookware set, $215 (retail $487), Used, good, pickup only in Ogden, offers accepted. Files: fb_item.md (title 91/99, description 1028/2000; category Home & Garden > Household, condition Used - Good) and ksl.md (title 89/95, description 989/2000; condition Used - Good, minimal wear). Angle: the retail gap plus an honest condition list. Photos show 4 pans and 3 glass lids, white spots on the lid rims and handles, and a torn brown shipping box. Photo 1 is labelled as a stock shot. Pan sizes, the 500F oven rating, dishwasher safe and metal-utensil safe are written as the maker's claims. Open questions: the set has not been inspected, so the ads say so; before a buyer comes, count the pieces, check the nonstick and see if the spots wipe off, then update the Condition list. Is a retail box inside the carton? Zelle, no holds and sold as is are seller-terms lines still marked operator to confirm. autopost is false, so nothing posts until you post it.",
+    "completionFile": "workers/workspace/outputs/task-1795156007479-v2kq7k/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795156007479-v2kq7k",
+    "parentTaskId": null,
+    "claudeSessionId": "3348922e-5042-44d8-969a-20636bc60a9b",
+    "captainNotes": null,
+    "createdAt": "2026-11-20T06:26:47.478Z",
+    "updatedAt": "2026-11-20T06:55:44.718Z",
+    "startedAt": "2026-11-20T06:27:07+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df4511-8afc-ff66-0a58-a9feac020000",
+      "bwsku": "SLC-767484",
+      "source_url": "https://buywander.com/auctions?auctionId=08df4511-8afc-ff66-0a58-a9feac020000",
+      "source_description": "Hexclad is a revolutionary cooking surface combining the best of both non-stick pans and Stainless Steel pans. The pans have an laser etched raised design that is elegant and beautiful. These raise Stainless steel hex and dot patterned ridges provide the ability to sear meats. In the valleys of the pan there is a durable hard anodized non-stick coating that provides exceptional performance. Versatile Cooking surface lets you fry delicate Eggs Sear steaks Saute vegetables Braise short ribs bake Casseroles and more all in one pan. This cookware can go directly from your stove top or oven strait to the table for dinner and will be a great topic of conversation at any meal. The Perfect Tri-Ply Constructed Set With Hybrid Technology Safe to Use In The Oven up to 500°f Scratch Resistant with Nonstick Inside and Outside of Pans Plus its PFOA Free8 Hexclad Pan 10 Hexclad Pan 12 Hexclad Plan and 12 Stir Fry Wok 8 Tempered Glass Lid 10 Tempered Glass Lid 12 Tempered Glass Lid Texted Surface Design Care and Use Before first use wash cookware with soap and warm Then dry As with most fine cookware Hexclad Hybrid cookware should be seasoned before first use. Heat pan to medium-low and spread 1 teaspoon of vegetable oil around the interior of the pan. Leave on heat for 1-2 minutes Then you are ready to cook. Over the first few weeks of use your Hexclad Hybrid cookware will perform better and better as it re-seasons itself. Most recipes recommend preheating a pan before use. To preheat place the pan on stove using low-medium heat. After one or two minutes sprinkle a few drops of water on the surface of the pan. If the water sizzles and forms tiny droplets the pan is ready for cooking. If the water evaporates immediately cool pan slightly. When cooking eggs especially eggs whites please use small amount of butter oil or spray olive oil. As eggs are one of the stickiest substances this will allow for the egg to release from the pan. Though high heat can be used low or medium heat is recommended to prevent food from burning. As with any new cookware there will be slight learning curve therefore it is safer to start cooking at a lower temperature. You can always raise it later Hexclad Hybrid cookware us dishwasher safe! it is a hybrid pan which will provide easier cleanup both inside and out when compared to traditional stainless steel cookware Hexclad Hybrid cookware is oven safe up to 500°F. Warning: Please use potholders when removing cookware from oven Metal utensils can be used. Avoid overheating the cookware.",
+      "source_images": [
+        "https://images.barcodelookup.com/15953/159537088-1.jpg",
+        "https://cdn.buywander.com/items/17948600600934364231801638360412-c768e88c-9e7d-4446-a17c-c1ac86a025f1.webp",
+        "https://cdn.buywander.com/items/17948600706894926355480124022822-127cc584-19a1-49fa-b5e4-54a3a7d2d90f.webp",
+        "https://cdn.buywander.com/items/17948600786363125102343178600926-0262d3f9-8f10-4503-b7cb-e656341a8076.webp",
+        "https://cdn.buywander.com/items/17948601864835475419266947727364-1a68f724-6672-4ccf-8d91-6411f777b7a5.webp"
+      ],
+      "item_title": "Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel",
+      "brand": "HexClad",
+      "model": "Commercial 7-Piece Hybrid Tri-Ply Cookware Set",
+      "category": "Baking & Cooking",
+      "condition": "Used, good",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Gently Used\" (the scan called it the best of the three HexClad Commercial sets by condition). Photo 00_ is a stock image of the set; the other photos are BuyWander's shots of this actual set. Do not claim anything beyond the grade and what the photos show.",
+      "included": "7-piece set per the listing: pans with lids, hybrid stainless/nonstick, tri-ply; exact pieces to be checked against the photos and at pickup",
+      "defects": null,
+      "dimensions": null,
+      "retail_value": 487,
+      "paid_usd": 112.45,
+      "price_usd": 215,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 284.99,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Hexclad+Commercial+7+piece+cookware+set+tri-ply&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "5 sold HexClad Commercial/7pc tri-ply sets, Sep-Oct, $265-$315; mixed new and open box, shared by all three Hexclad Commercial lots",
+      "pricing": {
+        "list_price": 215,
+        "expected_ebay_net": 185.36,
+        "expected_ebay_profit": 72.91,
+        "expected_ebay_margin": 0.3391162790697674,
+        "confidence": "high",
+        "basis": [
+          "Sale price $215: 75% of the eBay sold median $284.99 from 5 comps, the price the nightly scan sized its bid on, rounded up to a price ending in 5 or 9. Same price on every platform.",
+          "On eBay: net about $185.36 after the 13.6% fee and $0.40 order fee, so $72.91 profit on $112.45 paid (34% margin). Local cash sale: $102.55 profit."
+        ],
+        "warnings": [
+          "Margin 34% is under the 40% the nightly bid rule targeted; you paid more than its max bid, or the comps moved."
+        ],
+        "rule": "75% of the eBay sold median the nightly BuyWander scan found, rounded up to a price ending in 5 or 9; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 5,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T06:51:55Z",
+        "postedAt": "2026-11-20T06:53:46Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82536360"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T06:53:46Z",
+        "postedAt": "2026-11-20T06:55:44Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1654587956464367/"
+      }
+    ]
+  },
+  {
+    "id": "task-1795156009443-0jnx02",
+    "title": "Item ad: SUUNTO Nautic S Dive Watch Computer, AMOLED Touchscreen 80m · $385",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: SUUNTO Nautic S Dive Watch Computer, AMOLED Touchscreen 80m Waterproof\n- Brand: SUUNTO\n- Model: Nautic S\n- Category: Water Sports\n- Condition: Appears new / open box\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Appears New\". Photo 00_ is a stock image; the next photos are BuyWander's shots of this unit and its box. Not powered on or tested yet. Do not claim anything beyond the grade and what the photos show.\n- Included: Dive watch computer and whatever the box in the photos holds (charger and strap to be confirmed at pickup)\n- Retail value: $549\n- Price paid (context only, never in the ad): $281.74\n- Asking price: $385\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df4511-8afd-1b53-0a58-a9feac020000 (SKU SLC-770895)\n- Source URL: https://buywander.com/auctions?auctionId=08df4511-8afd-1b53-0a58-a9feac020000\n- eBay sold median: $512\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=SUUNTO+Nautic+S+dive+watch+computer&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 4 sold Nautic S AMOLED dive watches, Sep-Nov, $450-$549\n- Source description (retailer copy): 979 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 12 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "Suunto Nautic S dive computer, $385 (retail $549), open box, untested, pickup Ogden. Files: fb_item.md 93/99 title, 1246/2000 desc; ksl.md 91/95, 1127/2000. Angle: retail gap, with the untested status and torn outer box stated up front. Forms: FB category Hobbies > Sports & Outdoors, condition Used - Like New; KSL condition Used - Excellent, like new. Open questions: open the closed tray compartments to confirm the charger cable and papers (the ads promise you will confirm it before pickup); power it on if you can and drop the untested line; no tank transmitter is pictured. Photo 00 is a stock image and photos 6-10 are too; consider making 02 (the watch in its box) the primary. Zelle and the no-holds line are still operator-to-confirm terms. autopost is false on this task, so post through the Post by hand card.",
+    "completionFile": "workers/workspace/outputs/task-1795156009443-0jnx02/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795156009443-0jnx02",
+    "parentTaskId": null,
+    "claudeSessionId": "799a7ff3-3de5-4246-a7d3-3243f5aec388",
+    "captainNotes": null,
+    "createdAt": "2026-11-20T06:26:49.443Z",
+    "updatedAt": "2026-11-25T00:33:29.887Z",
+    "startedAt": "2026-11-20T06:30:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df4511-8afd-1b53-0a58-a9feac020000",
+      "bwsku": "SLC-770895",
+      "source_url": "https://buywander.com/auctions?auctionId=08df4511-8afd-1b53-0a58-a9feac020000",
+      "source_description": "Bright AMOLED Display for Superior Readability-Enjoy crystal-clear visibility underwater with a bright AMOLED screen, designed for easy reading in all diving conditions Up to 60-Hour Battery Life for Extended Dive Weekends-Dive longer and explore more with a rechargeable battery that lasts up to 60 hours on a single charge—perfect for multi-day diving trips Wireless Tank Pressure Monitoring with Sidemount Support-Stay informed with real-time gas readings on your wrist. Supports dual transmitters for sidemount setups and color-coded visuals for instant clarity Built-In GPS, Offline Maps & Dive Planning Tools-Navigate confidently with integrated GPS, offline maps, tide and weather data, sunrise/sunset times, and a digital compass for safer dives above and below the surface Automatic Log Sync & Connected Experience via Suunto App-Seamlessly sync dive logs, review detailed data, and relive each adventure through the Suunto App—keeping every dive organized and shareable",
+      "source_images": [
+        "https://m.media-amazon.com/images/I/71od9B7B1iL.jpg",
+        "https://cdn.buywander.com/items/17949451447927339832614692121092-1ec4736c-92f2-480d-85f4-75c77ae2c18f.webp",
+        "https://cdn.buywander.com/items/1794945170063133321673070950290-7302d868-ed4a-451b-98c7-f36a768a38e1.webp",
+        "https://cdn.buywander.com/items/17949451785175844842685257332870-54168f4e-cbe0-4647-824a-b7b8fe82b8df.webp",
+        "https://cdn.buywander.com/items/17949451854118743267794115288818-1b8613b5-0ed5-4664-9026-11433ba7754b.webp",
+        "https://m.media-amazon.com/images/I/71dolZXFD9L.jpg",
+        "https://m.media-amazon.com/images/I/71ThVA4isvL.jpg",
+        "https://m.media-amazon.com/images/I/71K2RJavg9L.jpg",
+        "https://m.media-amazon.com/images/I/71VPdH+imyL.jpg",
+        "https://m.media-amazon.com/images/I/71orXkTNW5L.jpg",
+        "https://m.media-amazon.com/images/I/71yR37p-sVL.jpg",
+        "https://m.media-amazon.com/images/I/71ZXfhOn0WL.jpg"
+      ],
+      "item_title": "SUUNTO Nautic S Dive Watch Computer, AMOLED Touchscreen 80m Waterproof",
+      "brand": "SUUNTO",
+      "model": "Nautic S",
+      "category": "Water Sports",
+      "condition": "Appears new / open box",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Appears New\". Photo 00_ is a stock image; the next photos are BuyWander's shots of this unit and its box. Not powered on or tested yet. Do not claim anything beyond the grade and what the photos show.",
+      "included": "Dive watch computer and whatever the box in the photos holds (charger and strap to be confirmed at pickup)",
+      "defects": null,
+      "dimensions": null,
+      "retail_value": 549,
+      "paid_usd": 281.74,
+      "price_usd": 385,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 512.48,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=SUUNTO+Nautic+S+dive+watch+computer&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "4 sold Nautic S AMOLED dive watches, Sep-Nov, $450-$549",
+      "pricing": {
+        "list_price": 385,
+        "expected_ebay_net": 332.24,
+        "expected_ebay_profit": 50.5,
+        "expected_ebay_margin": 0.13116883116883116,
+        "confidence": "medium",
+        "basis": [
+          "Sale price $385: 75% of the eBay sold median $512.48 from 4 comps, the price the nightly scan sized its bid on, rounded up to a price ending in 5 or 9. Same price on every platform.",
+          "On eBay: net about $332.24 after the 13.6% fee and $0.40 order fee, so $50.50 profit on $281.74 paid (13% margin). Local cash sale: $103.26 profit."
+        ],
+        "warnings": [
+          "Margin 13% is under the 40% the nightly bid rule targeted; you paid more than its max bid, or the comps moved."
+        ],
+        "rule": "75% of the eBay sold median the nightly BuyWander scan found, rounded up to a price ending in 5 or 9; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "ebay_item",
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 12,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false,
+      "ebay": {
+        "price_usd": 459,
+        "local_basis_usd": 385,
+        "shipping_est_usd": 10,
+        "free_shipping": true,
+        "handling_days": 2,
+        "package": {
+          "lb": 1,
+          "oz": 0,
+          "in": [
+            9,
+            6,
+            4
+          ]
+        },
+        "photo_order": [
+          "04_bw-5.jpg",
+          "02_bw-3.jpg",
+          "01_bw-2.jpg",
+          "03_bw-4.jpg"
+        ],
+        "rule": "(local price + shipping estimate + $0.40) / (1 - 13.6%), rounded up to a price ending in 5 or 9; package size and weight are estimates, 2026-11-21"
+      },
+      "fb_groups_extra": [
+        "Utah Watch Collectors - Buy, Sell, & Trade",
+        "Davis County Utah Classifieds & Business Advertising"
+      ]
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T06:55:44Z",
+        "postedAt": "2026-11-20T06:57:39Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82536367"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T06:57:39Z",
+        "postedAt": "2026-11-20T06:59:49Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1826059965281414/"
+      },
+      {
+        "platform": "ebay_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T02:17:14Z",
+        "postedAt": "2026-11-21T02:17:14Z",
+        "listingUrl": "https://www.ebay.com/itm/287745109411"
+      }
+    ]
+  },
+  {
+    "id": "task-1795156013136-hxgx86",
+    "title": "Item ad: Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick · $215",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel\n- Brand: HexClad\n- Model: Commercial 7-Piece Hybrid Tri-Ply Cookware Set\n- Category: Baking & Cooking\n- Condition: Used, good\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Used\" (lot note: \"They are used\"). Photo 00_ is a stock image of the set; the other photos are BuyWander's shots of this actual set and show the wear. Do not claim anything beyond the grade and what the photos show.\n- Included: 7-piece set per the listing: pans with lids, hybrid stainless/nonstick, tri-ply; exact pieces to be checked against the photos and at pickup\n- Defects or missing parts: Used set with visible wear per BuyWander; describe only what the photos show\n- Retail value: $487\n- Price paid (context only, never in the ad): $100.09\n- Asking price: $215\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df4511-ae5c-88c4-0a58-a9feac020000 (SKU SLC-767487)\n- Source URL: https://buywander.com/auctions?auctionId=08df4511-ae5c-88c4-0a58-a9feac020000\n- eBay sold median: $285\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=Hexclad+Commercial+7+piece+cookware+set+tri-ply&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 5 sold HexClad Commercial/7pc tri-ply sets, Sep-Oct, $265-$315; mixed new and open box, shared by all three Hexclad Commercial lots\n- Source description (retailer copy): 2,540 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 5 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "HexClad Commercial 7-piece set (SLC-767487), $215 vs $487 retail, offers OK, Ogden pickup only. Wrote fb_item.md (title 91/99, desc 1277/2000; category Home & Garden > Household, condition Used - Good) and ksl.md (title 89/95, desc 1213/2000; condition Used - Good, minimal wear). Angle: honest condition plus retail gap. Photos show 3 skillets, a wok and 3 lids (7 pieces) and real cooking discoloration on the two uncovered pans, a heat tint on one rim and marks on lid rims; all listed in the copy. Open questions: 'Used, good' may be generous given the discoloration, consider Used, fair after you look; count pieces and see if the stains clean off; no retail box in photos (plain carton); pan sizes and oven/dishwasher/metal-utensil claims are the maker's; Zelle, no holds and sold-as-is terms still marked operator to confirm. Titles nearly match the sibling HexClad ad (task-1795156007479-v2kq7k); KSL bars duplicate listings crowding search, so vary or stagger them. autopost is false.",
+    "completionFile": "workers/workspace/outputs/task-1795156013136-hxgx86/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795156013136-hxgx86",
+    "parentTaskId": null,
+    "claudeSessionId": "e2f973fb-f7c9-406c-9b63-468a45f7ec24",
+    "captainNotes": null,
+    "createdAt": "2026-11-20T06:26:53.136Z",
+    "updatedAt": "2026-11-23T23:00:09.293Z",
+    "startedAt": "2026-11-20T06:35:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df4511-ae5c-88c4-0a58-a9feac020000",
+      "bwsku": "SLC-767487",
+      "source_url": "https://buywander.com/auctions?auctionId=08df4511-ae5c-88c4-0a58-a9feac020000",
+      "source_description": "Hexclad is a revolutionary cooking surface combining the best of both non-stick pans and Stainless Steel pans. The pans have an laser etched raised design that is elegant and beautiful. These raise Stainless steel hex and dot patterned ridges provide the ability to sear meats. In the valleys of the pan there is a durable hard anodized non-stick coating that provides exceptional performance. Versatile Cooking surface lets you fry delicate Eggs Sear steaks Saute vegetables Braise short ribs bake Casseroles and more all in one pan. This cookware can go directly from your stove top or oven strait to the table for dinner and will be a great topic of conversation at any meal. The Perfect Tri-Ply Constructed Set With Hybrid Technology Safe to Use In The Oven up to 500°f Scratch Resistant with Nonstick Inside and Outside of Pans Plus its PFOA Free8 Hexclad Pan 10 Hexclad Pan 12 Hexclad Plan and 12 Stir Fry Wok 8 Tempered Glass Lid 10 Tempered Glass Lid 12 Tempered Glass Lid Texted Surface Design Care and Use Before first use wash cookware with soap and warm Then dry As with most fine cookware Hexclad Hybrid cookware should be seasoned before first use. Heat pan to medium-low and spread 1 teaspoon of vegetable oil around the interior of the pan. Leave on heat for 1-2 minutes Then you are ready to cook. Over the first few weeks of use your Hexclad Hybrid cookware will perform better and better as it re-seasons itself. Most recipes recommend preheating a pan before use. To preheat place the pan on stove using low-medium heat. After one or two minutes sprinkle a few drops of water on the surface of the pan. If the water sizzles and forms tiny droplets the pan is ready for cooking. If the water evaporates immediately cool pan slightly. When cooking eggs especially eggs whites please use small amount of butter oil or spray olive oil. As eggs are one of the stickiest substances this will allow for the egg to release from the pan. Though high heat can be used low or medium heat is recommended to prevent food from burning. As with any new cookware there will be slight learning curve therefore it is safer to start cooking at a lower temperature. You can always raise it later Hexclad Hybrid cookware us dishwasher safe! it is a hybrid pan which will provide easier cleanup both inside and out when compared to traditional stainless steel cookware Hexclad Hybrid cookware is oven safe up to 500°F. Warning: Please use potholders when removing cookware from oven Metal utensils can be used. Avoid overheating the cookware.",
+      "source_images": [
+        "https://images.barcodelookup.com/15953/159537088-1.jpg",
+        "https://cdn.buywander.com/items/17948593586793381398545243036418-40f9b13b-1414-4f7d-8ebe-02fea5795748.webp",
+        "https://cdn.buywander.com/items/17948593658551266177991158231989-562601e0-fde0-4c82-a32e-8d9ee2656ba3.webp",
+        "https://cdn.buywander.com/items/1794859374341850715139191825436-aeb282c6-3bac-4509-8c96-22d4aca23acc.webp",
+        "https://cdn.buywander.com/items/17948594279756733991011165985725-58e2a8db-1b23-44ae-a290-c281acd39e63.webp"
+      ],
+      "item_title": "Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel",
+      "brand": "HexClad",
+      "model": "Commercial 7-Piece Hybrid Tri-Ply Cookware Set",
+      "category": "Baking & Cooking",
+      "condition": "Used, good",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Used\" (lot note: \"They are used\"). Photo 00_ is a stock image of the set; the other photos are BuyWander's shots of this actual set and show the wear. Do not claim anything beyond the grade and what the photos show.",
+      "included": "7-piece set per the listing: pans with lids, hybrid stainless/nonstick, tri-ply; exact pieces to be checked against the photos and at pickup",
+      "defects": "Used set with visible wear per BuyWander; describe only what the photos show",
+      "dimensions": null,
+      "retail_value": 487,
+      "paid_usd": 100.09,
+      "price_usd": 215,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 284.99,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Hexclad+Commercial+7+piece+cookware+set+tri-ply&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "5 sold HexClad Commercial/7pc tri-ply sets, Sep-Oct, $265-$315; mixed new and open box, shared by all three Hexclad Commercial lots",
+      "pricing": {
+        "list_price": 215,
+        "expected_ebay_net": 185.36,
+        "expected_ebay_profit": 85.27,
+        "expected_ebay_margin": 0.3966046511627906,
+        "confidence": "high",
+        "basis": [
+          "Sale price $215: 75% of the eBay sold median $284.99 from 5 comps, the price the nightly scan sized its bid on, rounded up to a price ending in 5 or 9. Same price on every platform.",
+          "On eBay: net about $185.36 after the 13.6% fee and $0.40 order fee, so $85.27 profit on $100.09 paid (40% margin). Local cash sale: $114.91 profit."
+        ],
+        "warnings": [
+          "Margin 40% is under the 40% the nightly bid rule targeted; you paid more than its max bid, or the comps moved."
+        ],
+        "rule": "75% of the eBay sold median the nightly BuyWander scan found, rounded up to a price ending in 5 or 9; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 4,
+      "primaryPhoto": "01_bw-2.jpg",
+      "autopost": false
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T06:59:49Z",
+        "postedAt": "2026-11-20T07:01:52Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82536375"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 2,
+        "queuedAt": "2026-11-23T22:58:30Z",
+        "postedAt": "2026-11-23T23:00:09Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/2092847288080198/"
+      }
+    ]
+  },
+  {
+    "id": "task-1795156014502-aljlk2",
+    "title": "Item ad: HexClad Hybrid Nonstick 7-Piece Cookware Set, 8\", 10\", and 1 · $79",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: HexClad Hybrid Nonstick 7-Piece Cookware Set, 8\", 10\", and 12\" Pans with Lids, and 10\" Wok, Stay-Cool Handles, Dishwasher and Oven-Safe, Induction Ready, Compatible with All Cooktops\n- Brand: HexClad\n- Model: Hybrid Nonstick 7-Piece Cookware Set with 10 in Wok\n- Category: Kitchen & Dining\n- Condition: Used, fair\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Heavy Use\" (lot note: \"Extensive wear\"). Photo 00_ is a stock image; the next photos are BuyWander's shots of this actual set and show the wear. Price it and describe it as a well-used set. Do not claim anything beyond the grade and what the photos show.\n- Included: 8, 10 and 12 inch pans with lids and a 10 inch wok per the listing; pieces to be checked against the photos and at pickup\n- Defects or missing parts: Extensive wear per BuyWander (scratches, discoloration or worn nonstick are likely); describe only what the photos show\n- Retail value: $529.98\n- Price paid (context only, never in the ad): $34.01\n- Asking price: $205\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df4511-ae5c-8ba3-0a58-a9feac020000 (SKU SLC-767031)\n- Source URL: https://buywander.com/auctions?auctionId=08df4511-ae5c-8ba3-0a58-a9feac020000\n- eBay sold median: $267\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=HexClad+Hybrid+Nonstick+7-Piece+Cookware+Set+wok&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 10 sold HexClad Hybrid 7-piece 8/10/12 sets with wok, Nov, $149-$300\n- Source description (retailer copy): 1,005 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 11 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "HexClad Hybrid 7-piece set (8/10/12 pans with lids + 10in wok), Used fair, $205, offers accepted, pickup Ogden. Wrote fb_item.md (title 89/99, desc 1113/2000; category Home & Garden > Household, condition Used - Fair) and ksl.md (83/95, 1113/2000; condition Used - Fair, normal wear). Angle: honest condition plus the $530 retail comparison; the ad lists only what the warehouse photos show (stained, discolored surfaces with worn gray centers, brown spots on rims, water-spotted lids) and says you have not inspected it yet. Open questions: inspect for release/warping and count pieces (photos show 4 pieces + 3 lids, consistent with 7); is the HexClad box included; photo 00 and 05-10 are stock images, consider making 01_bw-2 the primary photo. Relied on '(operator to confirm)' terms: Zelle, no holds, sold as is. autopost is false on this task, so nothing was posted.",
+    "completionFile": "workers/workspace/outputs/task-1795156014502-aljlk2/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795156014502-aljlk2",
+    "parentTaskId": null,
+    "claudeSessionId": "5ac43819-7101-49c9-b247-f779626fc2aa",
+    "captainNotes": null,
+    "createdAt": "2026-11-20T06:26:54.502Z",
+    "updatedAt": "2026-11-20T16:11:31.758Z",
+    "startedAt": "2026-11-20T06:40:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df4511-ae5c-8ba3-0a58-a9feac020000",
+      "bwsku": "SLC-767031",
+      "source_url": "https://buywander.com/auctions?auctionId=08df4511-ae5c-8ba3-0a58-a9feac020000",
+      "source_description": "HexClad’s patented Hybrid technology features a laser-etched hexagonal nonstick surface that combines both stainless-steel and our TerraBond ceramic coating for the ultimate sear and easy cleaning. All HexClad cookware is very easy to clean, and while handwashing is recommended, it can also be cleaned in the dishwasher. Seasoning according to official instructions is essential to enjoy HexClad's hybrid nonstick functionality. Tri-ply construction with an aluminum core for quicker even heating, it’s safe to use on any home cooktop or stovetop, including induction. HexClad is metal utensil-safe, dishwasher-friendly, and oven-safe up to 900°F. (Tempered glass lids are oven-safe up to 400°F, while stainless steel lids are oven-safe up to 900°F.) HexClad products that are sold by HexClad Cookware are backed by a lifetime warranty from manufacturer's defects. (Commercial and restaurant use excluded). Your purchase includes an 8\" Pan with Lid, a 10\" Pan with Lid, a 12\" Pan with Lid, and a 10\" Wok.",
+      "source_images": [
+        "https://m.media-amazon.com/images/I/61nIUKB2q7L.jpg",
+        "https://cdn.buywander.com/items/17948605266223333733844567648873-7742c312-7d9c-440f-b074-c2dbad5c43ff.webp",
+        "https://cdn.buywander.com/items/17948605404501625599755544138169-0fc59cf7-d1aa-4b31-a56c-67d20779b0a6.webp",
+        "https://cdn.buywander.com/items/17948605542484480341764369876876-44ee2bb8-aa84-4028-b230-dece6a6315fa.webp",
+        "https://cdn.buywander.com/items/17948605688961428247538701786940-2ed90246-2570-487e-a05b-64077f056d20.webp",
+        "https://m.media-amazon.com/images/I/91Xd0eHk6+L.jpg",
+        "https://m.media-amazon.com/images/I/819WGBZZQyL.jpg",
+        "https://m.media-amazon.com/images/I/91eqbsa5a1L.jpg",
+        "https://m.media-amazon.com/images/I/81QNPJpdgBL.jpg",
+        "https://m.media-amazon.com/images/I/81ubDGZRciL.jpg",
+        "https://m.media-amazon.com/images/I/81zhoIw4+LL.jpg"
+      ],
+      "item_title": "HexClad Hybrid Nonstick 7-Piece Cookware Set, 8\", 10\", and 12\" Pans with Lids, and 10\" Wok, Stay-Cool Handles, Dishwasher and Oven-Safe, Induction Ready, Compatible with All Cooktops",
+      "brand": "HexClad",
+      "model": "Hybrid Nonstick 7-Piece Cookware Set with 10 in Wok",
+      "category": "Kitchen & Dining",
+      "condition": "Used, fair",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Heavy Use\" (lot note: \"Extensive wear\"). Photo 00_ is a stock image; the next photos are BuyWander's shots of this actual set and show the wear. Price it and describe it as a well-used set. Do not claim anything beyond the grade and what the photos show.",
+      "included": "8, 10 and 12 inch pans with lids and a 10 inch wok per the listing; pieces to be checked against the photos and at pickup",
+      "defects": "Extensive wear per BuyWander (scratches, discoloration or worn nonstick are likely); describe only what the photos show",
+      "dimensions": null,
+      "retail_value": 529.98,
+      "paid_usd": 34.01,
+      "price_usd": 79,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 267.48,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=HexClad+Hybrid+Nonstick+7-Piece+Cookware+Set+wok&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "10 sold HexClad Hybrid 7-piece 8/10/12 sets with wok, Nov, $149-$300",
+      "pricing": {
+        "list_price": 79,
+        "expected_ebay_net": 67.86,
+        "expected_ebay_profit": 33.85,
+        "expected_ebay_margin": 0.4285,
+        "confidence": "operator",
+        "basis": [
+          "Sale price $79: set by the operator on 2026-11-20 (cut from $205) because the photos show heavy wear; floor is 1.5 to 2 times the $34.01 paid.",
+          "On eBay: net about $67.86 after the 13.6% fee and $0.40 order fee, so $33.85 profit on $34.01 paid (43% margin). Local cash sale: $44.99 profit."
+        ],
+        "warnings": [],
+        "rule": "operator-set price"
+      },
+      "must_include": null,
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 11,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T07:02:26Z",
+        "postedAt": "2026-11-20T07:04:21Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82536379"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T07:04:21Z",
+        "postedAt": "2026-11-20T07:06:18Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/987573334426841/"
+      }
+    ]
+  },
+  {
+    "id": "task-1795156021014-ptkdob",
+    "title": "Item ad: MUNBYN Rugged Tablet Scanner IRT01P, Android 14 Industrial T · $155",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: MUNBYN Rugged Tablet Scanner IRT01P, Android 14 Industrial Tablet, Works with Zebra SE4710 Scanner, 8GB+128GB Barcode Scanner, 700nit, IP67 Waterproof Rugged PC\n- Brand: MUNBYN\n- Model: IRT01P (IRT01 Pro)\n- Category: Office Electronics\n- Condition: Used, fair\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Easy Fix\" with a small crack in the screen. Photo 00_ is a stock image; the next photos are BuyWander's shots of this unit. Not powered on or tested yet, so do not say it works. Disclose the cracked screen plainly in every ad.\n- Included: Tablet as pictured; charger, strap or accessories only if the photos show them, to be confirmed at pickup\n- Defects or missing parts: Small crack in the screen (BuyWander grade Easy Fix); untested\n- Dimensions or weight: 8 inch tablet\n- Retail value: $599.99\n- Price paid (context only, never in the ad): $32.12\n- Asking price: $155\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df4511-ae5c-9d13-0a58-a9feac020000 (SKU SLC-767596)\n- Source URL: https://buywander.com/auctions?auctionId=08df4511-ae5c-9d13-0a58-a9feac020000\n- eBay sold median: $200\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=MUNBYN+IRT01P+rugged+tablet+scanner&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 1 sold IRT01P Android 14, Oct 18, $200; other MUNBYN models ignored\n- Source description (retailer copy): 2,216 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 12 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "MUNBYN IRT01P rugged scanner tablet, $155 (retail $599.99), local pickup Ogden, offers accepted. Wrote fb_item.md (title 87/99, desc 1107/2000) and ksl.md (85/95, 1006/2000). Angle: honest condition, crack and untested state up front. Forms: FB category Electronics > Electronics & Computers, condition Used - Fair; KSL condition Used - Fair, normal wear. Open questions: power it on and update the ads if it works; identify the bagged black cord in the box (ads promise only tablet, box and a cord); primary photo 00_ is a stock image (ads say so, consider making 01_ or 03_ primary); relies on 'operator to confirm' terms (Zelle, sold as is). Autopost is off on this task.",
+    "completionFile": "workers/workspace/outputs/task-1795156021014-ptkdob/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795156021014-ptkdob",
+    "parentTaskId": null,
+    "claudeSessionId": "5c93220d-fdbf-4c0e-88a0-7c73bbe4b123",
+    "captainNotes": null,
+    "createdAt": "2026-11-20T06:27:01.014Z",
+    "updatedAt": "2026-11-21T02:06:10.049Z",
+    "startedAt": "2026-11-20T06:45:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df4511-ae5c-9d13-0a58-a9feac020000",
+      "bwsku": "SLC-767596",
+      "source_url": "https://buywander.com/auctions?auctionId=08df4511-ae5c-9d13-0a58-a9feac020000",
+      "source_description": "[Next-Generation Barcode Tablet] The MUNBYN IRT01Pro rugged tablet with barcode scanner comes equipped with the Android 14, and boasts a large memory capacity of 8GB RAM and 128GB ROM. It offers a faster operating speed and wider software compatibility compared to previous models. Additionally, it can handle multitasking without any lag. [99.99% Reading Accuracy] MUNBYN IRT01P tablet scanner works with Zebra 4710 scanner, which is using PRZM intelligent imaging technology, guaranteeing high-definition image capture with up to 99.99% accuracy. It boasts a rapid scanning rate of 50 times/s, allowing for swift and precise identification of both 1D and 2D barcodes. With the capability to scan barcodes within a range of 29.92 inches (76 cm), this scanner promises an efficient and dependable scanning solution [No Job is Too Rugged]: MUNBYN IRT01P android tablet barcode scanner offers superior durability and protection compared to standard commercial tablets, boasting an IP67 protection level and MIL-STD-810G certification. It is designed to withstand immersion in water up to a depth of 1 meter for a brief period of time, as well as drops from a height of 1.22 meters while operational, without sustaining any damage [700nit Sunlight Readable] MUNBYN 8-inch Android tablet with barcode scanner features a 700nit high-brightness screen designed to deliver optimal visibility even in direct sunlight. Paired with an HD resolution of 1280*800, it ensures precise information capture and readability [3 Charging Ways & Large Battery] This rugged tablet with barcode scanner boasts impressive battery longevity with its substantial 8500mAh capacity, offering up to 9 hours of uninterrupted usage suitable for a full workday. The device further supports three versatile charging options, including DC Jack, Type C, and optional cradle charging, providing users with a practical and convenient means to keep the device powered and productivity uninterrupted on the go [2-Year Coverage with Lifetime Technical Support] MUNBYN offers two years of after-sales service and lifetime technical support. Within two years of purchase, customers are entitled to one complimentary replacement for non-human-induced damage.",
+      "source_images": [
+        "https://m.media-amazon.com/images/I/61ODEn8OhjL.jpg",
+        "https://cdn.buywander.com/items/17948692782342094172320973743113-1209ec79-779c-4634-a2fc-a585a9eca0c6.webp",
+        "https://cdn.buywander.com/items/17948692963475227766970929284392-a74e92a6-eed2-4dba-81e7-f59b2fe42705.webp",
+        "https://cdn.buywander.com/items/17948693102095613083293451910240-14f1ac95-485e-47fe-948a-e5bc077e0f11.webp",
+        "https://cdn.buywander.com/items/17948693449061417401042566434456-cc91b894-c642-4727-b540-d3f0f4e39b96.webp",
+        "https://m.media-amazon.com/images/I/71mBzWKJQ9L.jpg",
+        "https://m.media-amazon.com/images/I/712VXlMNzdL.jpg",
+        "https://m.media-amazon.com/images/I/71jqHCru7YL.jpg",
+        "https://m.media-amazon.com/images/I/71FU8FYJu9L.jpg",
+        "https://m.media-amazon.com/images/I/61YGZrH+UEL.jpg",
+        "https://m.media-amazon.com/images/I/71E13mUDIIL.jpg",
+        "https://m.media-amazon.com/images/I/71MvJ0Y9EnL.jpg"
+      ],
+      "item_title": "MUNBYN Rugged Tablet Scanner IRT01P, Android 14 Industrial Tablet, Works with Zebra SE4710 Scanner, 8GB+128GB Barcode Scanner, 700nit, IP67 Waterproof Rugged PC",
+      "brand": "MUNBYN",
+      "model": "IRT01P (IRT01 Pro)",
+      "category": "Office Electronics",
+      "condition": "Used, fair",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Easy Fix\" with a small crack in the screen. Photo 00_ is a stock image; the next photos are BuyWander's shots of this unit. Not powered on or tested yet, so do not say it works. Disclose the cracked screen plainly in every ad.",
+      "included": "Tablet as pictured; charger, strap or accessories only if the photos show them, to be confirmed at pickup",
+      "defects": "Small crack in the screen (BuyWander grade Easy Fix); untested",
+      "dimensions": "8 inch tablet",
+      "retail_value": 599.99,
+      "paid_usd": 32.12,
+      "price_usd": 155,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 200,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=MUNBYN+IRT01P+rugged+tablet+scanner&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "1 sold IRT01P Android 14, Oct 18, $200; other MUNBYN models ignored",
+      "pricing": {
+        "list_price": 155,
+        "expected_ebay_net": 133.52,
+        "expected_ebay_profit": 101.4,
+        "expected_ebay_margin": 0.6541935483870966,
+        "confidence": "low",
+        "basis": [
+          "Sale price $155: 75% of the eBay sold median $200.00 from 1 comps, the price the nightly scan sized its bid on, rounded up to a price ending in 5 or 9. Same price on every platform.",
+          "On eBay: net about $133.52 after the 13.6% fee and $0.40 order fee, so $101.40 profit on $32.12 paid (65% margin). Local cash sale: $122.88 profit."
+        ],
+        "warnings": [],
+        "rule": "75% of the eBay sold median the nightly BuyWander scan found, rounded up to a price ending in 5 or 9; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "ebay_item",
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 12,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false,
+      "ebay": {
+        "price_usd": 199,
+        "local_basis_usd": 155,
+        "shipping_est_usd": 14,
+        "free_shipping": true,
+        "handling_days": 2,
+        "package": {
+          "lb": 3,
+          "oz": 0,
+          "in": [
+            12,
+            9,
+            3
+          ]
+        },
+        "photo_order": [
+          "01_bw-2.jpg",
+          "02_bw-3.jpg",
+          "03_bw-4.jpg",
+          "04_bw-5.jpg"
+        ],
+        "rule": "(local price + shipping estimate + $0.40) / (1 - 13.6%), rounded up to a price ending in 5 or 9; package size and weight are estimates, 2026-11-21"
+      }
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T07:06:18Z",
+        "postedAt": "2026-11-20T07:08:27Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82536385"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T07:08:27Z",
+        "postedAt": "2026-11-20T07:10:21Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/4716942445217432/"
+      }
+    ]
+  },
+  {
+    "id": "task-1795156024574-a3h7ga",
+    "title": "Item ad: Kingston KS4036NX Six-Way Diverter Valve, Polished Nickel · $105",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Kingston KS4036NX Six-Way Diverter Valve, Polished Nickel\n- Brand: Kingston Brass\n- Model: KS4036NX\n- Category: Plumbing\n- Condition: Appears new / open box\n- Condition notes: Not yet inspected by the seller; condition is BuyWander's stated grade \"Appears New\". Photo 00_ is a stock image; the next photos are BuyWander's shots of this unit. Do not claim anything beyond the grade and what the photos show.\n- Included: Six-way diverter valve with trim plate and cross handle per the listing; contents to be checked against the box at pickup\n- Dimensions or weight: 4-5/16 x 4-5/16 x 3-13/16 in\n- Retail value: $549.95\n- Price paid (context only, never in the ad): $25.95\n- Asking price: $105\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n\n## Source and comps\n- BuyWander auction: 08df437f-2d96-e252-0a58-a9feac020000 (SKU SLC-740564)\n- Source URL: https://buywander.com/auctions?auctionId=08df437f-2d96-e252-0a58-a9feac020000\n- eBay sold median: $138\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=Kingston+Brass+diverter+valve&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: No sold six-way KS4036NX; 6 Kingston 3-way diverter valves/kits, Aug-Nov, $47-$255; ignored cartridges, spouts, other valves\n- Source description (retailer copy): 430 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 7 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "Kingston Brass KS4036NX six-way diverter, polished nickel, $105 (retail $549.95), open box, pickup Ogden. Wrote fb_item.md (title 93/99, desc 1306/2000) and ksl.md (title 91/95, desc 1302/2000). Angle: retail gap, parts still wrapped in the Kingston box. Form fields: FB category Home & Garden > Household (no plumbing entry on the list, check the form), FB condition Used - Like New; KSL condition Used - Excellent, like new. Ads say 'Open box, appears new', not inspected yet, photo 1 is stock and the last two are maker drawings. Open questions: all parts present (bracket, rough-in body under the black cap in photo 4)? finish unconfirmed (wrapped). Relied on operator-to-confirm terms: Zelle, no holds, sold as is. No must_include. autopost is false on this task.",
+    "completionFile": "workers/workspace/outputs/task-1795156024574-a3h7ga/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795156024574-a3h7ga",
+    "parentTaskId": null,
+    "claudeSessionId": "dcfa2492-7674-4034-9a4a-113cf3308207",
+    "captainNotes": null,
+    "createdAt": "2026-11-20T06:27:04.574Z",
+    "updatedAt": "2026-11-21T02:17:14.265Z",
+    "startedAt": "2026-11-20T06:50:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df437f-2d96-e252-0a58-a9feac020000",
+      "bwsku": "SLC-740564",
+      "source_url": "https://buywander.com/auctions?auctionId=08df437f-2d96-e252-0a58-a9feac020000",
+      "source_description": "This 6-Way Diverter features a true 6-way diverter valve and decorative round plate and elegant 5 spoke cross handle. Install this valve to direct the flow of water from a shower mixing valve to one of three different outlets. These valves are most commonly used in master showers to change between a shower head, a rain shower head, body sprays or a handshower. A shower mixing valve is required to compliment this diverter valve",
+      "source_images": [
+        "https://m.media-amazon.com/images/I/514uvFojGrL.jpg",
+        "https://cdn.buywander.com/items/17940102394392744969851939263066-b9352189-0e90-413c-a910-044b0f0583d3.webp",
+        "https://cdn.buywander.com/items/17940102713865291502583952544693-96158213-ea1d-40cd-873c-8f448d687dcb.webp",
+        "https://cdn.buywander.com/items/17940103030427130296144653518378-7ccd333d-b22d-4005-b9d1-235b38000e06.webp",
+        "https://cdn.buywander.com/items/17940103132805284133356923170992-90ca3c6f-40b2-40c7-b8a3-07013a537bf5.webp",
+        "https://m.media-amazon.com/images/I/611BAjY0lLL.jpg",
+        "https://m.media-amazon.com/images/I/61aCLHfClxL.jpg"
+      ],
+      "item_title": "Kingston KS4036NX Six-Way Diverter Valve, Polished Nickel",
+      "brand": "Kingston Brass",
+      "model": "KS4036NX",
+      "category": "Plumbing",
+      "condition": "Appears new / open box",
+      "condition_notes": "Not yet inspected by the seller; condition is BuyWander's stated grade \"Appears New\". Photo 00_ is a stock image; the next photos are BuyWander's shots of this unit. Do not claim anything beyond the grade and what the photos show.",
+      "included": "Six-way diverter valve with trim plate and cross handle per the listing; contents to be checked against the box at pickup",
+      "defects": null,
+      "dimensions": "4-5/16 x 4-5/16 x 3-13/16 in",
+      "retail_value": 549.95,
+      "paid_usd": 25.95,
+      "price_usd": 105,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 138,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Kingston+Brass+diverter+valve&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "No sold six-way KS4036NX; 6 Kingston 3-way diverter valves/kits, Aug-Nov, $47-$255; ignored cartridges, spouts, other valves",
+      "pricing": {
+        "list_price": 105,
+        "expected_ebay_net": 90.32,
+        "expected_ebay_profit": 64.37,
+        "expected_ebay_margin": 0.613047619047619,
+        "confidence": "low",
+        "basis": [
+          "Sale price $105: 75% of the eBay sold median $138.00 from 6 comps (loose match), the price the nightly scan sized its bid on, rounded up to a price ending in 5 or 9. Same price on every platform.",
+          "On eBay: net about $90.32 after the 13.6% fee and $0.40 order fee, so $64.37 profit on $25.95 paid (61% margin). Local cash sale: $79.05 profit."
+        ],
+        "warnings": [],
+        "rule": "75% of the eBay sold median the nightly BuyWander scan found, rounded up to a price ending in 5 or 9; one price on every platform"
+      },
+      "must_include": null,
+      "platforms": [
+        "ebay_item",
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 7,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false,
+      "ebay": {
+        "price_usd": 145,
+        "local_basis_usd": 105,
+        "shipping_est_usd": 16,
+        "free_shipping": true,
+        "handling_days": 2,
+        "package": {
+          "lb": 5,
+          "oz": 0,
+          "in": [
+            8,
+            8,
+            6
+          ]
+        },
+        "photo_order": [
+          "03_bw-4.jpg",
+          "01_bw-2.jpg",
+          "02_bw-3.jpg",
+          "04_bw-5.jpg"
+        ],
+        "rule": "(local price + shipping estimate + $0.40) / (1 - 13.6%), rounded up to a price ending in 5 or 9; package size and weight are estimates, 2026-11-21"
+      }
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T07:10:21Z",
+        "postedAt": "2026-11-20T07:12:15Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82536390"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-20T07:12:16Z",
+        "postedAt": "2026-11-20T07:14:06Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1653703880102818/"
+      },
+      {
+        "platform": "ebay_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T02:17:14Z",
+        "postedAt": "2026-11-21T02:17:14Z",
+        "listingUrl": "https://www.ebay.com/itm/287745113397"
+      }
+    ]
+  },
+  {
+    "id": "task-1795240815660-i1re6u",
+    "title": "Item ad: Dev Fishing SS200 7 x 6 White Boat Sun Shade · $165",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Dev Fishing 7 x 6 White SS200 Dual Rod Holder Stern Boat Center Console Sun Shade\n- Brand: Dev Fishing\n- Model: SS200\n- Category: Water Sports\n- Condition: Appears new / open box\n- Condition notes: Not yet inspected by the seller (pickup from BuyWander is Nov 23); condition is BuyWander's stated grade \"Appears New\". Photo 00_ is a stock image; photos 01_ to 04_ are BuyWander's shots of this unit; the rest are the retailer's stock shots. Not set up or test-fitted yet. Do not claim anything beyond the grade and what the photos show.\n- Included: 7 ft x 6 ft white shade with aluminum frame, two rod holder inserts and carry bag per the listing; contents to be checked against the photos and at pickup\n- Dimensions or weight: 7 ft x 6 ft shade; packed about 60 x 11 x 4 in, 10 lb\n- Retail value: $349\n- Price paid (context only, never in the ad): $92.43\n- Asking price: $165\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup on KSL and Facebook; free shipping on eBay (eBay price is higher to cover it)\n\n## Source and comps\n- BuyWander auction: 08df45da-b477-f426-0a58-a9feac020000 (SKU SLC-771163)\n- Source URL: https://buywander.com/auctions?auctionId=08df45da-b477-f426-0a58-a9feac020000\n- eBay sold median: $212\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=Dev+Fishing+boat+shade+SS200&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 5 sold complete SS200 shades Aug 31 to Nov 13 2026: $90, $212.50, $212.50, $249.99, $259 (white and black); ignored a $69 replacement cover, the SS100 and the UBS 200. Comps read by hand 2026-11-21, the lot was never in a nightly scan.\n- Source description (retailer copy): 743 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 10 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- ebay_item\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "Dev Fishing SS200 boat sun shade, $165 local (FB, KSL), $265 free shipping on eBay (metadata.ebay), retail $349. Files: ebay_item 75/80, 2246/5000; fb_item 93/99, 1081/2000; ksl 84/95, 1095/2000. Angle: retail gap, stated with the unchecked open-box state. Form fields: eBay condition New: Open box, category guess eBay Motors > Boat Parts > Bimini Tops & Accessories (confirm); FB Used - Like New, category Hobbies > Sports & Outdoors; KSL Used - Excellent, like new. Open questions: check contents at the Nov 23 pickup (inserts, bungees, fabric); carton print says G.W. 6.6 kg (about 14.5 lb) vs the 10 lb in metadata, weigh before the eBay label; SS200 is not visible on the carton (it reads White Hard Top Boat Canopy), confirm it is not the SS100; local ads say pickup is Nov 23 at the auction, so buyers may message before it is in hand. Photos: 00 and 05 to 09 are maker's shots, 01 to 04 this unit; the copy says so. Seller terms marked operator to confirm were used (handling, returns, Zelle). No must_include. autopost is false.",
+    "completionFile": "workers/workspace/outputs/task-1795240815660-i1re6u/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795240815660-i1re6u",
+    "parentTaskId": null,
+    "claudeSessionId": "f5f04833-ac0d-47ae-bd1b-8f3d76038d36",
+    "captainNotes": null,
+    "createdAt": "2026-11-21T06:00:15.659Z",
+    "updatedAt": "2026-11-21T06:23:20.797Z",
+    "startedAt": "2026-11-21T06:00:20+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df45da-b477-f426-0a58-a9feac020000",
+      "bwsku": "SLC-771163",
+      "source_url": "https://buywander.com/auctions?auctionId=08df45da-b477-f426-0a58-a9feac020000",
+      "source_description": "Large Coverage Area – The new Dev Boat Shade provides 7 ft x 6 ft of shade, offering ample protection from the sun while out on the water. Durable and Stable – Made from stronger aluminum with dual mounting points, this boat shade ensures enhanced stability even during rough water conditions. Easy Installation – Simply slide the inserts into your rocket launcher rod holders, tighten into place, and enjoy instant shade in just minutes. Portable and Convenient – Available in both black and white, this temporary shading device comes with a handy carry bag, making it easy to transport and store after every use. 2 Versions Available - For boats 25 feet and under, we recommend the SS100. For boats larger than 25 feet we recommend the SS200",
+      "source_images": [
+        "https://m.media-amazon.com/images/I/71KW-aH7yvL.jpg",
+        "https://cdn.buywander.com/items/17950394317696582497411710894375-5c93f8b6-0c77-4cc4-bc70-8e43270162e4.webp",
+        "https://cdn.buywander.com/items/1795039496211677462836857877334-793bafa8-9171-40f5-9dd1-34c549c34721.webp",
+        "https://cdn.buywander.com/items/17950395134435335890445066843224-811f5f6a-83e5-4244-bb5a-11c918b5785a.webp",
+        "https://cdn.buywander.com/items/17950396178589157031443400933142-08ff140e-b095-4038-ad2c-8d4193adb69c.webp",
+        "https://m.media-amazon.com/images/I/71tt3jfQlCL.jpg",
+        "https://m.media-amazon.com/images/I/71i2JT9fuWL.jpg",
+        "https://m.media-amazon.com/images/I/61B+81n0tsL.jpg",
+        "https://m.media-amazon.com/images/I/81bzwR7OgrL.jpg",
+        "https://m.media-amazon.com/images/I/71hiaaoHNOL.jpg"
+      ],
+      "item_title": "Dev Fishing 7 x 6 White SS200 Dual Rod Holder Stern Boat Center Console Sun Shade",
+      "brand": "Dev Fishing",
+      "model": "SS200",
+      "category": "Water Sports",
+      "condition": "Appears new / open box",
+      "condition_notes": "Not yet inspected by the seller (pickup from BuyWander is Nov 23); condition is BuyWander's stated grade \"Appears New\". Photo 00_ is a stock image; photos 01_ to 04_ are BuyWander's shots of this unit; the rest are the retailer's stock shots. Not set up or test-fitted yet. Do not claim anything beyond the grade and what the photos show.",
+      "included": "7 ft x 6 ft white shade with aluminum frame, two rod holder inserts and carry bag per the listing; contents to be checked against the photos and at pickup",
+      "defects": null,
+      "dimensions": "7 ft x 6 ft shade; packed about 60 x 11 x 4 in, 10 lb",
+      "retail_value": 349,
+      "paid_usd": 92.43,
+      "price_usd": 165,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup on KSL and Facebook; free shipping on eBay (eBay price is higher to cover it)",
+      "ebay_median_sold": 212.5,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Dev+Fishing+boat+shade+SS200&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "5 sold complete SS200 shades Aug 31 to Nov 13 2026: $90, $212.50, $212.50, $249.99, $259 (white and black); ignored a $69 replacement cover, the SS100 and the UBS 200. Comps read by hand 2026-11-21, the lot was never in a nightly scan.",
+      "pricing": {
+        "list_price": 165,
+        "expected_ebay_net": 142.16,
+        "expected_ebay_profit": 49.73,
+        "expected_ebay_margin": 0.3013939393939393,
+        "confidence": "medium",
+        "basis": [
+          "Sale price $165: 75% of the eBay sold median $212.50 from 5 comps read by hand on 2026-11-21, rounded up to a price ending in 5 or 9. Same price on KSL and Facebook; eBay is $265 with free shipping.",
+          "Local cash sale: $72.57 profit on $92.43 paid. On eBay at $265: net about $166.56 after the 13.6% fee, $0.40 order fee and about $62 shipping."
+        ],
+        "warnings": [],
+        "rule": "75% of the eBay sold median, rounded up to a price ending in 5 or 9; eBay price adds fees and shipping"
+      },
+      "ebay": {
+        "price_usd": 265,
+        "local_basis_usd": 165,
+        "shipping_est_usd": 62,
+        "free_shipping": true,
+        "handling_days": 2,
+        "package": {
+          "lb": 10,
+          "oz": 0,
+          "in": [
+            61,
+            12,
+            5
+          ]
+        },
+        "photo_order": [],
+        "package_note": "BuyWander size 153.0 x 28.6 x 10.8 cm, 4.536 kg; 21 lb billable (dimensional) plus the over-48-inch additional handling surcharge",
+        "rule": "(local price + shipping estimate + $0.40) / (1 - 13.6%), rounded up to a price ending in 5 or 9; package size and weight are estimates, 2026-11-21",
+        "shipping_note": "eBay's own quote on the listing form 2026-11-21: USPS Ground Advantage $61.36 to $126.16 by buyer distance (cheapest service offered); the $62 estimate is the near end",
+        "category": "Sporting Goods > Fishing > Fishing Equipment > Rod Rests & Holders (Boat Parts > Covers requires seller-paid returns)"
+      },
+      "must_include": null,
+      "platforms": [
+        "ebay_item",
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 10,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T06:06:51Z",
+        "postedAt": "2026-11-21T06:09:34Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82542180"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T06:09:34Z",
+        "postedAt": "2026-11-21T06:11:22Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1614272813211515/"
+      },
+      {
+        "platform": "ebay_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-21T06:23:20Z",
+        "postedAt": "2026-11-21T06:23:20Z",
+        "listingUrl": "https://www.ebay.com/itm/287745549026"
+      }
+    ]
+  },
+  {
+    "id": "task-1795481448657-a0zo8o",
+    "title": "Item ad: GM Genuine 84216912 Front Passenger Fender, 2015-2020 GMC Yukon · $299",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: GM Genuine Parts Front Passenger Side Fender\n- Brand: GM Genuine Parts\n- Model: 84216912 (replaces 23272197, 22756426)\n- Category: Replacement Parts\n- Condition: Appears new / open box\n- Condition notes: Not inspected or test-fitted by the seller; condition is BuyWander's stated grade \"Appears New\". Photos 00_ and 05_ are GM stock images; 01_ to 04_ are BuyWander's shots of this unit in its shipping box with the factory wrap. Do not claim anything beyond the grade and what the photos show.\n- Included: One front passenger side (right) fender in the GM shipping box. No mounting hardware (the GM listing says none is included).\n- Dimensions or weight: 49.7 in long x 37.2 in high; steel, 0.026 in (0.65 mm) thick; black primer finish, needs paint to match\n- Retail value: $1,561.34\n- Price paid (context only, never in the ad): $25.95\n- Asking price: $299\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n- Must include: Fits 2015 to 2020 GMC Yukon and Yukon XL (SLE, SLT, Denali), front passenger side, per GM part number 84216912. Tell buyers to confirm fit by VIN with a GM dealer or parts counter. Genuine GM OE panel, not aftermarket. Needs paint. Pickup only, it is too large to ship.\n\n## Source and comps\n- BuyWander auction: 08df46a3-d826-790f-0a58-a9feac020000 (SKU SLC-716294)\n- Source URL: https://buywander.com/auctions?auctionId=08df46a3-d826-790f-0a58-a9feac020000\n- eBay sold median: $394\n- eBay sold comps search: https://www.ebay.com/sch/i.html?_nkw=GM+84216912+fender&LH_Sold=1&LH_Complete=1&_ipg=60\n- Comp note: 18 sold single passenger-side 2015-2020 Yukon / Yukon XL fenders Aug 28 to Nov 20 2026, $249.99 (with defect) to $945.62, most $376 to $475, nearly all aftermarket replacements with shipping included or extra; ignored a left and right pair and other part numbers. Read by hand 2026-11-24, loose match (aftermarket against this genuine GM panel).\n- Source description (retailer copy): 905 chars, full text in `metadata.source_description`. Specs only; never its marketing lines, never over the operator's condition.\n- Photos: 6 from BuyWander (`NN_bw-<k>.jpg`, some may be stock shots), 0 uploaded.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "GM Genuine 84216912 front passenger fender (2015-2020 Yukon / Yukon XL), $299, offers OK, pickup only in Ogden. Wrote fb_item.md (title 88/99, desc 1299/2000; category Hobbies > Auto Parts; condition Used - Like New) and ksl.md (title 85/95, desc 1211/2000; condition Used - Excellent, like new). Angle: retail gap on a genuine GM panel, $299 vs $1,561 retail, under the $376-$475 aftermarket comps. Condition stated as open box, appears new, not inspected or test-fitted; first and last photos flagged as GM stock. must_include used verbatim on both. Open questions: photos 02-04 show a smaller 'PX'-logo carton and silver-wrapped bundles in the box and no GM marking is visible, so the ads say 'shipping box' not 'GM box'; the wrap is torn open, so check the show face for dents before posting; weight unknown. Assumed seller terms: Zelle, no holds without payment, sold as is.",
+    "completionFile": "workers/workspace/outputs/task-1795481448657-a0zo8o/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795481448657-a0zo8o",
+    "parentTaskId": null,
+    "claudeSessionId": "179030fd-a7a0-4ab0-bddf-30b5c6643eff",
+    "captainNotes": null,
+    "createdAt": "2026-11-24T00:50:48.656Z",
+    "updatedAt": "2026-11-24T01:01:44.162Z",
+    "startedAt": "2026-11-24T00:50:54+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df46a3-d826-790f-0a58-a9feac020000",
+      "bwsku": "SLC-716294",
+      "source_url": "https://buywander.com/auctions?auctionId=08df46a3-d826-790f-0a58-a9feac020000",
+      "source_description": "GM Genuine Parts Fenders are designed, engineered, and tested to rigorous standards, and are backed by General Motors.\nHelps prevent vehicle from throwing debris while driving\nFrames the wheel well\nSome GM Genuine Parts may have formerly appeared as ACDelco GM Original Equipment (OE)\nGM Genuine Parts are designed, engineered and tested to rigorous standards, and are backed by General Motors.\nGM Engineers design and validate OE parts specifically for your Chevrolet, Buick, GMC, or Cadillac vehicle\nGM regularly updates production and service part designs to integrate new materials and technologies\nCollision parts are designed to help promote proper and safe repair\nMaterial Thickness\n0.026 in / 0.65 mm\nMaterial\nSteel\nColor\nPaint To Match\nClassification\nOE\nMounting Hardware Included\nNo\nHeight\n37.217 in / 945.3 mm\nLength\n49.7 in / 1262.39 mm\nPainting Required\nYes\nUniversal Or Specific Fit\nSpecific",
+      "source_images": [
+        "https://ecommerce-assets.ext.gm.com/assets/products/images/84216912_Primary.jpg?impolicy=resize_image_for_grid_640",
+        "https://cdn.buywander.com/items/17939076017443507470987404314338-3f9bad4c-6c60-44eb-98e1-322ce33260c4.webp",
+        "https://cdn.buywander.com/items/17939076116718943567290034494766-7d9013d8-bc4e-4720-b5a7-bd96ec520dbd.webp",
+        "https://cdn.buywander.com/items/17939076178587409281202916114784-6469e311-f695-4704-bfce-59f0c2aa206a.webp",
+        "https://cdn.buywander.com/items/17939076885013599850530064696564-b3aa3592-0827-411b-a870-205e84c80692.webp",
+        "https://ecommerce-assets.ext.gm.com/assets/products/images/84216912_Alternate1.jpg?impolicy=resize_image_for_grid_640"
+      ],
+      "item_title": "GM Genuine Parts Front Passenger Side Fender",
+      "brand": "GM Genuine Parts",
+      "model": "84216912 (replaces 23272197, 22756426)",
+      "category": "Replacement Parts",
+      "condition": "Appears new / open box",
+      "condition_notes": "Not inspected or test-fitted by the seller; condition is BuyWander's stated grade \"Appears New\". Photos 00_ and 05_ are GM stock images; 01_ to 04_ are BuyWander's shots of this unit in its shipping box with the factory wrap. Do not claim anything beyond the grade and what the photos show.",
+      "included": "One front passenger side (right) fender in the GM shipping box. No mounting hardware (the GM listing says none is included).",
+      "defects": null,
+      "dimensions": "49.7 in long x 37.2 in high; steel, 0.026 in (0.65 mm) thick; black primer finish, needs paint to match",
+      "retail_value": 1561.34,
+      "paid_usd": 25.95,
+      "price_usd": 299,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": 393.97,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=GM+84216912+fender&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "18 sold single passenger-side 2015-2020 Yukon / Yukon XL fenders Aug 28 to Nov 20 2026, $249.99 (with defect) to $945.62, most $376 to $475, nearly all aftermarket replacements with shipping included or extra; ignored a left and right pair and other part numbers. Read by hand 2026-11-24, loose match (aftermarket against this genuine GM panel).",
+      "pricing": {
+        "list_price": 299,
+        "expected_ebay_net": 257.94,
+        "expected_ebay_profit": 231.99,
+        "expected_ebay_margin": 0.7758729096989968,
+        "confidence": "medium",
+        "basis": [
+          "Sale price $299: 75% of the eBay sold median $393.97 from 18 comps read by hand on 2026-11-24, rounded up to a price ending in 5 or 9; the operator confirmed it. Comps are mostly aftermarket and shipped, so treat it as a loose match.",
+          "Local cash sale: $273.05 profit on $25.95 paid. Not listed on eBay (operator decision 2026-11-24)."
+        ],
+        "warnings": [],
+        "rule": "75% of the eBay sold median, rounded up to a price ending in 5 or 9; operator-set when there are no comps"
+      },
+      "must_include": "Fits 2015 to 2020 GMC Yukon and Yukon XL (SLE, SLT, Denali), front passenger side, per GM part number 84216912. Tell buyers to confirm fit by VIN with a GM dealer or parts counter. Genuine GM OE panel, not aftermarket. Needs paint. Pickup only, it is too large to ship.",
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 6,
+      "primaryPhoto": "00_bw-1.jpg",
+      "autopost": false,
+      "fb_groups_extra": [
+        "Utah Auto Parts and more classifieds",
+        "Utah Auto Parts and Swap",
+        "Utah Cars, Trucks and Auto Parts for sale or trade",
+        "Northern Utah Southern Idaho Car Classifieds"
+      ]
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-24T00:56:53Z",
+        "postedAt": "2026-11-24T00:59:40Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82559016"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-24T00:59:40Z",
+        "postedAt": "2026-11-24T01:01:44Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1915391869815814/"
+      }
+    ]
+  },
+  {
+    "id": "task-1795481452216-wek82s",
+    "title": "Item ad: Sleep Science Q-Series Plus King Adjustable Base · $399",
+    "description": "Generate resale ads for this item using the **generate-item-ad** workflow.\n\n## Item facts\n- Title: Sleep Science Q-Series Plus Tilt Adjustable Base, King (SBKDCT2-EKF)\n- Brand: Sleep Science\n- Model: Q-Series Plus Tilt, SBKDCT2-EKF (one-piece Eastern King)\n- Category: Furniture\n- Condition: Appears new / open box\n- Condition notes: Not unboxed, set up or powered on by the seller; condition is BuyWander's stated grade \"Appears New\". All four photos (01_ to 04_) are BuyWander's shots of this unit in its carton with the factory plastic wrap and the carton label. Do not claim anything beyond the grade and what the photos show; do not say it was tested.\n- Included: One king adjustable base in its original carton. The maker lists a wireless remote, legs and retainer bars; contents not checked by the seller. No mattress.\n- Defects or missing parts: none listed\n- Dimensions or weight: King, 76 x 80 in, one piece (from the carton label). The maker says the base folds in half for moving.\n- Retail value: not known for the one-piece king (No maker price found for the one-piece king. Sleep Science lists the same line at $999 Twin XL (sale; $1,499 regular), $1,599.99 queen and $1,999.98 split king (mysleepscience.com, 2026-11-24). The ads quote the queen price.)\n- Price paid (context only, never in the ad): $105.03\n- Asking price: $399\n- Offers: accepted\n- Local pickup: yes, Ogden\n- Shipping: Local pickup only\n- Must include: This is the adjustable base only, no mattress. One-piece king base. Heavy and boxed: bring a truck or a van and a second person. Pickup only.\n\n## Source and comps\n- BuyWander auction: 08df46a3-d826-7b87-0a58-a9feac020000 (SKU SLC-742404), sold there as a TEMPUR-Ergo 2.0 Twin XL base\n- Source URL: https://buywander.com/auctions?auctionId=08df46a3-d826-7b87-0a58-a9feac020000\n- Identity: BuyWander sold this lot as \"TEMPUR-Ergo 2.0 Twin XL Adjustable Base\" ($740 retail). The carton label reads ITEM NO. SBKDCT2-EKF, MEAS. 76 x 80, and the base carries a Sleep Science customer service sticker, so it is listed as a Sleep Science Q-Series Plus Tilt one-piece king (2026-11-24). Not yet confirmed from the label on the base itself.\n- eBay sold median: none\n- Comp note: No sold comps found for a Sleep Science king base (2026-11-24). Price raised by the operator from $299 to $399 on 2026-11-24 after the lot turned out to be a Sleep Science king, not the Tempur-Ergo 2.0 Twin XL in the lot title.\n- Photos: 4 from BuyWander (`01_bw-2.jpg` to `04_bw-5.jpg`, all this unit). The two Tempur-Pedic stock shots are in `photos-stock/` and must not be used.\n\n## Platforms to generate variants for\n- fb_item\n- ksl\n\nThe structured form data is also on this task's `metadata` field; that is authoritative if it disagrees with the rendered text above.",
+    "type": "Content",
+    "tags": [
+      "item-ad-builder"
+    ],
+    "status": "needs_review",
+    "priority": 1,
+    "model": "opus",
+    "acceptanceCriteria": [],
+    "slashCommand": "generate-item-ad",
+    "claudeNotes": "TEMPUR-Ergo 2.0 Twin XL base, $299, open to offers, pickup only in Ogden. Wrote fb_item.md (title 80/99, desc 1316/2000) and ksl.md (title 78/95, desc 1330/2000). Angle: $740 retail vs $299 still in its carton, with the base-only / one Twin XL / truck and two people line up top. Forms: Facebook category Home & Garden > Furniture (metadata said Exercise & Fitness, which does not fit), condition Used - Like New; KSL condition Used - Excellent, like new. Retailer specs are labelled as the maker's; remote and legs said to be unchecked; untested stated. CHECK BEFORE POSTING: the carton label (photo 04) reads item SBKDCT2-EKF, MEAS. 76 x 80 (king size, not Twin XL), and a red sticker on the base (photo 03) says Sleep Science Customer Service. Confirm it is one Twin XL Tempur-Ergo 2.0 before listing. Assumed seller terms: Zelle, no holds, sold as is. Photos 00 and 05 are stock (05 shows two bases); consider leading with a warehouse shot. autopost is false, so nothing posts on its own.",
+    "completionFile": "workers/workspace/outputs/task-1795481452216-wek82s/README.md",
+    "workspacePath": "workers/workspace/outputs/task-1795481452216-wek82s",
+    "parentTaskId": null,
+    "claudeSessionId": "5e827b9e-48ef-4aeb-907e-f411e87691b5",
+    "captainNotes": null,
+    "createdAt": "2026-11-24T00:50:52.216Z",
+    "updatedAt": "2026-11-24T21:01:42.223Z",
+    "startedAt": "2026-11-24T00:55:01+00:00",
+    "completedAt": null,
+    "estimatedMinutes": null,
+    "metadata": {
+      "kind": "item-ad-builder",
+      "auction_id": "08df46a3-d826-7b87-0a58-a9feac020000",
+      "bwsku": "SLC-742404",
+      "source_url": "https://buywander.com/auctions?auctionId=08df46a3-d826-7b87-0a58-a9feac020000",
+      "source_description": "From Sleep Science's Q-Series Plus Tilt product page (first version of this model line; mysleepscience.com/products/qplus-adjustable-base, read 2026-11-24): powered head and foot up/down; pillow tilt up to 30 degrees; dual massage; Bluetooth enabled for mobile device applications; wireless remote (14 button); foot and side retainer bars; folds in half; no tools required, unfold, screw on the legs and plug in; can be used as a stand-alone bed; 750 lb lift capacity.",
+      "source_images": [
+        "https://cdn.buywander.com/items/1794931110725217368932614488781-08eaaf97-7879-41ab-a265-87f0af058f8e.webp",
+        "https://cdn.buywander.com/items/17949311402813513344118764702952-0e59f8c5-4554-486c-a75b-0c05d81ba349.webp",
+        "https://cdn.buywander.com/items/17949311493657933016932580846174-5092d82c-e17e-44fc-9d42-67e707ec4ab6.webp",
+        "https://cdn.buywander.com/items/17949311683198397117512332564655-db81a395-b69c-4940-b7f9-255a984d6b09.webp"
+      ],
+      "item_title": "Sleep Science Q-Series Plus Tilt Adjustable Base, King (SBKDCT2-EKF)",
+      "brand": "Sleep Science",
+      "model": "Q-Series Plus Tilt, SBKDCT2-EKF (one-piece Eastern King)",
+      "category": "Furniture",
+      "condition": "Appears new / open box",
+      "condition_notes": "Not unboxed, set up or powered on by the seller; condition is BuyWander's stated grade \"Appears New\". All four photos (01_ to 04_) are BuyWander's shots of this unit in its carton with the factory plastic wrap and the carton label. Do not claim anything beyond the grade and what the photos show; do not say it was tested.",
+      "included": "One king adjustable base in its original carton. The maker lists a wireless remote, legs and retainer bars; contents not checked by the seller. No mattress.",
+      "defects": null,
+      "dimensions": "King, 76 x 80 in, one piece (from the carton label). The maker says the base folds in half for moving.",
+      "retail_value": null,
+      "paid_usd": 105.03,
+      "price_usd": 399,
+      "accept_offers": true,
+      "local_pickup": true,
+      "pickup_area": "Ogden",
+      "shipping": "Local pickup only",
+      "ebay_median_sold": null,
+      "ebay_search_url": "https://www.ebay.com/sch/i.html?_nkw=Sleep+Science+adjustable+base+king&LH_Sold=1&LH_Complete=1&_ipg=60",
+      "ebay_comp_note": "No sold comps found for a Sleep Science king base (2026-11-24). Price raised by the operator from $299 to $399 on 2026-11-24 after the lot turned out to be a Sleep Science king, not the Tempur-Ergo 2.0 Twin XL in the lot title.",
+      "pricing": {
+        "list_price": 399,
+        "expected_ebay_net": 344.34,
+        "expected_ebay_profit": 239.31,
+        "expected_ebay_margin": 0.5997744360902255,
+        "confidence": "low",
+        "basis": [
+          "Sale price $399: set by the operator on 2026-11-24 after the lot was identified as a Sleep Science king base; no sold comps and no maker price for the one-piece king.",
+          "Local cash sale: $293.97 profit on $105.03 paid. Not listed on eBay."
+        ],
+        "warnings": [],
+        "rule": "75% of the eBay sold median, rounded up to a price ending in 5 or 9; operator-set when there are no comps"
+      },
+      "must_include": "This is the adjustable base only, no mattress. One-piece king base. Heavy and boxed: bring a truck or a van and a second person. Pickup only.",
+      "platforms": [
+        "fb_item",
+        "ksl"
+      ],
+      "photoCount": 4,
+      "primaryPhoto": "01_bw-2.jpg",
+      "autopost": false,
+      "retail_note": "No maker price found for the one-piece king. Sleep Science lists the same line at $999 Twin XL (sale; $1,499 regular), $1,599.99 queen and $1,999.98 split king (mysleepscience.com, 2026-11-24). The ads quote the queen price.",
+      "identity_note": "BuyWander sold this lot as \"TEMPUR-Ergo 2.0 Twin XL Adjustable Base\" ($740 retail). The carton label reads ITEM NO. SBKDCT2-EKF, MEAS. 76 x 80, and the base carries a Sleep Science customer service sticker, so it is listed as a Sleep Science Q-Series Plus Tilt one-piece king (2026-11-24). Not yet confirmed from the label on the base itself."
+    },
+    "postings": [
+      {
+        "platform": "ksl",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-24T01:01:44Z",
+        "postedAt": "2026-11-24T01:04:13Z",
+        "listingUrl": "https://classifieds.ksl.com/listing/82559042"
+      },
+      {
+        "platform": "fb_item",
+        "status": "posted",
+        "attempts": 1,
+        "queuedAt": "2026-11-24T01:04:13Z",
+        "postedAt": "2026-11-24T01:06:00Z",
+        "listingUrl": "https://www.facebook.com/marketplace/item/1697205345405278/"
+      }
+    ]
   }
 ]

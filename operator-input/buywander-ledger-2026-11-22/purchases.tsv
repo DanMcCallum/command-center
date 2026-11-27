@@ -1,0 +1,21 @@
+Order date	Order ID	Item	Winning bid	Buyer premium (15%)	Sales tax (allocated by bid)	Total paid	Pick up by	Picked up	Status / where it is now	Notes
+2026-10-24	08df3171-3384-dfcb-0a58-a9feac020000	SHIBIDEBAOHUA Rain Guards Compatible with Land Rover Range Rover 2013-2022	1.0	0.15	0.09	1.24	November 3, 2026 7:00 PM			
+2026-10-25	08df3252-9dc8-ef98-0a58-a9feac020000	LH Halogen Headlight W/o Bulbs Compatible with 2024 2025 Nissan Sentra S/SV, Headlamp Assembly Replace NI2502302 26060-6LY0A 260606LY0A (Left Driver Side)	3.0	0.45	0.26	3.71	November 3, 2026 7:00 PM			
+2026-10-25	08df3252-9dc8-ef98-0a58-a9feac020000	BLANCO 442533 Precis Single Bowl-White 30 Kitchen Sink	71.0	10.65	6.08	87.73	November 3, 2026 7:00 PM			
+2026-11-09	08df3e0a-23f4-e374-0a58-a9feac020000	Samsung T9 Portable SSD 2TB, USB 3.2 Gen 2x2 External SSD, Up to 2,000 MB/s	146.0	21.9	12.51	180.41	November 17, 2026 7:00 PM			
+2026-11-09	08df3e0a-23f4-e374-0a58-a9feac020000	6500 BTU RV Window Air Conditioner with WiFi APP Voice Control 24H Timer and Quiet Operation	70.0	10.5	6.0	86.5	November 17, 2026 7:00 PM			
+2026-11-09	08df3e0a-23f4-e374-0a58-a9feac020000	Breville Bambino Plus, Black Stainless Steel	102.0	15.3	8.73	126.03	November 17, 2026 7:00 PM			
+2026-11-10	08df3f6e-e25d-26db-0a58-a9feac020000	Nespresso Creatista Plus Espresso Machine by Breville, Brushed Stainless Steel	121.0	18.15	10.37	149.52	November 18, 2026 7:00 PM			
+2026-11-10	08df3edc-6d5e-3cde-0a58-a9feac020000	AISIN AFTERMARKET TURCH-00072 Turbocharger with Actuator	131.0	19.65	11.22	161.87	November 18, 2026 7:00 PM			
+2026-11-12	08df407c-fc45-f890-0a58-a9feac020000	Box of 120 provitalize-60-acid-resistant-capsules	36.0	5.4	3.08	44.48	November 20, 2026 7:00 PM			
+2026-11-12	08df407c-fc45-f890-0a58-a9feac020000	UPPAbaby Soma Smart Bassinet with MotionSync, Mattress, Sheet Storage	242.0	36.3	20.74	299.04	November 18, 2026 7:00 PM			
+2026-11-18	08df4538-d110-e1e3-0a58-a9feac020000	Kingston KS4036NX Six-Way Diverter Valve, Polished Nickel	21.0	3.15	1.8	25.95	November 27, 2026 7:00 PM			
+2026-11-20	08df46cc-b669-04b6-0a58-a9feac020000	Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel	91.0	13.65	7.8	112.45	November 27, 2026 7:00 PM			
+2026-11-20	08df46cc-b669-04b6-0a58-a9feac020000	SUUNTO Nautic S Dive Watch Computer, AMOLED Touchscreen 80m Waterproof	228.0	34.2	19.54	281.74	November 27, 2026 7:00 PM			
+2026-11-20	08df46cc-b669-04b6-0a58-a9feac020000	Hexclad Commercial 7 Piece Cookware Pan Set Hybrid/Nonstick Tri-Ply Stainless Steel	81.0	12.15	6.94	100.09	November 27, 2026 7:00 PM			
+2026-11-20	08df46cc-b669-04b6-0a58-a9feac020000	HexClad Hybrid Nonstick 7-Piece Cookware Set, 8 , 10 , and 12 Pans with Lids, and 10 Wok, Stay-Cool Handles, Dishwasher and Oven-Safe, Induction Ready, Compatible with All Cooktops	27.52	4.13	2.36	34.01	November 27, 2026 7:00 PM			
+2026-11-20	08df46cc-b669-04b6-0a58-a9feac020000	MUNBYN Rugged Tablet Scanner IRT01P, Android 14 Industrial Tablet, Works with Zebra SE4710 Scanner, 8GB+128GB Barcode Scanner, 700nit, IP67 Waterproof Rugged PC	26.0	3.9	2.22	32.12	November 27, 2026 7:00 PM			
+2026-11-21	08df4786-8b08-1d42-0a58-a9feac020000	Dev Fishing 7 x 6 White SS200 Dual Rod Holder Stern Boat Center Console Sun Shade	74.8	11.22	6.41	92.43	November 27, 2026 7:00 PM			
+2026-11-22	08df4865-fcfb-5748-0a58-a9feac020000	GM Genuine Parts Front Passenger Side Fender	21.0	3.15	1.8	25.95	November 30, 2026 7:00 PM			
+2026-11-22	08df4865-fcfb-5748-0a58-a9feac020000	TEMPUR-Ergo® 2.0 Twin XL Adjustable Base	85.0	12.75	7.28	105.03	November 30, 2026 7:00 PM			
+Totals (10 orders, 19 lots)			=SUM(D2:D20)	=SUM(E2:E20)	=SUM(F2:F20)	=SUM(G2:G20)				

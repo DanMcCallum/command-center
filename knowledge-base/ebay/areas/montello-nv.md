@@ -82,6 +82,7 @@ Check each item, add the source, then move it up. Ordered by how much it would h
 
 ### Lots, zoning, utilities
 - Many Montello-area lots are Elko County AR (Agricultural Residential) zoning; the generic statements (one single-family residence allowed, camping allowed, RV stays subject to county rules) need county confirmation. Always use the task's own `zoning`.
+- The 0.12 ac Sportsman's Lodge Trailer Estates lots (APN 015-101-0xx) are NZ (not zoned) and the county calls them unbuildable: Nevada requires one acre minimum for a well plus septic, and both are required before a residence permit. Campsite use is what the county allows. Full-time RV living was not confirmed and should not be advertised. Source: Daniel's call with Corey, Elko County planning and zoning, 2026-09-14 (operator-input/dialpad-voicemail-2026-10-11/elko-county-planning-call-2026-09-14.md).
 - Platted subdivision lots around Montello commonly have about 330 feet of road frontage (corpus pattern from two ads); use only when the task metadata gives the frontage.
 - Wells in the area: one task's utilities notes cited 14 monitored wells nearby and a typical depth around 300 feet. That was for a Wells, NV lot; confirm per property.
 - Cell coverage and internet options: unknown.

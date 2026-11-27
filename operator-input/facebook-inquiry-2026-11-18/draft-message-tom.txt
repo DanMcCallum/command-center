@@ -1,0 +1,35 @@
+Subject: Reply to Tom about the 2.27 acres near Montello NV (APN 011-108-042, Poplar Flats / Homestead Corner)
+
+DRAFT 2026-11-18. Not sent. Daniel asked for a reply to Tom, who "just reached out about the 2.27 acre property near Montello". Tom's message was not found from this session: no Claude in Chrome here, so the Messenger Marketplace folder could not be opened; nothing from a Tom in Fastmail in the last five days (no Land.com, LandCentury or Landflip lead notice either); nothing in the repo. Every other inquiry on this lot since 2026-11-15 (Katherine, Adam, Winnifords, Mike, Randal, Vern, Bryce) came through the Facebook Marketplace listing https://www.facebook.com/marketplace/item/897478979657979/ ("Escape the City - 2.27 Acres in Montello, Nevada for Only $160/month!"), so Version A assumes that thread and the usual "Is this still available?" opener. Paste Tom's actual message and the draft gets rewritten to it.
+
+Lot: 2.27 ac, Poplar St, Elko County NV, APN 011-108-042, GPS 41.20675, -114.2954. Still available as of 2026-11-17 (Bryce thread). The live Facebook ad still carries $1 down, $160 a month for 60 months; Daniel chose to quote the ad's own terms on every reply so far (2026-11-15 decision), and that is what Version A does.
+
+--- VERSION A: Facebook Messenger, answer to "is this still available?" (same wording sent to Katherine, Adam and Bryce) ---
+
+Hi Tom, yes, the 2.27 acres near Montello is still available. Quick facts so you have them in hand: it is in Elko County, Nevada, parcel 011-108-042, flat to rolling sagebrush ground at about 5,577 feet with mountain views, legal access on a dirt road, off-grid (no power to the lot), zoned Agricultural/Residential, no HOA, and taxes about $29 a year. Public land is close by for hunting, ATVs and camping. The terms are just as listed: $1 down and $160 a month for 60 months, plus a one-time $249 doc fee for the deed and recording, no credit check. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+--- VERSION B: if Tom asked for pictures or a map (the Vern wording) ---
+
+Hi Tom, yes, happy to. Pictures and the lot details are on our listing page here: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ and this 3D map shows the lot lines drawn over the terrain, so you can spin around it and see exactly where the corners sit: https://parcelview.com/embed/20ead15e044d75f5e02a7c6c75ad72b0/ . Here is the Google Maps pin for the location: https://www.google.com/maps/place/41.20675,-114.2954 . It is in Elko County, Nevada, parcel 011-108-042, and it is open ground, so you are welcome to drive out and walk it anytime. One note so there is no confusion: the listing page shows the cash price and a second payment option, and the $1 down and $160 a month from the Facebook ad still stands. What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+--- VERSION C: if Tom came through ParcelView, Land.com or email instead of Facebook (current published terms, not the ad's) ---
+
+Hi Tom, thanks for reaching out, and yes, the 2.27 acres near Montello is still available. Quick facts: Elko County, Nevada, parcel 011-108-042, flat to rolling sagebrush ground at about 5,577 feet with mountain views, legal access on a dirt road, off-grid (no power to the lot), zoned Agricultural/Residential, no HOA, taxes about $29 a year, and BLM public land a short walk away for hunting, ATVs and camping. $5,500 cash, or $250 down and $150 a month for 45 months, plus a one-time $249 doc fee for the deed and recording, no credit check, and a 30-day money-back guarantee either way. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday? And is cash or the $250 down plan closer to what you had in mind?
+
+--- FACTS FOR FOLLOW-UP QUESTIONS ---
+
+- Size 2.27 acres (about 98,881 sq ft), elevation 5,577 ft, flat to rolling, sagebrush and natural grasses, dark skies. Dirt road with legal access. No power at the lot.
+- Public land: the lot sits in a private subdivision and does not border BLM. Nearest BLM is about 950 ft east, more about half a mile south, blocks west and northwest within a mile, private straight north for well over a mile (BLM SMA map, 2026-11-16, Randal thread). Say "close by", not "borders".
+- Water and septic: 14 monitored wells in the area, typical depth near 300 ft; not confirmed for this parcel, say so if asked. Buyer to verify intended use with Elko County planning.
+- Zoning AR (Agricultural/Residential), generally one single-family residence. Taxes $28.90 a year. No HOA.
+- Current published terms: $5,500 cash ($2,422 an acre); or $250 down, $150 a month for 45 months ($7,000 total). $249 doc fee. 10% off the balance if paid off within 12 months. No prepayment penalty, no credit check. Deed records at payoff on terms, now on cash. 30-day money-back guarantee, less the doc fee.
+- Facebook ad terms: $1 down, $160 a month for 60 months ($9,601 total), quoted as-is on every Facebook reply so far.
+- Comps: eight sold 2.27 ac lots in Elko County closed $4,699 to $7,800, median $6,500 (2023 to 2025).
+- The steps for taking the $1 down and the first payment are not written down in the repo; ask Daniel before describing them.
+
+--- NOTES ---
+
+- No phone number in Versions A and B, matching the Adam and Bryce replies (the Katherine reply on 2026-11-15 did include 385-462-6366; the land threads may carry it, so add it back if Daniel prefers).
+- Open point for Daniel, unchanged since 2026-11-15: the Facebook ad quotes $1 down and $160 a month while ParcelView and the other platforms quote $5,500 cash or $250 down and $150 a month for the same lot. The ParcelView page also shows "2.71 acres" and the town as Wells.
+- Pickup town, if it comes up, is Ogden.
+- Record the channel, Tom's message and the send time above the SENT line once it goes out, and rename this folder's messages file to match the other inquiry folders.

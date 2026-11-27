@@ -1,0 +1,509 @@
+{
+  "scored_at": "2026-10-09T21:28:48+00:00",
+  "judge_model": "opus",
+  "threshold": 9,
+  "platforms": {
+    "land_century": {
+      "platform": "land_century",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/land_century.md",
+      "scored_at": "2026-10-09T21:28:30+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "42fb42b4-b229-44f4-861c-9f884050d291",
+      "judge_cost_usd": 0.1309972,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 6,
+          "A": 8,
+          "M": 8,
+          "S": 7
+        },
+        "strengths": [
+          "Leads with place (Elko County, NV) and a concrete use (RV camp), so a buyer can picture what the lot is for",
+          "The standout is quantified: 470 ft from public land is a reason, not a bare BLM label",
+          "Offer is up front with cash price and a $1 down entry point",
+          "Value anchor against a real sale is a believable reason to act, not hype"
+        ],
+        "weaknesses": [
+          "No clause clears a common fear such as no HOA, no credit check, or legal access, even though there is room under the 100-character cap",
+          "\"$1 Down\" without the monthly amount leaves the financed deal half-stated",
+          "\"60% of a Nearby Sale\" makes the reader do math and does not say what was sold (a same-size lot), so it reads slightly abstract",
+          "Pipe separator plus three stacked offer pieces makes the second half dense to read cold"
+        ],
+        "suggestions": [
+          "Add one short objection killer, since the cap has about 10 characters spare; the copy already supports no HOA or no credit check, for example \"No Credit Check\".",
+          "Pair the $1 down with the monthly figure so the terms read as a complete deal in two seconds, for example \"$1 Down, $75/Mo\".",
+          "If space forces a choice, tighten the comp phrase to name what it compares to (a same-size lot) or drop it in favour of the terms, because a vague comparison is weaker than a clear payment."
+        ],
+        "chars": 90,
+        "pass": false
+      },
+      "description": {
+        "score": 9,
+        "categories": {
+          "D": 9,
+          "R": 9,
+          "E": 9,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "Opening paints a specific scene (RV, fire, walking onto BLM land) tied to this lot, then lands the price in the second sentence",
+          "Pricing is crystal clear: cash, down, monthly, term, and financed total all stated",
+          "Objections handled early and concretely: no credit check, warranty deed explained, tiny taxes, legal access, dirt route honestly flagged with advice to check it",
+          "Every spec carries a practical benefit (size fits an RV and truck, power distance means hookup later is feasible, GPS lets you drive straight there)",
+          "Value anchor is factual and shown both ways, cash and financed, against a named same-size sale",
+          "Short labelled sections and bullets read well on mobile"
+        ],
+        "weaknesses": [
+          "Urgency rests only on the price anchor; nothing grounds why this lot may not be available long",
+          "Closing line \"$1 down holds it\" is a soft call to action without a clear next step on how to claim it",
+          "No mention of a way to see it remotely beyond on request; the 3D tour is behind a message rather than offered as ready"
+        ],
+        "suggestions": [
+          "If there is a factual scarcity point (few lots this close to public land at this price, or the comp price trend), add one line so the motivation goes beyond the discount.",
+          "Make the final line say exactly how to lock the lot in, since a buyer ready to act should not have to guess the next step; for example \"Message us to start with $1 down.\""
+        ],
+        "chars": 1378,
+        "pass": true
+      },
+      "biggest_opportunity": "Use the spare headline characters to add one objection killer and the $75 monthly figure, so the lead line sells the deal as completely as the body already does.",
+      "pass": false
+    },
+    "land_com": {
+      "platform": "land_com",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/land_com.md",
+      "scored_at": "2026-10-09T21:28:48+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "55a2d1ac-db30-49b5-9570-b3265c1c2165",
+      "judge_cost_usd": 0.18355259999999998,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 7,
+          "A": 7,
+          "M": 6,
+          "S": 8
+        },
+        "strengths": [
+          "Leads with acreage and place, then a concrete use (Hunting Camp) that lets a hunter picture the lot as a base",
+          "470 Ft to BLM is quantified, so it reads as a reason rather than a bare label",
+          "No HOA answers a common fear in two words",
+          "Cash price comes first and is unambiguous; the pipe divider separates the offer cleanly"
+        ],
+        "weaknesses": [
+          "$1 Down gives no monthly payment, so a terms buyer still cannot tell what the deal costs",
+          "No value anchor, even though the copy has a strong comp ($1,000 under a same-size sale)",
+          "Elko NV names the county without saying so; an out-of-state buyer may read it as the town of Elko, far from this lot"
+        ],
+        "suggestions": [
+          "Swap $1 Down for the monthly figure, or pair them if it fits, so a terms buyer reads the whole offer in the result row. Example: $75/Mo.",
+          "If you can free characters (for example trimming Hunting Camp to Camp), spend them on the comp anchor, since being under a nearby sale is the strongest reason to click this lot first.",
+          "Consider Elko Co instead of Elko NV so buyers who know Elko only as a town are not misled about location."
+        ],
+        "chars": 73,
+        "pass": false
+      },
+      "description": {
+        "score": 9,
+        "categories": {
+          "D": 9,
+          "R": 9,
+          "E": 9,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "Sensory, buyer-specific opening: opening morning, camper parked, walking onto BLM at first light",
+          "Price, terms, and no-credit-check financing sit in the first block, so the deal reads in seconds",
+          "Objections answered honestly up front: legal access by public easement, no built road, hauled water, warranty deed, taxes, and an invitation to verify the county record",
+          "Features tied to benefits: power 1,100 ft out means a shorter hookup later, dirt access means low traffic, lot sized for an RV and truck",
+          "Comp breakdown by cash, financed total, daily cost, and holding cost is concrete and believable",
+          "Urgency is tied to a real fact, the fall hunting season"
+        ],
+        "weaknesses": [
+          "No zoning or land-use designation is named, and the Land.com buyer profile specifically looks for zoning; Camping allowed covers only part of that",
+          "Power distance appears twice, using space that could carry a new fact",
+          "The closing call to action says Message us without a phone number or response promise"
+        ],
+        "suggestions": [
+          "If the county zoning designation is known, add it to the at-a-glance list, because Land.com buyers screen on zoning and its absence invites a question that slows the sale.",
+          "Cut the repeated power mention in the base-camp paragraph and use the room for a fact not yet stated, such as what the dirt route is like in wet or winter weather if you know it.",
+          "Make the final call to action concrete with how and how fast you respond, so a ready buyer does not stall. Example: replies same day."
+        ],
+        "chars": 1788,
+        "pass": true
+      },
+      "biggest_opportunity": "The headline makes terms buyers click to learn the monthly payment; putting the $75 a month figure (or the comp anchor) in the result row would turn a good headline into one that wins the scroll.",
+      "pass": false
+    },
+    "landflip": {
+      "platform": "landflip",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/landflip.md",
+      "scored_at": "2026-10-09T21:28:36+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "01683709-b5ad-4d46-9797-5de7d4e94228",
+      "judge_cost_usd": 0.041443200000000006,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 6,
+          "R": 8,
+          "E": 8,
+          "A": 8,
+          "M": 8,
+          "S": 7
+        },
+        "strengths": [
+          "The standout is a reason, not a label: 'Walk 470 Ft Onto BLM' tells a buyer how close the public land is and what they can do with it.",
+          "'Legal Access' answers the landlocked fear, which is the most common worry on cheap Nevada lots.",
+          "The value anchor names what it compares to (a same-size lot sold), so the $1,000 gap means something.",
+          "The order works: acreage and place, then standout, then qualifier, then offer."
+        ],
+        "weaknesses": [
+          "The $1 down / $75 a month terms are left out, and terms are often what gets a click at this price.",
+          "Destination is implied but not pictured. A walk onto BLM is a fact, but nothing says what the lot is for (camp, RV spot).",
+          "'Same-Size Lot Sold $2,500' doesn't say the sale was nearby, so the comp reads looser than it really is.",
+          "At exactly 100 characters, three pipe-separated segments read a little crowded on mobile."
+        ],
+        "suggestions": [
+          "Terms are the strongest hook for the credit-shy buyers this lot attracts, so try a version that puts '$1 Down' next to the price and shortens the comp clause to make room. Example: '$1,500 or $1 Down'.",
+          "The comp gets stronger when it's local, so if you can fit it, signal that the $2,500 sale was nearby. Compressing other wording frees the characters.",
+          "A single use word would make the destination concrete in the buyer's head, if one fits (example: 'RV Camp')."
+        ],
+        "chars": 100,
+        "pass": false
+      },
+      "description": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 9,
+          "E": 8,
+          "A": 9,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "The opening paints a specific picture (BLM starting 470 feet from your fire ring, no campground fees) before any specs.",
+          "Nearly every fact comes with its benefit: lot size tied to an RV and truck, power distance tied to a future hookup, GPS tied to driving straight there.",
+          "The road objection is handled honestly ('drive the route in your own vehicle first'), which builds trust instead of hiding a weakness.",
+          "Pricing reads in seconds: cash price, $1 down, monthly amount, term length, and no credit check all appear in one short block.",
+          "The urgency is factual, tied to a real nearby 2025 sale with distance and price, not hype."
+        ],
+        "weaknesses": [
+          "Zoning isn't stated, and this land-savvy audience looks for it. 'Camping allowed' doesn't say how long a buyer can stay or whether an RV can be left on the lot.",
+          "The value anchor shows up twice ($2,500 sale in paragraph two and again in the close), which uses characters that could answer another question.",
+          "'Upland game birds and big game' is generic and could describe any Nevada lot. It adds little to the destination picture.",
+          "Total cost on terms ($1,801) isn't stated, so an investor has to do the math to compare it with cash."
+        ],
+        "suggestions": [
+          "Zoning and stay rules are the next thing a Landflip buyer will ask, so if you know the zoning and any camping duration or RV storage rules, add one line in the facts list. Unanswered use questions slow calls.",
+          "The closing paragraph repeats the comp. Cut it down to the call to action plus the $1 down hook, and use the freed characters for the zoning/use line.",
+          "If there's a specific species, landmark, or view near the lot, name it in place of 'upland game birds and big game' so the opening belongs to this lot alone.",
+          "Investors compare cash to terms, so consider showing the total paid on terms beside the monthly line. Example: '$1,801 total'."
+        ],
+        "chars": 1450,
+        "pass": false
+      },
+      "biggest_opportunity": "Get the $1 down terms into the headline, and use the characters saved by trimming the repeated comp in the description's close to state zoning and how long a buyer can camp or park an RV.",
+      "pass": false
+    },
+    "landhub": {
+      "platform": "landhub",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/landhub.md",
+      "scored_at": "2026-10-09T21:28:42+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "c4325836-f035-4658-a41a-2dec99fba0bc",
+      "judge_cost_usd": 0.037602,
+      "threshold": 9,
+      "headline": {
+        "score": 9,
+        "categories": {
+          "D": 9,
+          "R": 9,
+          "E": 8,
+          "A": 9,
+          "M": 9,
+          "S": 8
+        },
+        "strengths": [
+          "\"Hunt Camp 470 Ft to BLM\" gives a concrete use and a measured distance, so a buyer can picture it, which the other lots in the results don't offer",
+          "The price is clear and the comp is a real one: $1,500 next to a same-size lot that sold for $2,500 is a value anchor you can read in two seconds",
+          "\"No Credit Check\" deals with the financing fear right in the headline",
+          "The order follows the lead, standout, offer, anchor pattern, and every number has its unit"
+        ],
+        "weaknesses": [
+          "Three pipe-separated segments at 99 characters is dense, and the \"Co, NV\" shorthand slows a cold read a little",
+          "The comp doesn't say where or when the other lot sold, so the anchor is a bit less believable than it could be"
+        ],
+        "suggestions": [
+          "Small polish: if you can free a few characters, a word like \"Nearby\" in front of the comp would make the $2,500 sale more believable, for example \"Nearby Lot Sold $2,500\". This is optional, since the anchor already does its job.",
+          "If you ever have to trim, cut the shorthand before you touch the BLM distance or the price. Those two are what earn the click."
+        ],
+        "chars": 99,
+        "pass": true
+      },
+      "description": {
+        "score": 9,
+        "categories": {
+          "D": 9,
+          "R": 9,
+          "E": 9,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "The opening scene (camper, coals, BLM at first light) is specific and sensory, and it ties straight to the lot's real standout",
+          "Almost every spec comes with a practical benefit: the size covers the camper, truck and fire ring, the easement means the lot isn't landlocked, and the power is close enough to hook up later",
+          "It answers the big objections before the buyer has to ask: legal access, no HOA, camping allowed, no credit check, warranty deed, GPS so the buyer can see it first, and it is honest about the dirt road",
+          "The pricing is very clear: cash, $1 down, the monthly payment, the term, the financed total, and how each compares to the comp",
+          "The section labels and bullets make it easy to read on a phone"
+        ],
+        "weaknesses": [
+          "\"Upland game birds and big game\" is generic. It is the one spec bullet that doesn't name anything particular to this area",
+          "The fall urgency is believable, but it depends on the season more than on a fact about supply or price"
+        ],
+        "suggestions": [
+          "If you know which species are hunted on the surrounding public land or the hunt unit number, name them in place of \"big game\". Hunters search by species and unit, and naming them makes the camp idea feel real.",
+          "If you have a fact about supply, such as how few lots this close to BLM sell at this price in the area, add it next to the fall line so the urgency rests on more than the calendar."
+        ],
+        "chars": 1466,
+        "pass": true
+      },
+      "biggest_opportunity": "The ad is ready to post, and the biggest remaining gain is to swap the generic \\\"big game\\\" for the actual species or hunt unit on the nearby BLM, so hunters can see their own hunt in the camp.",
+      "pass": true
+    },
+    "land_listings": {
+      "platform": "land_listings",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/land_listings.md",
+      "scored_at": "2026-10-09T21:28:40+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "e585f72f-f338-48dc-a96a-62bd142086e7",
+      "judge_cost_usd": 0.17320239999999998,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 7,
+          "R": 8,
+          "E": 8,
+          "A": 8,
+          "M": 5,
+          "S": 8
+        },
+        "strengths": [
+          "Lead is in the right order for a comparison shopper: acreage, county, state, then use.",
+          "\"RV and Hunt Camp\" names who the lot is for, so the right buyer recognizes it at a glance.",
+          "\"470 Ft to BLM\" is quantified, which turns a generic BLM label into a real reason to click.",
+          "\"No Credit Check\" kills the biggest financing fear in three words.",
+          "Terms are exact and carry their units ($1 Down, $75/Mo)."
+        ],
+        "weaknesses": [
+          "No value anchor even though the cap allows it; the 8 spare characters plus some tightening could fit the comp story that is the strongest fact in the ad.",
+          "Cash price is missing, so a buyer filtering by price sees only monthly terms and cannot read the full deal in two seconds.",
+          "\"BLM\" stays an acronym; most land buyers know it, but a recreational newcomer on an aggregator may not read it as public land they can use.",
+          "The destination image is functional (camp) rather than something a buyer pictures, like what the BLM land opens up."
+        ],
+        "suggestions": [
+          "Make room for a value anchor against the $2,500 comp, because on a 100-character cap it is the one reason to click today that the headline leaves out; tightening \"RV and Hunt Camp\" or \"No Credit Check\" frees the space (example: \"$1,500, Under 2025 Comp\").",
+          "Put the cash price next to the terms so a price-filtering shopper reads the whole deal at once, since leading only with $75/Mo can look like the price is being hidden.",
+          "Think about pairing BLM with a word a newcomer understands, such as public land, so the standout reads as a benefit to every buyer and not only to people who already know the acronym."
+        ],
+        "chars": 92,
+        "pass": false
+      },
+      "description": {
+        "score": 9,
+        "categories": {
+          "D": 8,
+          "R": 9,
+          "E": 9,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "Quick facts block leads with price, terms, and no credit check, which is exactly what this platform's comparison shoppers want first.",
+          "Every number carries its unit and the financing math is shown in full ($1,801 total), so nothing is hidden.",
+          "Value anchor is real and specific: a same-size lot 1,100 feet away sold for $2,500 in 2025, and the copy spells out the savings for both cash and terms.",
+          "Objections are handled honestly: warranty deed, legal easement, no graded road with advice to drive it first, self-contained camping, taxes of $17.47 a year.",
+          "The small lot size is answered directly by saying what fits on it (RV, truck, fire ring).",
+          "Features are tied to benefits: power 1,100 feet out means a later hookup does not start from miles away; GPS means drive straight to the lot.",
+          "Plain-text friendly structure: short paragraphs and dash bullets survive the site's formatting."
+        ],
+        "weaknesses": [
+          "Urgency rests mostly on the price gap; \"this season\" is a soft nudge without a grounded scarcity fact.",
+          "\"Upland bird and big game country\" is general; it reads as a claim rather than a picture of this specific area."
+        ],
+        "suggestions": [
+          "If you know which seasons or species the area is known for, name one specific detail in place of \"upland bird and big game country\", because a concrete detail makes a hunter picture the trip while a general label reads like every other listing.",
+          "If there is a factual scarcity point, such as few lots this close to BLM selling at this price, add it in one line near the closing so \"this season\" has a reason behind it; if not, the price gap alone can carry the close."
+        ],
+        "chars": 1419,
+        "pass": true
+      },
+      "biggest_opportunity": "Bring the $2,500 comparable sale into the headline, along with the cash price, because it is the ad's strongest proof of value and right now buyers only find it after they click.",
+      "pass": false
+    },
+    "landmodo": {
+      "platform": "landmodo",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/landmodo.md",
+      "scored_at": "2026-10-09T21:28:29+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "cde49488-db57-4ce9-8593-b923f783e073",
+      "judge_cost_usd": 0.1299252,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 5,
+          "A": 8,
+          "M": 6,
+          "S": 6
+        },
+        "strengths": [
+          "Leads with acreage and place, then a concrete standout: a hunt camp 470 feet from BLM land",
+          "The standout is quantified, so it gives a reason to click and not just a label",
+          "The offer comes down to two sharp numbers ($1 down, $75/Mo), which fits a Landmodo buyer"
+        ],
+        "weaknesses": [
+          "Shorthand stacks up early ('Ac', 'Co'), so the first few words read like a parcel record and not a camp",
+          "Nothing in it addresses a common fear such as credit checks or access, which matters to first-time Landmodo buyers",
+          "0.12 acre can look tiny cold, and nothing in the headline turns the small size into an advantage"
+        ],
+        "suggestions": [
+          "The abbreviations in the lead slow the two-second read; if trimming frees the room, spell out 'Elko County' or drop 'Co' so the place reads cleanly.",
+          "There is no objection killer, and that loses the cautious first-time buyer; if characters allow after trimming shorthand, add a short qualifier such as (example) 'No Credit Check'.",
+          "Small acreage invites a quick skip in results; think about whether 'Hunt Camp' alone signals that the size is right for the use, or whether a word like 'RV' would do that better within the 60-character cap."
+        ],
+        "chars": 56,
+        "pass": false
+      },
+      "description": {
+        "score": 9,
+        "categories": {
+          "D": 8,
+          "R": 9,
+          "E": 10,
+          "A": 10,
+          "M": 9,
+          "S": 9
+        },
+        "strengths": [
+          "The opening sells the experience (camper, fire, first light, a walk onto BLM) and not the spec sheet",
+          "The deal block is clear: down payment, monthly, term, cash price, no credit check, and the deed type",
+          "The value anchor is a real comp with distance, size, price, and year, and the math is shown for both cash and terms",
+          "It handles objections well: it admits there is no built road, gives the GPS point, the APN, and the 3D tour, and tells the buyer to walk it first",
+          "Most features come with a practical benefit (power distance means solar now and a line later; taxes stated in dollars)",
+          "The urgency rests on the comp and not on hype"
+        ],
+        "weaknesses": [
+          "The BLM proximity appears in both the opening and the lot bullets, which spends characters twice on the same point",
+          "The game description ('upland game birds and big game') is general, so the hunting vision is weaker than it could be"
+        ],
+        "suggestions": [
+          "If you know the species or hunt unit, name them in the BLM bullet in place of the repeated proximity wording, because a hunter pictures a specific animal more readily than 'big game'; example: 'mule deer and chukar country' only if that is accurate."
+        ],
+        "chars": 1443,
+        "pass": true
+      },
+      "biggest_opportunity": "The description is ready to post, so the biggest gain is in the headline: replace the shorthand abbreviations with a short objection killer like no credit check, so the cautious first-time Landmodo buyer clicks.",
+      "pass": false
+    },
+    "parcelview": {
+      "platform": "parcelview",
+      "file": "/home/mazer/claude/command-center/workers/workspace/outputs/task-1791525708884-4rn9bk/parcelview.md",
+      "scored_at": "2026-10-09T21:28:34+00:00",
+      "judge_model": "opus",
+      "judge_session_id": "d5bf81c2-0c40-43a2-a507-f4667f9c6e3c",
+      "judge_cost_usd": 0.1400172,
+      "threshold": 9,
+      "headline": {
+        "score": 8,
+        "categories": {
+          "D": 8,
+          "R": 8,
+          "E": 5,
+          "A": 7,
+          "M": 6,
+          "S": 7
+        },
+        "strengths": [
+          "Leads with acreage and place, so the buyer knows what and where in the first few words.",
+          "\"470 Ft to BLM\" is a measured reason, not a bare label, and it pairs naturally with the RV/hunt camp use.",
+          "\"RV/Hunt Camp\" gives a picture of use that helps a 0.12 acre lot stand out from generic raw land.",
+          "Both cash price and a terms hook are in view."
+        ],
+        "weaknesses": [
+          "No objection killer fits in the line. \"$1 Down\" hints at easy entry, but nothing says no credit check, legal access, or no HOA.",
+          "\"$1 Down\" has no monthly figure, so a buyer can't read the real terms deal at a glance and may think it's a gimmick.",
+          "\"RV/Hunt Camp\" uses slash shorthand that reads a little clipped when seen cold in search results."
+        ],
+        "suggestions": [
+          "The terms offer is half-stated, so buyers can't judge whether they can afford it without clicking. If the space allows, add the monthly amount next to the down payment, for example \"$1 Down, $75/mo\", and trim words somewhere else to stay under 75.",
+          "None of the common fears is answered in the line. If you can free up a few characters, swap a weaker word for a short reassurance like no credit check or legal access, since those convert well for this kind of buyer.",
+          "The slash shorthand slows a cold read. Think about a phrase that reads in order, for example \"RV & Hunting Camp\", if the cap allows."
+        ],
+        "chars": 74,
+        "pass": false
+      },
+      "description": {
+        "score": 9,
+        "categories": {
+          "D": 9,
+          "R": 9,
+          "E": 10,
+          "A": 10,
+          "M": 8,
+          "S": 9
+        },
+        "strengths": [
+          "The opening puts the buyer at the fire with the RV parked, then backs it up with a concrete fact: BLM is 470 feet away, close enough to walk to.",
+          "Price is clear in under five seconds: cash, down payment, monthly, term, no credit check, and the deed type, all in a short bulleted block.",
+          "Objection handling is unusually honest and complete. It covers legal access by easement, the dirt road with advice to scout it in your own vehicle, distance to power, taxes, no HOA, camping allowed, and water.",
+          "Every spec is tied to a benefit. For example, power at 1,100 feet means a later hookup doesn't start from miles out.",
+          "The value anchor uses a real nearby comp with a date and shows the full total on terms ($1,801), which builds trust.",
+          "The urgency comes from a real fact (hunting season this fall), not hype.",
+          "The copy fits ParcelView well: it points to the 3D tour and doesn't restate the APN or acreage as filler."
+        ],
+        "weaknesses": [
+          "Two different facts both use 1,100 feet (distance to power and distance to the comp lot), which could blur together for a quick reader.",
+          "The use paragraph says \"upland birds and big game\" in general terms, so it is the least specific part of an otherwise lot-specific ad.",
+          "\"Message us for the county parcel record\" adds a step on a platform that already shows parcel data next to the copy."
+        ],
+        "suggestions": [
+          "The repeated 1,100 foot figure risks a reader mixing up the power line and the comp. Word one of them so the two numbers are clearly about different things, or put them farther apart.",
+          "The hunting line is generic, which weakens the strongest motivational hook. If you know the local hunting unit or the species people actually hunt near Montello, name it.",
+          "Asking buyers to message you for the parcel record adds friction when ParcelView already shows the data. Think about pointing to the facts panel on the page and keeping the message offer as a backup."
+        ],
+        "chars": 1786,
+        "pass": true
+      },
+      "biggest_opportunity": "The description is ready to publish, so the biggest gain is in the headline: show the full terms with the monthly amount and add one short fear-killer like no credit check or legal access, and more of the right buyers will click.",
+      "pass": false
+    }
+  },
+  "errors": [],
+  "pass": false,
+  "failing": [
+    "land_century",
+    "land_com",
+    "landflip",
+    "land_listings",
+    "landmodo",
+    "parcelview"
+  ]
+}

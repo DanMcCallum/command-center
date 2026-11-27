@@ -1,30 +1,36 @@
 # Land.com
 
-## HEADLINE (96/100 chars)
-2.27 Acres in Elko County, NV. Bigger Than the 2.06 Acre Lots Nearby. $6,500 Median Comp. $5,500
+## HEADLINE (74/75 chars)
+2.27 Acres Elko NV, Ag/Res Zoned, $1K Under Comps, $150/mo No Credit Check
 
-## DESCRIPTION (1491/1500 chars)
-Picture 2.27 acres of northeastern Nevada with your name on the deed and open country running off in every direction. This one sits in Elko County and the price is set low enough to move it.
+## DESCRIPTION (1901/2000 chars)
+Picture 2.27 acres of Elko County high desert with your home site on it, a garden going, and room for solar, a water tank, and a shop. At 98,881 square feet there is real distance between you and the next parcel over. The zoning is Agricultural/Residential, so the county already lists a home site and farm use for this land, and you are not buying first and asking permission later.
 
-Size first, because it matters here. This lot is 2.27 acres, about 98,881 square feet. A lot of the recent sales in this market are 2.06 acre lots, so you are getting a bigger piece for less money than plenty of them traded for.
+The facts:
 
-On value, I pulled eight sold 2.27 acre Elko County lots. They closed between $4,699 and $7,800, with a $6,500 midpoint, and four of the eight closed in 2025. This one is $5,500, or $2,422 an acre.
+- 2.27 acres, about 98,881 square feet
+- Elko County, Nevada, APN 011108042
+- Zoning: Agricultural/Residential
+- Cash price: $5,500, or $2,422 per acre
+- Terms: $150 a month for 45 months, about $5 a day, $6,750 in total
+- $299 doc fee
+- No credit check, no bank, no prepayment penalty
 
-How to buy it:
+On value, I pulled eight sold 2.27 acre lots in Elko County. They closed between $4,699 and $7,800, with a $6,500 median, so this one is $1,000 under the middle of the same-size market. Four of the eight closed in 2025, and two of those closed above $7,400.
 
-- $5,500 cash
-- or $150 a month for 45 months, plus a $299 doc fee
+The terms cost $1,250 more than cash over the 45 months. Buy on terms and the payment period is your planning time: visit, walk the lot, and pick where the home site and garden go. The build comes at payoff, when the warranty deed records in your name. Pay cash and it records now, and either way the 30-day guarantee covers you.
 
-The zoning is Agricultural/Residential, which is the county saying a home site or farm use is allowed. That answers the question most people ask first about raw land, and it means you are not buying a parcel and then applying for permission to use it.
+Verify it yourself:
 
-The parcel number is 011108042. Check it with Elko County before you send anything. Ask me for photos and the map location, and drive out and walk the lot before you commit to it.
+- APN 011108042 with the Elko County assessor shows the acreage and zoning
+- Photos are posted with this listing, and I send the map location on request so you can drive out and walk it
 
-Owner financing means no bank, no loan officer, and no underwriting. Forty five payments and it is yours. The terms cost $1,250 more than the cash price across those 45 months.
+Straight answer on access and utilities: I do not have them confirmed for this parcel yet, and I will not guess. Ask and you get everything I have before you pay, and if the lot turns out wrong for you, the 30-day money-back guarantee, less the doc fee, gets your money back.
 
-There is one parcel at this number, and the lower end of this county keeps getting picked off by out of state buyers. Message me for the details. (Property: Homestead Corner)
+Call or text 385-462-6366, or message me. I reply within 24 hours and will answer anything this listing does not. (Property: Homestead Corner)
 
 ## Why this angle
-Size against the market: a full 2.27 acres where much of the recent county volume is 2.06 acre lots, priced under the $6,500 midpoint.
+Serious-buyer framing for Land.com's 75-character title: a home site priced $1,000 under same-size sales, with the facts block and verification steps in the body.
 
 ## DREAMS
-All six categories Pass (3 cycles)
+GATE FAILED: Headline 7/10 (run 1), Description 8/10 (run 1). See dreams-review.md

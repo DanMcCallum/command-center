@@ -1,0 +1,47 @@
+# Facebook Marketplace inquiries, 2026-11-23
+
+SENT by the agent at Daniel's instruction ("Looks like you missed a message to Julia"), bridge session, read pass then send pass through `claude -p --chrome` (files in /tmp/fb-reply-2026-11-23/). Thread confirmed by buyer name, listing title and last message before typing. Daniel did not review the wording.
+
+# Julia (Julia Ballenger), UPPAbaby Soma bassinet (item ad task-1794461299317-e3qhhn, listing https://www.facebook.com/marketplace/item/1114655324689306/)
+
+RECEIVED (Julia, 3:48 AM browser clock): I am super interested!!!!
+
+SENT (facts from the ad copy: $495, open box graded appears new, still in factory foam, scuffed box with a puncture, not powered on, contents checked together at pickup):
+
+Hi Julia, glad to hear it, the UPPAbaby Soma is still available. It is $495, pickup in Ogden, cash, Venmo or Zelle when you pick it up. One honest note: it is open box from a liquidation lot, graded appears new, and it is still packed in its factory foam inside the retail box, so I have not unpacked it or powered it on myself. The outer box is scuffed and retaped with a small puncture on one side. We can open the box together, check every piece against the list (bassinet, mattress, fitted sheet, storage basket, power cord) and plug it in before you pay. Let me know what day works and I will send a spot to meet.
+
+# Randal, 2.27 acres near Montello (thread 2385704105297467)
+
+RECEIVED (Randal, 5:42 AM browser clock, after his thumbs up on the Nov 18 price correction): Does this lot include those trees?  I've been near them.
+
+SENT (the lot is open sagebrush with no trees, per the Donavon reply of 2026-11-19; which trees he means is unknown, so the reply asks for a pin and gives the lot-line links):
+
+Hi Randal, the lot itself has no trees on it. It is 2.27 acres of open sagebrush with a gentle slope, and the only trees in that part of the valley are off the lot. If you have a particular stand in mind, send me a map pin or tell me where you saw them and I will check it against the lot lines. You can see the exact boundaries here: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ and on the county parcel map: https://gis.elkocountynv.net/?propertyId=011108042 .
+
+# Phillip, 2.27 acres near Montello (read only)
+
+Phillip replied 1:01 AM: "Wow, Elko is not necessarily where I want to be, but if you have something closer to the Utah border I may be interested. Do you have other listings?" Daniel answered himself at 1:26 AM: "We do have a Colorado property but it's closer to Denver than Salt Lake" and "Nothing currently in Utah". No action taken.
+
+# Annie, 2.27 acres near Montello (thread 1138920629023271, listing title "... for Only $150/month!")
+
+RECEIVED (Annie, 2:39 AM browser clock; Messenger added "Annie is waiting for your response." at 8:59 AM): Hi, is this available?
+
+SENT by the agent at Daniel's instruction ("Reply to Annie on FB messenger"), bridge session, read pass then send pass through `claude -p --chrome` (files in /tmp/fb-reply-annie-2026-11-23/). Same opener as the 2026-11-22 reply to buyer Daniel on this listing, new title so no old-price correction. Thread confirmed by name, listing title and URL before typing; Messenger showed "Sent". Daniel did not review the wording.
+
+Hi Annie, yes, the 2.27 acres near Montello is still available. Quick facts so you have them in hand: it is in Elko County, Nevada, parcel 011-108-042, about 6.5 miles southwest of Montello in open sagebrush country at roughly 5,500 feet, with a gentle slope and mountain views. It is off-grid, so no power, water or sewer to the lot, and the last stretch in is across open ground, so a high-clearance vehicle is the way to get there. Zoned Agricultural/Residential, no HOA, taxes about $29 a year, and public land is close by for hunting, ATVs and camping. Terms: $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way, no credit check. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . Photos and the lot lines: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ (that page shows $250 down, but for Facebook buyers it is $1 down). What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+# Shelly (Shelly Gibson), 2.27 acres near Montello (listing 897478979657979, title "... for Only $150/month!"; account joined Facebook 2026)
+
+RECEIVED (Shelly, 8:51 PM browser clock): Is this still available?
+
+SENT by the agent at Daniel's instruction ("Reply to Shelly and Jorge on FB messenger"), bridge session, read pass then send pass through `claude -p --chrome` (files in /tmp/fb-reply-shelly-jorge-2026-11-23/; the first two read attempts failed because the Claude extension in Brave stopped answering after five idle hours, fixed by ending the idle `claude --chrome-native-host` process by PID). Same opener as the Annie reply above. Thread confirmed by name and listing title before typing; Messenger showed "Sent". Daniel did not review the wording.
+
+Hi Shelly, yes, the 2.27 acres near Montello is still available. Quick facts so you have them in hand: it is in Elko County, Nevada, parcel 011-108-042, about 6.5 miles southwest of Montello in open sagebrush country at roughly 5,500 feet, with a gentle slope and mountain views. It is off-grid, so no power, water or sewer to the lot, and the last stretch in is across open ground, so a high-clearance vehicle is the way to get there. Zoned Agricultural/Residential, no HOA, taxes about $29 a year, and public land is close by for hunting, ATVs and camping. Terms: $5,500 cash, or $1 down and $150 a month for 45 months ($6,751 total), plus a one-time $249 doc fee for the deed and recording either way, no credit check. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . Photos and the lot lines: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ (that page shows $250 down, but for Facebook buyers it is $1 down). What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+# Jorge (Jorge Mem), 1 acre near Fairplay CO (listing 1549144040235349)
+
+RECEIVED (Jorge, 9:18 PM browser clock): Hi, is this available?
+
+SENT in the same send pass. Same opener as the 2026-11-18 Emmanuel reply: no phone number, no doc fee (title company closing). Thread confirmed by name and listing title before typing; bubble shown on the right. Daniel did not review the wording.
+
+Hi Jorge, yes, the acre near Fairplay is still available. Here is the map pin so you can see where it sits: https://www.google.com/maps/place/39.14614,-105.92124 and a 3D view of the lot so you can see the slope and the trees before a drive up: https://parcelview.com/listing/f5bc2a597ade461e4c2ffd61fb8d1503/ It is $40,999 cash or $12,000 down, and the HOA plows the roads all winter so you can see it any weekend. What are you picturing for it, a cabin or home, weekend camping, or more of a hold? And is cash or the $12,000 down plan closer to what you had in mind?

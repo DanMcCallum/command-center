@@ -81,6 +81,32 @@ export interface RecordPurchaseInput {
   run_id?: string | null;
   paid_usd?: number | null;
   notes?: string;
+  order_id?: string | null;
+  confirmed?: boolean;
+}
+
+/** BuyWander order ids look like the auction ids: 8-4-4-4-12 hex. */
+const ORDER_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isOrderId(value: unknown): value is string {
+  return typeof value === 'string' && ORDER_ID_RE.test(value.trim());
+}
+
+/**
+ * A purchase counts as a real win only with a BuyWander order id or an
+ * explicit operator confirmation. Guards against a script or an agent
+ * recording a lot as bought on an assumption (the Marsail sectional,
+ * 2026-11-09, was posted to KSL and Facebook without ever being won).
+ */
+export function isConfirmedPurchase(p: Pick<BuywanderPurchase, 'order_id' | 'confirmed'>): boolean {
+  return isOrderId(p.order_id) || p.confirmed === true;
+}
+
+export class PurchaseNotConfirmedError extends Error {
+  constructor() {
+    super('A purchase needs the BuyWander order id (order_id), or confirmed: true from the operator');
+    this.name = 'PurchaseNotConfirmedError';
+  }
 }
 
 /** Builds the stored record from a lot. Pure. */
@@ -101,18 +127,22 @@ export function purchaseFromFind(find: BuywanderFind, input: RecordPurchaseInput
     shipping_est: find.shipping_est ?? null,
     notes: input.notes ?? '',
     task_id: null,
+    order_id: isOrderId(input.order_id) ? input.order_id.trim().toLowerCase() : null,
+    confirmed: input.confirmed === true,
   };
 }
 
 /**
  * Records a won lot. Idempotent: an existing record is returned unchanged.
- * Throws LotNotFoundError when no run holds the auction id.
+ * Throws PurchaseNotConfirmedError without an order id or confirmation, and
+ * LotNotFoundError when no run holds the auction id.
  */
 export async function recordPurchase(input: RecordPurchaseInput): Promise<BuywanderPurchase> {
   return serialize(async () => {
     const purchases = await getPurchases();
     const existing = purchases.find(p => p.auction_id === input.auction_id);
     if (existing) return existing;
+    if (!isConfirmedPurchase(input)) throw new PurchaseNotConfirmedError();
     const lot = await findLot(input.auction_id);
     if (!lot) throw new LotNotFoundError(input.auction_id);
     const purchase = purchaseFromFind(lot.find, input, lot.run_id, nowIso());
@@ -121,9 +151,9 @@ export async function recordPurchase(input: RecordPurchaseInput): Promise<Buywan
   });
 }
 
-export type PurchasePatch = Partial<Pick<BuywanderPurchase, 'paid_usd' | 'notes' | 'task_id'>>;
+export type PurchasePatch = Partial<Pick<BuywanderPurchase, 'paid_usd' | 'notes' | 'task_id' | 'order_id'>>;
 
-/** Applies paid_usd, notes and task_id; other keys are ignored. Null when missing. */
+/** Applies paid_usd, notes, task_id and order_id; other keys are ignored. Null when missing. */
 export async function updatePurchase(auctionId: string, patch: PurchasePatch): Promise<BuywanderPurchase | null> {
   return serialize(async () => {
     const purchases = await getPurchases();
@@ -133,6 +163,7 @@ export async function updatePurchase(auctionId: string, patch: PurchasePatch): P
     if ('paid_usd' in patch) next.paid_usd = typeof patch.paid_usd === 'number' && Number.isFinite(patch.paid_usd) ? patch.paid_usd : null;
     if ('notes' in patch) next.notes = typeof patch.notes === 'string' ? patch.notes : '';
     if ('task_id' in patch) next.task_id = typeof patch.task_id === 'string' && patch.task_id ? patch.task_id : null;
+    if ('order_id' in patch) next.order_id = isOrderId(patch.order_id) ? patch.order_id.trim().toLowerCase() : null;
     purchases[idx] = next;
     await writeJson(purchasesFile(), purchases);
     return next;

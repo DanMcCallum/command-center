@@ -48,7 +48,7 @@ For each platform in `metadata.platforms`, write the title first, then the descr
 
 **Description, `ebay_item`.** Build the blocks from the template in order: WHAT IT IS, CONDITION, WHAT IS INCLUDED, SPECS, SHIPPING AND PICKUP, OUR TERMS. ALL-CAPS header lines, `- ` bullets, no markdown `#`, no HTML, no phone number, email, link or payment method name anywhere. The SHIPPING AND PICKUP block uses the seller-terms line that matches `metadata.shipping`. OUR TERMS uses the eBay section of seller-terms (returns, Best Offer line only when `accept_offers` is true, disclaimer, "message us through eBay"). Stay under `description_max`.
 
-**Description, `fb_item` and `ksl`.** Follow the short-form pattern in the template: line 1 says what it is, brand and the price; line 2 the condition in plain words and the retail comparison when present; line 3 pickup (and shipping only when `shipping` allows it); then `Condition:`, `Included:`, `Specs:` lists with one fact per line; `must_include` verbatim; the payment line from seller-terms (cash, Venmo or Zelle at pickup, no holds without payment); the close with "message me" and the phone number from seller-terms. On KSL "Reasonable offers considered" appears only when `accept_offers` is true; on Facebook "Open to offers" likewise. No financing words anywhere. Stay under `description_max`.
+**Description, `fb_item` and `ksl`.** Follow the short-form pattern in the template: line 1 says what it is, brand and the price; line 2 the condition in plain words and the retail comparison when present; line 3 pickup (and shipping only when `shipping` allows it); then `Condition:`, `Included:`, `Specs:` lists with one fact per line; `must_include` verbatim; the payment line from seller-terms (cash, Venmo or Zelle at pickup, no holds without payment); the close from seller-terms: "Message me on Marketplace" or "Message me through KSL", never a phone number. On KSL "Reasonable offers considered" appears only when `accept_offers` is true; on Facebook "Open to offers" likewise. No financing words anywhere. Stay under `description_max`.
 
 **Every variant** states the asking price (`price_usd`) in the description, states the condition word honestly, and carries every defect and every line of `condition_notes`. `must_include` appears verbatim in every variant where the platform's rules allow it (if it holds a phone number or link it is dropped from `ebay_item` and the drop is logged).
 
@@ -66,6 +66,7 @@ Read `skills/anti-slop.md`. For each variant (title and description), list in th
 3. Asking price present in every description. Retail value, when used, is labelled as retail.
 4. `ebay_item` contains no phone number, email address, URL, or the words Venmo, Zelle, cash, PayPal.
 5. Facebook and KSL contain no financing words (down payment, monthly, payments, no credit check, financing).
+5b. `fb_item` and `ksl` contain no phone number and no "call or text"; the close is "Message me on Marketplace" or "Message me through KSL".
 6. Character counts: compute `len()` of each title and description and compare with the caps. Over the cap is a failure; cut facts of least value to the buyer, never the condition notes or the price.
 7. No em dashes in any file, including the notes.
 8. At most one exclamation mark per variant.
@@ -135,7 +136,7 @@ Use the exact curl command from the task prompt's Output section. Set `status` t
 - The retailer copy never sets the condition. Condition, wear, defects and what is included come from the operator's fields and the photos; `source_description` may only add specs.
 - Never write "new" unless `metadata.condition` is New. Open-box items are "open box" or "appears new, open box". Used items say used. Parts items say for parts or not working.
 - No em dashes anywhere, including the notes and the README.
-- No phone number, email address, URL or payment method name in anything headed for eBay (`ebay_item.md`). The phone number from seller-terms is allowed on `fb_item` and `ksl`.
+- No phone number, email address, URL or payment method name in anything headed for eBay (`ebay_item.md`). No phone number and no "call or text" on `fb_item` or `ksl` either (operator decision 2026-11-10 after scam calls); contact is the platform's own messaging.
 - Caps from `config/item-ad-platforms.json` are hard limits; the `(X/Y chars)` headers carry real counts.
 - The asking price (`price_usd`) appears in every variant's description. Never print `paid_usd`, the margin or anything from `pricing`.
 - `must_include` appears verbatim in every variant where the platform rules allow it; any drop is logged.

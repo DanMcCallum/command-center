@@ -3,10 +3,10 @@
 ## HEADLINE (90/99 chars)
 Portable SSD 2TB External Drive, Samsung T9, USB 3.2 Gen 2x2, up to 2,000 MB/s, New in Box
 
-## DESCRIPTION (1068/2000 chars)
+## DESCRIPTION (1026/2000 chars)
 Samsung T9 portable SSD, 2TB, in the retail box. $305.
 New, graded New by the liquidation auction I bought it from. Retail $574.99.
-Pickup in the Salt Lake City area. Not shipped.
+Pickup in Ogden, Utah. Not shipped.
 
 Condition:
 - New in the original Samsung box, closed with its seal stickers on (see photos)
@@ -27,7 +27,7 @@ Specs:
 
 Cash, Venmo or Zelle at pickup. No holds without payment. Look the box over before you pay. Sold as is, inspected and accepted at pickup. Open to offers.
 
-Message me on Marketplace, or call or text 385-462-6366. Daniel.
+Message me on Marketplace. Daniel.
 
 ## CATEGORY
 Electronics > Electronics & Computers

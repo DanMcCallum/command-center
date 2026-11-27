@@ -3,10 +3,10 @@
 ## HEADLINE (79/95 chars)
 Espresso Machine Breville Bambino Plus, Black Stainless Steel, Steam Wand, Used
 
-## DESCRIPTION (1072/2000 chars)
-Breville Bambino Plus espresso machine, black stainless steel, $249.
+## DESCRIPTION (1034/2000 chars)
+Breville Bambino Plus espresso machine, black stainless steel, $189.
 Used, good condition, retails for $499.95.
-Pickup in the Salt Lake City area. Cash or Venmo at pickup, no holds without payment.
+Pickup in Ogden, Utah. Cash or Venmo at pickup, no holds without payment.
 
 Condition:
 - From a liquidation lot, graded gently used by the warehouse
@@ -29,7 +29,7 @@ Specs:
 
 Plug it in and look it over before you pay. Sold as is, inspected and accepted at pickup. Reasonable offers considered.
 
-Call or text 385-462-6366 or message through KSL. Daniel.
+Message me through KSL. Daniel.
 
 ## CONDITION
 Used - Good, minimal wear

@@ -1,0 +1,41 @@
+Subject: Dialpad voicemail from Jack on the 0.12 ac Montello lot, reply by text
+
+DRAFT 2026-10-12. Not sent. Caller: "Jack", (928) 225-1978 (Arizona area code), no name on the Dialpad contact. Voicemail left 2026-10-11 10:47 AM MDT on the office line (385) 462-6366. Dialpad call 5826987063812096, recording https://dialpad.com/v/5826987063812096.
+
+Transcript (Dialpad): "Hi, this is Jack, calling about $1,500 .12 acres in Elko County, Nevada. Montello. Looking forward to talking more about it. Thanks a lot, bye."
+
+Most likely source: the Land.com listing posted 2026-10-09, https://www.land.com/property/0-12-acres-in-elko-county-nevada/29073975/ (task-1791525708884-4rn9bk, APN 015-101-077, GPS 41.20695, -114.1964). That is the only 0.12 ac listing that went live in the days before the call. It lists a phone number, which fits a caller rather than a form inquiry.
+
+--- VERSION 1: fuller opener, with the ParcelView tour (send this) ---
+
+Hi Jack, this is Daniel with Aloha Property Investments. Got your voicemail about the 0.12 acre lot near Montello in Elko County, thanks for calling. It's still available.
+
+Quick facts: $1,500 cash, or $1 down and $75 a month for 24 months, no banks or credit check. BLM public land is about 470 feet away, Montello is 7 miles, and taxes run about $17 a year. GPS is 41.20695, -114.1964 if you want to look it over on a map or drive out.
+
+There's also a 3D tour of it here: https://parcelview.com/listing/744578cc4134b5e1385c5bfbf65af249/. It's a ParcelView map with the lot lines drawn over the terrain, so you can spin around the parcel, see exactly where the corners sit, and get a feel for the surrounding land and the BLM ground next door, all from your phone.
+
+Happy to answer anything here by text, or if you'd rather talk it through on a call just say when and I'll ring you. What questions do you have?
+
+--- VERSION 2: even shorter, if you want to keep the first text light ---
+
+Hi Jack, Daniel here with Aloha Property Investments, returning your call about the 0.12 acre lot near Montello, NV. It's still available: $1,500 cash or $1 down and $75 a month, no credit check. Easiest for me to answer questions by text, but I'm glad to call if you'd prefer. What would you like to know?
+
+--- Notes ---
+
+- ParcelView link https://parcelview.com/listing/744578cc4134b5e1385c5bfbf65af249/ supplied by the operator 2026-10-12, replacing the parcelview3d.com embed URL from the base ad. Worth recording on the task metadata so the posters and future ads pick it up.
+
+- Numbers match the live Land.com ad and the task metadata: $1,500 cash, $1 down then $75/mo x 24 ($1,801 on terms), 470 ft to BLM, 7.3 mi to Montello, $17.47/yr taxes. The one-time $249 document fee and the 30 day money back guarantee are left out of the opener for length; state both before any agreement goes out (same approach as the Alexandar text, 2026-10-09).
+- Access is a public easement over natural dirt, no graded road, and power is 1,100 to 1,500 ft away. Expect those to come up; answer plainly, they are in the ad.
+- WHICH LOT (operator, 2026-10-12): the business owns a block of Sportsman's Lodge Trailer Estates lots (015-101-0xx), so the two nicknames in the registry understate the pool. Jack quoted "$1,500", the Land.com cash price; eBay auctions open at $0.01, so he is almost certainly looking at Land.com listing 29073975, APN 015-101-077. The operator's read is 077, or 076 if 076 is the lot currently on eBay. Bryan ODonohue's contract (ebay-auction-2026-10-04) is on 015-101-078 / L178, not the 015-101-059 the eBay item showed, so 077 does not collide with his deal. Confirm the APN in writing with Jack before the contract packet, as with every lot.
+- Interest-rate wording on the promissory note (0% vs the implied rate on $75 x 24) is still unresolved from ebay-sales-2026-09-20/findings.md and applies here too if Jack takes terms.
+- Ends with an open question to pull a reply. Jack asked to "talk more", so the call offer is genuine, not a brush-off.
+
+--- UPDATE 2026-10-12: Jack replied, asked "Full time RV supported?" ---
+
+Answer sourced from Daniel's 2026-09-14 call with Corey, Elko County planning and zoning (elko-county-planning-call-2026-09-14.md in this folder): 0.12 ac lots are NZ, unbuildable, campsite use only, one acre minimum for well plus septic. Full-time RV occupancy not confirmed by the county; operator's position is that it is not legal. Cross-sell of Homestead Corner (2.27 ac, APN 011-108-042, AR zoning, $5,500 or $250 down + $150/mo) approved by the operator; the 2026-10-09 Land.com lead on that lot (Alexandar) has not replied.
+
+REPLY 2 (approved, not yet marked sent):
+
+Good question, and I'd rather give you the straight answer. Not as a full-time residence. I checked with Elko County planning and zoning on these lots: they're too small to permit a well and septic (state minimum is one acre), so the county treats them as campsite parcels, not homesites. Camping and parking the RV for stays is what it's set up for. There are folks living out there in rigs, but I can't tell you the county permits it, and I don't want you buying on that assumption.
+
+If full-time is the goal, I do have a 2.27 acre lot near Wells in the same county that's zoned AR, where a residence is allowed. $5,500 cash or $250 down and $150 a month. Want me to send you that one, or is a weekend basecamp closer to what you're after?

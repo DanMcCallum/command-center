@@ -1,0 +1,19 @@
+# Facebook Marketplace inquiry, 2026-11-17: Bryce, 2.27 acres near Montello NV (APN 011-108-042, Poplar Flats / Homestead Corner)
+
+Listing: https://www.facebook.com/marketplace/item/897478979657979/ ("Escape the City - 2.27 Acres in Montello, Nevada for Only $160/month!"). Thread 1611340073544062 in the Messenger Marketplace folder.
+
+RECEIVED (Bryce, about a minute before the folder was opened): "Is this item still available?"
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("reply to the latest inquiry about the 2.27 acre property near Montello"), shown as Sent in-thread. Same wording as the 2026-11-16 reply to Adam (the ad's own terms, no phone number):
+
+Hi Bryce, yes, the 2.27 acres near Montello is still available. Quick facts so you have them in hand: it is in Elko County, Nevada, parcel 011-108-042, flat to rolling sagebrush ground at about 5,577 feet with mountain views, legal access on a dirt road, off-grid (no power to the lot), zoned Agricultural/Residential, no HOA, and taxes about $29 a year. Public land is close by for hunting, ATVs and camping. The terms are just as listed: $1 down and $160 a month for 60 months, plus a one-time $249 doc fee for the deed and recording, no credit check. Map pin so you can drive out and walk it anytime: https://www.google.com/maps/place/41.20675,-114.2954 . What are you thinking of doing with it, a camping spot, a getaway, or a place to build someday?
+
+RECEIVED (Bryce, 4:08 PM browser clock): "Ok, I like the sounds of it"
+
+SENT by the agent via Claude in Chrome at Daniel's instruction ("Bryce sent a reply. Work on creating a conversation with Bryce."), shown as Sent in-thread at 4:41 PM. No ask for the sale, per Daniel's 2026-11-17 steer on the Moses text:
+
+Glad to hear it, Bryce. Here are more pictures of the lot and the area: https://parcelview.com/listing/20ead15e044d75f5e02a7c6c75ad72b0/ and a 3D map with the lot lines drawn over the terrain, so you can spin around and see how it sits: https://parcelview.com/embed/20ead15e044d75f5e02a7c6c75ad72b0/ . That page also shows a cash price and a second payment option; the $1 down and $160 a month from this ad still stands. Do you know the Montello area already, or would this be your first time out that way?
+
+Next: Bryce has not yet said what he wants the lot for. Once he does, answer to that use (camping, building, hunting), then how the purchase works. The steps for taking the $1 down and the first payment are not written down anywhere in the repo; ask Daniel before describing them.
+
+Other threads on this listing seen in the folder with no file in the repo: Adam (thread 1131634999458444, answered 2026-11-16 12:20 PM), Winnifords and Mike (answered about 2026-11-15). None had an unanswered message on 2026-11-17.

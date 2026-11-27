@@ -1,0 +1,10 @@
+# Facebook Marketplace inquiries, 2026-11-24
+
+# Jason (Jason Keen, joined Facebook 2022), 0.1 acre lot in Eudora AR (listing title "0.1 Acre Lot in Eudora, Arkansas, 10 Min to Grand Lake, City Water, $1,395 or $200 Down, $110/Month"; buyer profile https://www.facebook.com/marketplace/profile/100084072136496/)
+
+RECEIVED (Jason, 5:29 PM browser clock): Hi, is this available?
+RECEIVED (Jason, 5:29 PM browser clock): I want it
+
+SENT by the agent at Daniel's instruction ("Send a reply to Jason about the eudora lot"), directly through claude-in-chrome. Facts and wording follow the 2026-11-09 Troy opener (Zone X, $299 doc fee, pin) plus the name and email ask; no phone number; nothing said about the State Lands deed date or other buyers. Thread confirmed by buyer name and listing title in the chat header before typing and before Enter; the bubble and the map preview showed in the thread. Daniel did not review the wording.
+
+Hi Jason, yes, the Eudora lot is still available, and glad to hear you want it. Quick facts so you have them in hand: 0.1 acre in-town lot on Pine St, flat, paved street out front, city water at the street and city sewer in town, power on the block, no HOA, taxes about $14 a year, and FEMA has it in Zone X, so no flood insurance requirement. Map pin so you can see the block: https://www.google.com/maps/place/33.1182,-91.2574 . Two ways to buy: $1,395 cash, or $200 down and $110 a month for 12 months, plus a one-time $299 doc fee for the deed and recording either way, no credit check. The next step is simple: tell me cash or the $200 down plan, the full name that should go on the agreement and the best email, and I will send you the parcel record, a short purchase agreement to e-sign and the payment link.

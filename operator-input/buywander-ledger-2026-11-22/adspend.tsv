@@ -1,0 +1,15 @@
+Receipt date	Amount	Billing period	Billing reason	Transaction ID	Reference	Payment method / status (Billing hub)
+2026-11-04	3.0	Nov 2, 2026, 12:00 AM - Nov 2, 2026, 11:59 PM	No reason available.	29431151036572358-29561523856868410	P2C94HNDJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-04	3.34	Nov 2, 2026, 12:00 AM - Nov 3, 2026, 10:14 PM	No reason available.	29568614549492675-29465121529841975	7RVJDEADJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-05	3.2	Nov 3, 2026, 12:00 AM - Nov 4, 2026, 7:20 PM	No reason available.	29492169903803808-29480564421631019	E2PDND2DJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-05	0.01	Nov 4, 2026, 12:00 AM - Nov 4, 2026, 7:20 PM	No reason available.	29361979003489559-29453372547683546	VAZDHD6DJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-06	0.89	Nov 6, 2026, 12:00 AM - Nov 6, 2026, 12:20 PM	No reason available.	29614352488252214-29499123073108485	PUW3PDSDJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-06	3.45	Nov 4, 2026, 12:00 AM - Nov 6, 2026, 12:20 PM	No reason available.	29605277425826383-29606569229030539	V9KXWD2DJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-08	4.42	Nov 6, 2026, 12:00 AM - Nov 8, 2026, 6:48 AM	No reason available.	29391522200535239-29666599669694158	HKN4FEJDJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-08	0.19	Nov 7, 2026, 12:00 AM - Nov 7, 2026, 11:59 PM	No reason available.	29528641440156648-29666601413027317		Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-10	2.24	Nov 8, 2026, 12:00 AM - Nov 8, 2026, 11:59 PM	No reason available.	29522378447449617-29670235402663921	7KBZ8ESDJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-17	33.76	Nov 14, 2026, 12:00 AM - Nov 16, 2026, 5:40 PM	No reason available.	29641225948898196-29656350034052462	PT5PDFSCJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-18	34.0	Nov 16, 2026, 12:00 AM - Nov 18, 2026, 2:45 PM	You're being billed because you reached your $34.00 payment threshold.	29783615381325922-29708341585519965	YFCLYGWCJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-20	34.0	Nov 17, 2026, 12:00 AM - Nov 20, 2026, 5:38 AM	You're being billed because you reached your $34.00 payment threshold.	30129667800054013-29747600324927426	U33CBGJDJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+2026-11-21	20.87	Nov 19, 2026, 12:00 AM - Nov 20, 2026, 11:59 PM	Ads spend since Nov 19, 2026.	30173794055641387-29794865333534262	MPMP3HADJ4	Meta does not itemize receipts by campaign; see the Ad campaigns tab
+Total Meta ad spend since Oct 1, 2026	=SUM(B2:B14)					

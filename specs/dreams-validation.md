@@ -1,6 +1,6 @@
 # PRD: DREAMS Review Loop in Ad Generation
 
-**Status:** Implemented (2026-07-10)
+**Status:** Implemented (2026-07-10). Superseded 2026-10-09 by [dreams-score-gate.md](dreams-score-gate.md): the self-audit with Pass/Weak/Missing verdicts was replaced by an independent judge session scoring headline and description separately, 9/10 gate.
 **Date:** 2026-07-10
 
 ## Introduction

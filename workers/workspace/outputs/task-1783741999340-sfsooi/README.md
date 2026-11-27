@@ -111,3 +111,19 @@ terms only, which is why its area, county, state and "come see it" blocks are ab
 | land_com | 94/100 | 1482/1500 | Pass |
 | landhub | 96/100 | 1496/1500 | Pass |
 | ebay | 78/80 | 12288/40000 | 1 weak (E) |
+
+## Above-the-fold terms (2026-10-19)
+
+Four auctions on this lot closed at $0.01 to $20.50 and three winners said they did not know
+the bid was a down payment. The description sits behind a "See full description" tap, so the
+mechanic now lives on the surfaces every bidder sees:
+
+- **Headline** now reads `0.12 AC MONTELLO NV - PUBLIC LAND - YOU BID THE DOWN PAYMENT - $1500, $75/MO`
+  (76/80). The old title ended in "BUY FOR $1500", which next to a $0.01 bid read as the price.
+- **BEFORE YOU BID** opens with a worked example at a $1 closing bid ($250 now, then $75/mo).
+- **`ebay-terms-card.png`** (this folder) is the new gallery photo 1; the parcel map becomes
+  photo 2. Regenerate with `knowledge-base/ebay/make-terms-card.py`.
+- On the next relist also add a custom item specific `Financing: Your bid is the down payment.
+  $1,500 price, $249 doc fee, about $75/mo x 24`, and consider a $99 starting bid.
+
+Template changes recorded in `knowledge-base/ebay/listing-template.md` (block A0, A2, title rules).
