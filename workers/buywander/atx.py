@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""ATX Auctions Ogden (HiBid) side of the nightly deal scan.
+"""ATX Auctions (HiBid) side of the nightly deal scan.
 
-ATX Ogden sells liquidation lots on a HiBid portal, pickup only in Ogden.
-The catalog is public: the portal's own GraphQL endpoint answers without a
-login, so the lots are read here with plain HTTP instead of in Chrome.
+ATX sells liquidation lots on HiBid, local pickup only, from two houses:
+ATX Auctions Ogden (its own portal) and ATX Auctions Utah in Salt Lake City
+(HiBid company 88566). The catalogs are public: HiBid's GraphQL endpoint
+answers without a login, so the lots are read here with plain HTTP instead of
+in Chrome. Both houses share one pool and the scan's ATX slots.
 
   atx.py fetch <seen.json> <atx.json>
-      Read every open lot, keep the ones whose "est.MSRP" is at or above the
-      retail floor, and write the new ones (not in the seen list), highest
-      MSRP first, for the Claude run to price against Terapeak.
+      Read every open lot of every source, keep the ones whose "est.MSRP" is
+      at or above the retail floor, and write the new ones (not in the seen
+      list), highest MSRP first, for the Claude run to price against Terapeak.
 
   atx.py finalize <output.json> <atx.json>
       After the Claude run: overwrite the facts of each ATX find with the
@@ -26,10 +28,19 @@ import sys
 import time
 import urllib.request
 
-PORTAL_HOST = "atxauctionsogden.hibid.com"
-PORTAL_URL = "https://" + PORTAL_HOST
-SOURCE = "atx_ogden"
-SOURCE_LABEL = "ATX Ogden"
+# One entry per ATX house. `host` is the HiBid site the API is asked through
+# (it is also the SITE_SUBDOMAIN header, which scopes a portal to its own
+# lots); `auctioneer_id` is set for a house without a portal of its own, whose
+# lots are found through its open auctions. `tax_rate` is the combined sales
+# tax at the pickup address; BUYWANDER_ATX_TAX_RATE overrides it for all.
+SOURCES = [
+    {"source": "atx_ogden", "label": "ATX Ogden", "pickup": "Ogden",
+     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725},
+    {"source": "atx_slc", "label": "ATX Salt Lake", "pickup": "Salt Lake City",
+     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845},
+]
+SOURCE_BY_KEY = {src["source"]: src for src in SOURCES}
+# HiBid lot ids are unique across the whole site, so one prefix serves every house.
 ID_PREFIX = "atx-"
 RETAIL_FLOOR = 400
 PAGE_LENGTH = 100
@@ -37,12 +48,16 @@ MAX_PAGES = 30
 # How many new lots the Claude run is shown; it prices the first ATX_MAX it can.
 CANDIDATE_LIMIT = 30
 DEFAULT_PREMIUM = 0.15
-# Combined sales tax in Ogden (Weber County); BUYWANDER_ATX_TAX_RATE overrides.
-ATX_TAX_RATE = 0.0725
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
-LOT_QUERY = """query LotSearch($pageNumber: Int!, $pageLength: Int!, $status: AuctionLotStatus = null, $countAsView: Boolean = true) {
-  lotSearch(input: {status: $status, countAsView: $countAsView}, pageNumber: $pageNumber, pageLength: $pageLength, sortDirection: DESC) {
+AUCTION_QUERY = """query AuctionsByAuctioneerSearch($auctioneerId: Int, $pageNumber: Int, $pageLength: Int) {
+  auctionSearch(input: {auctioneerId: $auctioneerId}, pageNumber: $pageNumber, pageLength: $pageLength) {
+    pagedResults { totalCount results { auction { id eventName auctionState { openLotCount } } } }
+  }
+}"""
+
+LOT_QUERY = """query LotSearch($auctionId: Int = null, $pageNumber: Int!, $pageLength: Int!, $status: AuctionLotStatus = null, $countAsView: Boolean = true) {
+  lotSearch(input: {auctionId: $auctionId, status: $status, countAsView: $countAsView}, pageNumber: $pageNumber, pageLength: $pageLength, sortDirection: DESC) {
     pagedResults {
       totalCount
       results {
@@ -82,10 +97,10 @@ def yes_only(value):
 
 
 def clean_condition(raw):
-    """'*NEW   CANCELED DELIVERY' -> 'New, canceled delivery'."""
+    """'*NEW   CANCELED DELIVERY' -> 'New, canceled delivery'; 'USED_' -> 'Used'."""
     if not raw:
         return "Unknown"
-    words = re.sub(r"[*^]", "", raw).split()
+    words = re.sub(r"[*^_]", " ", raw).split()
     if not words:
         return "Unknown"
     head, rest = words[0].capitalize(), " ".join(words[1:]).lower()
@@ -105,16 +120,16 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
 
 
-def lot_url(lot_id, lead):
+def lot_url(host, lot_id, lead):
     slug = slugify(lead)
-    return f"{PORTAL_URL}/lot/{lot_id}/{slug}" if slug else f"{PORTAL_URL}/lot/{lot_id}"
+    return f"https://{host}/lot/{lot_id}/{slug}" if slug else f"https://{host}/lot/{lot_id}"
 
 
 def iso_utc(dt):
     return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def to_lot(raw, now, tax_rate):
+def to_lot(raw, now, src, tax_rate=None):
     """One GraphQL lot -> the record the scan uses, or None when it is not a
     priced product (closed, an info lot, no MSRP, a non-USD sale)."""
     state = raw.get("lotState") or {}
@@ -128,6 +143,7 @@ def to_lot(raw, now, tax_rate):
     if retail is None:
         return None
     premium = parse_premium(auction.get("buyerPremium"))
+    tax_rate = src["tax_rate"] if tax_rate is None else tax_rate
     seconds = state.get("timeLeftSeconds")
     if isinstance(seconds, (int, float)) and seconds > 0:
         ends = iso_utc(now + datetime.timedelta(seconds=seconds))
@@ -137,7 +153,10 @@ def to_lot(raw, now, tax_rate):
     return {
         "id": f"{ID_PREFIX}{raw['id']}",
         "lot_number": raw.get("lotNumber") or "",
-        "url": lot_url(raw["id"], title),
+        "source": src["source"],
+        "label": src["label"],
+        "pickup": src["pickup"],
+        "url": lot_url(src["host"], raw["id"], title),
         "title": title,
         "retail": retail,
         "bid": float(state.get("highBid") or 0),
@@ -160,16 +179,26 @@ def to_lot(raw, now, tax_rate):
     }
 
 
-def select_lots(raw_lots, seen_ids, now, tax_rate, floor=RETAIL_FLOOR):
-    """(every open lot at or above the floor, the new ones highest MSRP first)."""
-    eligible = []
-    for raw in raw_lots:
-        lot = to_lot(raw, now, tax_rate)
-        if lot and lot["retail"] >= floor:
-            eligible.append(lot)
+def select_lots(lots, seen_ids, floor=RETAIL_FLOOR):
+    """(lots at or above the floor, the new ones in pricing order). Takes
+    to_lot records from any mix of houses. The order takes turns between the
+    houses, each one's lots highest MSRP first, so the scan's ATX slots are
+    shared evenly and the bigger catalog does not crowd the other out; when
+    one house runs dry the rest go to the other."""
+    eligible = [lot for lot in lots if lot and lot["retail"] >= floor]
     seen = set(seen_ids)
-    fresh = [lot for lot in eligible if lot["id"] not in seen]
-    fresh.sort(key=lambda lot: (-lot["retail"], lot["id"]))
+    queues = {}
+    for lot in eligible:
+        if lot["id"] not in seen:
+            queues.setdefault(lot["source"], []).append(lot)
+    for queue in queues.values():
+        queue.sort(key=lambda lot: (-lot["retail"], lot["id"]))
+    order = [key for key in SOURCE_BY_KEY if key in queues]
+    fresh = []
+    while any(queues[key] for key in order):
+        for key in order:
+            if queues[key]:
+                fresh.append(queues[key].pop(0))
     return eligible, fresh
 
 
@@ -198,9 +227,9 @@ def finalize_output(output, atx, rule):
         pct = f"{lot['buyer_premium'] * 100:g}%"
         if isinstance(median, (int, float)) and median > 0:
             bid = atx_max_bid(median, rule, lot["buyer_cost_rate"])
-            tail = f"ATX max bid ${bid} after the {pct} buyer's premium and sales tax; pickup in Ogden"
+            tail = f"ATX max bid ${bid} after the {pct} buyer's premium and sales tax; pickup in {lot['pickup']}"
         else:
-            tail = f"ATX adds a {pct} buyer's premium and sales tax; pickup in Ogden"
+            tail = f"ATX adds a {pct} buyer's premium and sales tax; pickup in {lot['pickup']}"
         ebay["note"] = f"{note} | {tail}" if note else tail
         finds.append({
             **find,
@@ -210,10 +239,10 @@ def finalize_output(output, atx, rule):
             "current_bid": lot["bid"],
             "ends_at": lot["ends"],
             "condition": lot["condition"],
-            "category": SOURCE_LABEL,
+            "category": lot["label"],
             "bwsku": f"lot {lot['lot_number']}" if lot["lot_number"] else "",
             "size_description": None,
-            "source": SOURCE,
+            "source": lot["source"],
             "buyer_cost_rate": lot["buyer_cost_rate"],
             "ebay": ebay,
         })
@@ -224,7 +253,7 @@ def finalize_output(output, atx, rule):
             lot = lots.get(sid)
             if lot is None:
                 continue
-            skip = {**skip, "url": lot["url"], "title": lot["title"], "retail_value": lot["retail"], "source": SOURCE}
+            skip = {**skip, "url": lot["url"], "title": lot["title"], "retail_value": lot["retail"], "source": lot["source"]}
         skipped.append(skip)
 
     scanned = list(output.get("scanned_ids") or [])
@@ -235,18 +264,26 @@ def finalize_output(output, atx, rule):
             have.add(sid)
 
     notes = [str(output.get("notes") or "").strip()]
-    if atx.get("error"):
-        notes.append(f"{SOURCE_LABEL}: lots could not be read ({atx['error']})")
-    else:
-        handled = {f["auction_id"] for f in finds} | {s.get("auction_id") for s in skipped}
-        waiting = atx.get("new_count", 0) - len([i for i in handled if i in lots])
+    handled = {f["auction_id"] for f in finds} | {s.get("auction_id") for s in skipped}
+    labels = []
+    for info in atx.get("sources", []):
+        label = info["label"]
+        if info.get("error"):
+            notes.append(f"{label}: lots could not be read ({info['error']})")
+            continue
+        labels.append(label)
+        offered = [lot["id"] for lot in lots.values() if lot["source"] == info["source"]]
+        waiting = info.get("new_count", 0) - len([i for i in offered if i in handled])
         notes.append(
-            f"{SOURCE_LABEL}: {atx.get('eligible_count', 0)} open lots at ${RETAIL_FLOOR}+ MSRP, "
-            f"{max(0, waiting)} new ones left for later runs; lots without an MSRP line are not scanned"
+            f"{label}: {info.get('eligible_count', 0)} open lots at ${RETAIL_FLOOR}+ MSRP, "
+            f"{max(0, waiting)} new ones left for later runs"
         )
+    if labels:
+        notes.append("ATX lots without an MSRP line are not scanned")
     location = str(output.get("location") or "").strip()
-    if not atx.get("error") and SOURCE_LABEL not in location:
-        location = f"{SOURCE_LABEL} + {location}" if location else SOURCE_LABEL
+    for label in reversed(labels):
+        if label not in location:
+            location = f"{label} + {location}" if location else label
     return {
         **output,
         "location": location,
@@ -292,68 +329,96 @@ def bid_rule():
     }
 
 
-def graphql(page):
-    body = json.dumps({
-        "operationName": "LotSearch",
-        "variables": {"pageNumber": page, "pageLength": PAGE_LENGTH, "status": "OPEN", "countAsView": False},
-        "query": LOT_QUERY,
-    }).encode()
-    req = urllib.request.Request(PORTAL_URL + "/graphql", data=body, headers={
+def graphql(host, operation, query, variables):
+    body = json.dumps({"operationName": operation, "variables": variables, "query": query}).encode()
+    req = urllib.request.Request(f"https://{host}/graphql", data=body, headers={
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "Origin": PORTAL_URL,
-        "Referer": PORTAL_URL + "/",
+        "Origin": f"https://{host}",
+        "Referer": f"https://{host}/",
         "User-Agent": USER_AGENT,
-        # The portal filter: without it the API answers for all of hibid.com.
-        "SITE_SUBDOMAIN": PORTAL_HOST,
+        # The portal filter: on a portal host it limits the answer to that house.
+        "SITE_SUBDOMAIN": host,
     })
     with urllib.request.urlopen(req, timeout=30) as res:
         data = json.loads(res.read().decode("utf8"))
     if data.get("errors"):
         raise RuntimeError(str(data["errors"][0].get("message", data["errors"]))[:200])
-    return data["data"]["lotSearch"]["pagedResults"]
+    return data["data"]
 
 
-def fetch_all():
-    lots, total = [], None
+def fetch_lots(host, auction_id=None):
+    lots = []
     for page in range(1, MAX_PAGES + 1):
-        paged = graphql(page)
-        total = paged.get("totalCount") or 0
+        paged = graphql(host, "LotSearch", LOT_QUERY, {
+            "auctionId": auction_id, "pageNumber": page, "pageLength": PAGE_LENGTH,
+            "status": "OPEN", "countAsView": False,
+        })["lotSearch"]["pagedResults"]
         results = paged.get("results") or []
         lots.extend(results)
-        if not results or len(lots) >= total:
+        if not results or len(lots) >= (paged.get("totalCount") or 0):
             break
         time.sleep(1)
     return lots
 
 
+def fetch_source(src):
+    """Every open lot of one house, as raw GraphQL records."""
+    if not src["auctioneer_id"]:
+        return fetch_lots(src["host"])
+    paged = graphql(src["host"], "AuctionsByAuctioneerSearch", AUCTION_QUERY, {
+        "auctioneerId": src["auctioneer_id"], "pageNumber": 1, "pageLength": 50,
+    })["auctionSearch"]["pagedResults"]
+    lots = []
+    for result in paged.get("results") or []:
+        auction = result.get("auction") or {}
+        if ((auction.get("auctionState") or {}).get("openLotCount") or 0) <= 0:
+            continue
+        time.sleep(1)
+        # A lot must belong to the auction asked for: never trust a site-wide answer.
+        lots.extend(lot for lot in fetch_lots(src["host"], auction["id"])
+                    if (lot.get("auction") or {}).get("id") == auction["id"])
+    return lots
+
+
 def cmd_fetch(seen_path, out_path):
     now = datetime.datetime.now(datetime.timezone.utc)
-    result = {
-        "source": SOURCE, "portal": PORTAL_URL, "fetched_at": iso_utc(now),
-        "error": None, "eligible_count": 0, "new_count": 0, "scanned_ids": [], "lots": [],
-    }
     try:
         with open(seen_path, encoding="utf8") as fh:
             seen_ids = json.load(fh).get("ids", [])
     except (OSError, ValueError):
         seen_ids = []
-    try:
-        raw = fetch_all()
-        eligible, fresh = select_lots(raw, seen_ids, now, env_fraction("BUYWANDER_ATX_TAX_RATE", ATX_TAX_RATE))
-        result.update(
-            open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh),
-            scanned_ids=[lot["id"] for lot in eligible], lots=fresh[:CANDIDATE_LIMIT],
-        )
-    except Exception as err:  # the scan carries on with BuyWander alone
-        result["error"] = f"{type(err).__name__}: {err}"[:300]
+    tax_override = env_fraction("BUYWANDER_ATX_TAX_RATE", None)
+    sources, all_lots = [], []
+    for src in SOURCES:
+        info = {"source": src["source"], "label": src["label"], "error": None,
+                "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
+        try:
+            raw = fetch_source(src)
+            lots = [to_lot(r, now, src, tax_override) for r in raw]
+            eligible, fresh = select_lots(lots, seen_ids)
+            info.update(open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh))
+            all_lots.extend(eligible)
+            print(f"atx: {src['label']}: {len(raw)} open lots, {len(eligible)} at ${RETAIL_FLOOR}+ MSRP, {len(fresh)} new")
+        except Exception as err:  # the scan carries on with the other sources
+            info["error"] = f"{type(err).__name__}: {err}"[:300]
+            print(f"atx: {src['label']}: fetch failed: {info['error']}")
+        sources.append(info)
+    eligible, fresh = select_lots(all_lots, seen_ids)
+    failed = [i for i in sources if i["error"]]
+    result = {
+        "fetched_at": iso_utc(now),
+        # Set only when no house could be read; per-house errors are in `sources`.
+        "error": "; ".join(f"{i['label']}: {i['error']}" for i in failed) if len(failed) == len(sources) else None,
+        "sources": sources,
+        "eligible_count": len(eligible),
+        "new_count": len(fresh),
+        "scanned_ids": [lot["id"] for lot in eligible],
+        "lots": fresh[:CANDIDATE_LIMIT],
+    }
     with open(out_path, "w", encoding="utf8") as fh:
         json.dump(result, fh, indent=2)
         fh.write("\n")
-    if result["error"]:
-        print(f"atx: fetch failed: {result['error']}")
-    else:
-        print(f"atx: {result.get('open_lot_count', 0)} open lots, {result['eligible_count']} at ${RETAIL_FLOOR}+ MSRP, {result['new_count']} new")
 
 
 def cmd_finalize(output_path, atx_path):
@@ -367,7 +432,7 @@ def cmd_finalize(output_path, atx_path):
         json.dump(final, fh, indent=2)
         fh.write("\n")
     os.replace(tmp, output_path)
-    n = len([f for f in final["finds"] if f.get("source") == SOURCE])
+    n = len([f for f in final["finds"] if f.get("source") in SOURCE_BY_KEY])
     print(f"atx: {n} ATX finds in the output")
 
 

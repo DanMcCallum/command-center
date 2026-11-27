@@ -1,4 +1,4 @@
-# BuyWander and ATX Ogden nightly deal scan
+# BuyWander and ATX nightly deal scan
 
 You are running unattended from cron inside the operator's own Chrome (the
 claude-in-chrome tools). Do exactly this job, write the output file, close
@@ -13,20 +13,21 @@ Inputs for this run:
 - Store location: Salt Lake City, id `08dde114-da37-1ddb-6c02-e090d6310000`
 - Retail floor: $400
 - Max lots to price against eBay this run, both sources together: {{MAX_ITEMS}}
-- ATX Ogden lots for this run (JSON, already fetched for you): `{{ATX_FILE}}`
-- Max ATX Ogden lots to price, before any BuyWander lot: {{ATX_MAX}}
+- ATX lots for this run (JSON, already fetched for you): `{{ATX_FILE}}`
+- Max ATX lots to price, before any BuyWander lot: {{ATX_MAX}}
 
-There are two sources. ATX Auctions Ogden lots are priced first, up to their
-max; BuyWander lots then fill whatever is left of the overall max. Both use
+There are two sources. ATX lots (two auction houses, Ogden and Salt Lake
+City, in one file) are priced first, up to their max; BuyWander lots then fill whatever is left of the overall max. Both use
 the same skip rules (step 2) and the same Terapeak pricing (step 3).
 
-## 0. Read the ATX Ogden lots
+## 0. Read the ATX lots
 
 Read `{{ATX_FILE}}` with the Read tool. Do not open the ATX or HiBid site in
 the browser: the file is the whole input. Its `lots` array holds the open ATX
 lots with an MSRP of $400 or more that earlier runs have not settled, highest
-MSRP first: `id` (starts with `atx-`), `title`, `retail`, `bid`, `ends`,
-`url`, `condition`, `brand`, `model`, `upc`, `asin`, `notes` (the auction
+MSRP first within each house, the two houses taking turns (keep that order):
+`id` (starts with `atx-`), `title`, `retail`, `bid`, `ends`,
+`url`, `label` (which house), `condition`, `brand`, `model`, `upc`, `asin`, `notes` (the auction
 house's inspection notes), `damage`, `missing_parts` and `functional` (what
 the auction house found wrong with it; null when it reported nothing). If `lots` is empty or the file has an `error`,
 there is nothing to price from ATX and BuyWander gets the whole max.
@@ -71,7 +72,7 @@ short `reason`):
 - Titles with no identifiable product (brand and model, or a specific named
   product) that could be searched on eBay.
 
-**ATX first.** Walk the ATX lots in file order (highest MSRP first), applying
+**ATX first.** Walk the ATX lots in file order, applying
 the skip rules, and price the first {{ATX_MAX}} that pass. Stop walking the
 file there: ATX lots you did not reach are left out of the output entirely
 (not in `finds`, not in `skipped`), so a later run picks them up.
@@ -159,7 +160,8 @@ lot "ebay blocked" and say which page it was in `notes`.
 working unit says nothing about a dented or incomplete one, so sort every
 lot into one of three states before searching:
 
-- *New and whole*: ATX `condition` starting "New" with `damage`,
+- *New and whole*: ATX `condition` starting "New" (including "New, other", which is open
+  box) with `damage`,
   `missing_parts` and `functional` all null (flawed outer packaging with "no
   damage found" in `notes` still counts as whole); BuyWander `New` or
   `AppearsNew`. Search with the URL above as it is.
@@ -233,7 +235,7 @@ no commentary in the file):
 An ATX find uses the same shape: `auction_id` is the lot's `id` exactly as in
 the file (with the `atx-` prefix), `url`, `title`, `retail_value` (`retail`),
 `current_bid` (`bid`), `ends_at` (`ends`) and `condition` are copied from the
-file, `category` is `"ATX Ogden"`, `bwsku` is `""` and `size_description` is
+file, `category` is the lot's `label`, `bwsku` is `""` and `size_description` is
 null. ATX finds go first in `finds`.
 
 The dashboard drops any find that has no comps or whose current bid is

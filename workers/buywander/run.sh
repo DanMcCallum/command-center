@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# BuyWander and ATX Ogden nightly deal scan, invoked by cron at 5pm Mountain.
+# BuyWander and ATX nightly deal scan, invoked by cron at 5pm Mountain.
 #
-# Two sources, one cap: ATX Auctions Ogden (a HiBid portal, pickup in Ogden)
-# is read over plain HTTP by atx.py and gets the first BUYWANDER_ATX_MAX
+# Two sources, one cap: ATX Auctions on HiBid (Ogden and Salt Lake City,
+# local pickup) is read over plain HTTP by atx.py and gets the first BUYWANDER_ATX_MAX
 # pricing slots; BuyWander fills the rest of BUYWANDER_MAX_ITEMS.
 #
 # Runs `claude -p --chrome` with workers/buywander/prompt.md so Claude reads
@@ -28,7 +28,7 @@ DASHBOARD_URL="${DASHBOARD_URL:-http://localhost:3000}"
 RUN_HOUR="${BUYWANDER_RUN_HOUR:-17}"          # local hour in America/Denver
 MODEL="${BUYWANDER_MODEL:-sonnet}"
 MAX_ITEMS="${BUYWANDER_MAX_ITEMS:-20}"         # lots priced per run, both sources
-ATX_MAX="${BUYWANDER_ATX_MAX:-10}"            # of those, ATX Ogden lots priced first (0 turns ATX off)
+ATX_MAX="${BUYWANDER_ATX_MAX:-10}"            # of those, ATX lots priced first (0 turns ATX off)
 if (( ATX_MAX > MAX_ITEMS )); then ATX_MAX="$MAX_ITEMS"; fi
 TIMEOUT_SECONDS="${BUYWANDER_TIMEOUT:-1500}"  # 25 minutes
 LOCKFILE="${LOCKFILE:-/tmp/command-center-buywander.lock}"
@@ -89,7 +89,7 @@ if ! curl -sS --fail --max-time 30 -H "Authorization: Bearer $AGENT_TOKEN" \
 fi
 
 if (( ATX_MAX > 0 )); then
-  log "reading ATX Ogden lots"
+  log "reading ATX lots"
   python3 "$HERE/atx.py" fetch "$seen_file" "$atx_file" || true
 fi
 if [[ ! -s "$atx_file" ]]; then

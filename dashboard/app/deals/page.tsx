@@ -135,7 +135,7 @@ export default function DealsPage() {
           )}
         </div>
         <p className="text-sm text-[#6B6B6B] max-w-2xl">
-          Nightly BuyWander scan at 5pm Mountain: new lots with a retail value
+          Nightly BuyWander and ATX Auctions scan at 5pm Mountain: new lots with a retail value
           over $400, priced against eBay sold comps (a &quot;loose&quot; tag means
           the same brand and product type, not the exact model). Spread is the eBay median
           minus what the current bid would cost with the 15% buyer&apos;s premium and sales tax. Ship est is a UPS Ground planning number from the
@@ -371,8 +371,8 @@ function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: bool
         <a href={find.url} target="_blank" rel="noreferrer" className="text-white hover:underline">
           {find.title}
         </a>
-        {find.source === 'atx_ogden' && (
-          <span className="ml-1 text-[10px] uppercase tracking-wide text-sky-300" title="ATX Auctions Ogden on HiBid: pickup in Ogden, 15% buyer's premium plus sales tax (already in the max bid)">ATX</span>
+        {find.source?.startsWith('atx_') && (
+          <span className="ml-1 text-[10px] uppercase tracking-wide text-sky-300" title={`${find.category} on HiBid: local pickup only, 15% buyer's premium plus sales tax (already in the max bid)`}>ATX</span>
         )}
         {find.ebay.note && <div className="text-xs text-[#6B6B6B] mt-0.5">{find.ebay.note}</div>}
       </td>

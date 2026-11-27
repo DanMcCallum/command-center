@@ -36,8 +36,9 @@ export interface BuywanderFind {
   size_description?: string | null;
   ebay: BuywanderEbayComps;
   /**
-   * Where the lot is sold. Absent means BuyWander; 'atx_ogden' is ATX Auctions
-   * Ogden on HiBid (workers/buywander/atx.py), whose ids start with "atx-".
+   * Where the lot is sold. Absent means BuyWander; 'atx_ogden' and 'atx_slc'
+   * are the ATX Auctions houses on HiBid (workers/buywander/atx.py), whose ids
+   * start with "atx-".
    */
   source?: string;
   /**
