@@ -109,6 +109,9 @@ export function validateAgentOutput(body: unknown): string | null {
     if (f.size_description !== undefined && f.size_description !== null && typeof f.size_description !== 'string') {
       return `finds[${i}].size_description must be a string or null`;
     }
+    if (f.buyer_cost_rate !== undefined && (typeof f.buyer_cost_rate !== 'number' || !(f.buyer_cost_rate >= 0 && f.buyer_cost_rate < 1))) {
+      return `finds[${i}].buyer_cost_rate must be a number from 0 up to 1`;
+    }
     if (!isRecord(f.ebay)) return `finds[${i}].ebay must be an object`;
     if (f.ebay.median_sold !== null && typeof f.ebay.median_sold !== 'number') {
       return `finds[${i}].ebay.median_sold must be a number or null`;
@@ -142,12 +145,13 @@ export function median(values: number[]): number | null {
  * Suggested maximum bid under a rule. Pure. Shipping is deliberately left
  * out: a heavy lot may be sold locally, so the estimate is shown beside the
  * bid instead of capping it.
- *   net resale = median * (1 - ebay_fee_rate)
+ *   sale price = median * sale_price_share (what the item ad will ask)
+ *   net resale = sale price * (1 - ebay_fee_rate)
  *   max_bid * (1 + buyer_cost_rate) = net resale * (1 - target_margin)
  * Floored to whole dollars; never below 0.
  */
 export function suggestedMaxBid(median: number, rule: BuywanderBidRule = DEFAULT_BID_RULE): number {
-  const net = median * (1 - rule.ebay_fee_rate);
+  const net = median * (rule.sale_price_share ?? 1) * (1 - rule.ebay_fee_rate);
   const bid = (net * (1 - rule.target_margin)) / (1 + rule.buyer_cost_rate);
   return Math.max(0, Math.floor(bid));
 }
@@ -165,7 +169,9 @@ export function scoreFind(find: BuywanderFind, rule: BuywanderBidRule = DEFAULT_
   const med = find.ebay.median_sold;
   if (med === null || med <= 0) return { ...base, spread: null, margin: null, max_bid: null };
   const spread = round2(med - find.current_bid);
-  return { ...base, spread, margin: round2(spread / med), max_bid: suggestedMaxBid(med, rule) };
+  // A lot from another auction house carries its own buyer cost (premium, tax).
+  const lotRule = typeof find.buyer_cost_rate === 'number' ? { ...rule, buyer_cost_rate: find.buyer_cost_rate } : rule;
+  return { ...base, spread, margin: round2(spread / med), max_bid: suggestedMaxBid(med, lotRule) };
 }
 
 /** Reads rule overrides from the root .env.local; falls back per field. */
@@ -180,7 +186,9 @@ export function bidRuleFromEnv(): BuywanderBidRule {
     const v = raw === null ? NaN : Number(raw);
     return Number.isFinite(v) && v >= 0 ? v : fallback;
   };
+  const share = Number(readProjectEnvVar('BUYWANDER_SALE_PRICE_SHARE') ?? NaN);
   return {
+    sale_price_share: Number.isFinite(share) && share > 0 && share <= 1 ? share : DEFAULT_BID_RULE.sale_price_share,
     ebay_fee_rate: num('BUYWANDER_EBAY_FEE_RATE', DEFAULT_BID_RULE.ebay_fee_rate),
     target_margin: num('BUYWANDER_TARGET_MARGIN', DEFAULT_BID_RULE.target_margin),
     buyer_cost_rate: num('BUYWANDER_BUYER_COST_RATE', DEFAULT_BID_RULE.buyer_cost_rate),

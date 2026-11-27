@@ -16,6 +16,8 @@ import { formatRelative } from '@/lib/utils';
 const BTN_SMALL = 'text-xs px-2 py-1 rounded bg-[#2F2F2F] text-[#D4D4D4] hover:bg-[#3A3A3A] disabled:opacity-60 disabled:cursor-default';
 
 /** Asks for a dollar amount; null for blank or cancel. */
+const ORDER_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 function promptPrice(label: string, current: number | null | undefined): number | null | undefined {
   const raw = window.prompt(label, current === null || current === undefined ? '' : String(current));
   if (raw === null) return undefined;
@@ -62,12 +64,23 @@ export default function DealsPage() {
     } catch {
       // ignore
     }
+    const orderRaw = window.prompt(
+      'BuyWander order id from Winning auctions or the order email (blank if you do not have it yet; the ad will not auto-post until one is on the record or you confirm here)',
+      '',
+    );
+    if (orderRaw === null) return;
+    const orderId = orderRaw.trim().toLowerCase();
+    if (orderId && !ORDER_ID_RE.test(orderId)) {
+      window.alert('That does not look like a BuyWander order id (8-4-4-4-12 hex, like the auction ids).');
+      return;
+    }
     const paid = promptPrice('Price paid (blank if unknown)', paidDefault);
     if (paid === undefined) return;
     const res = await fetch('/api/buywander/purchases', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ auction_id: find.auction_id, run_id: runId, paid_usd: paid }),
+      // confirmed: this click is the operator saying they won it.
+      body: JSON.stringify({ auction_id: find.auction_id, run_id: runId, paid_usd: paid, order_id: orderId || null, confirmed: true }),
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
@@ -354,6 +367,9 @@ function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: bool
         <a href={find.url} target="_blank" rel="noreferrer" className="text-white hover:underline">
           {find.title}
         </a>
+        {find.source === 'atx_ogden' && (
+          <span className="ml-1 text-[10px] uppercase tracking-wide text-sky-300" title="ATX Auctions Ogden on HiBid: pickup in Ogden, 15% buyer's premium plus sales tax (already in the max bid)">ATX</span>
+        )}
         {find.ebay.note && <div className="text-xs text-[#6B6B6B] mt-0.5">{find.ebay.note}</div>}
       </td>
       <td className="px-3 py-2 text-right font-mono">{fmtMoney(find.retail_value)}</td>
@@ -394,7 +410,7 @@ function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: bool
 function ruleTitle(run: BuywanderRun): string {
   const r = run.bid_rule;
   if (!r) return 'Rule not recorded for this run';
-  return `eBay fee ${fmtPct(r.ebay_fee_rate)}, target margin ${fmtPct(r.target_margin)}, pickup cost ${fmtPct(r.buyer_cost_rate)}, shipping x${r.shipping_multiplier} (default ${fmtMoney(r.default_shipping)} without dimensions)`;
+  return `sell at ${fmtPct(r.sale_price_share ?? 1)} of the eBay median, eBay fee ${fmtPct(r.ebay_fee_rate)}, target margin ${fmtPct(r.target_margin)}, pickup cost ${fmtPct(r.buyer_cost_rate)}, shipping x${r.shipping_multiplier} (default ${fmtMoney(r.default_shipping)} without dimensions)`;
 }
 
 function NotifyBadge({ run }: { run: BuywanderRun }) {

@@ -35,12 +35,24 @@ export interface BuywanderFind {
   /** BuyWander's size string, e.g. "L: 95.3 cm x W: 57.9 cm x H: 101.6 cm, Weight: 11.567 kg". */
   size_description?: string | null;
   ebay: BuywanderEbayComps;
+  /**
+   * Where the lot is sold. Absent means BuyWander; 'atx_ogden' is ATX Auctions
+   * Ogden on HiBid (workers/buywander/atx.py), whose ids start with "atx-".
+   */
+  source?: string;
+  /**
+   * Added to the hammer price at this lot's auction house when it differs
+   * from the run's bid rule (ATX: 15% buyer's premium plus sales tax, 0.2334).
+   * max_bid uses it in place of the rule's buyer_cost_rate.
+   */
+  buyer_cost_rate?: number;
   /** eBay median minus current bid; null without comps. Server-computed. */
   spread?: number | null;
   /** spread / median, 0..1; null without comps. Server-computed. */
   margin?: number | null;
   /**
-   * Suggested maximum bid: eBay median net of eBay fees, less the target
+   * Suggested maximum bid: the planned sale price (sale_price_share of the
+   * eBay median) net of eBay fees, less the target
    * margin, divided by the buyer-side cost rate (tax, premium). Shipping is
    * not subtracted (the lot may sell locally). Null without comps.
    * Server-computed from the run's bid_rule.
@@ -54,6 +66,12 @@ export interface BuywanderFind {
 
 /** The inputs behind max_bid, stored on the run so the page can explain it. */
 export interface BuywanderBidRule {
+  /**
+   * Planned asking price as a share of the eBay sold median, e.g. 0.75. The
+   * item ad builder lists at this share, so the bid is sized against it.
+   * Runs stored before 2026-11-19 have no value and mean 1 (the full median).
+   */
+  sale_price_share?: number;
   /** eBay final value fee as a fraction of the sale, e.g. 0.136. */
   ebay_fee_rate: number;
   /** Profit kept as a fraction of net resale, e.g. 0.4. */
@@ -66,7 +84,11 @@ export interface BuywanderBidRule {
   default_shipping: number;
 }
 
+/** Share of the eBay sold median that item ads ask (operator decision 2026-11-19). */
+export const DEFAULT_SALE_PRICE_SHARE = 0.75;
+
 export const DEFAULT_BID_RULE: BuywanderBidRule = {
+  sale_price_share: DEFAULT_SALE_PRICE_SHARE,
   ebay_fee_rate: 0.136,
   target_margin: 0.4,
   buyer_cost_rate: 0.0725,
@@ -169,4 +191,12 @@ export interface BuywanderPurchase {
   notes: string;
   /** Ad-builder task created for this lot, once there is one. */
   task_id: string | null;
+  /**
+   * BuyWander order id from Winning auctions or the order email. Proof the
+   * operator actually won the lot; the item poster refuses to post without
+   * it unless `confirmed` is set.
+   */
+  order_id?: string | null;
+  /** True when the operator recorded the win themselves (the Bought button). */
+  confirmed?: boolean;
 }

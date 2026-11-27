@@ -1,0 +1,98 @@
+"""Offline tests for atx.py: python3 -m unittest discover -s workers/buywander -p 'atx_test.py'"""
+import datetime
+import unittest
+
+import atx
+
+NOW = datetime.datetime(2026, 11, 27, 3, 0, 0, tzinfo=datetime.timezone.utc)
+RULE = {"sale_price_share": 0.75, "ebay_fee_rate": 0.136, "target_margin": 0.4, "buyer_cost_rate": 0.0725}
+
+
+def raw(lot_id, msrp, bid=0.0, lead="PetSafe Dog Door for Sliding Glass Door", **state):
+    desc = "Notes: ^ Inspected\nCondition: *NEW   NOT IN ORIGINAL PACKAGING\nBrand: PetSafe\nModel: ZPA00-18078\nASIN: B0DPHXT3Q4\n\nChoose The Right Size: text"
+    if msrp is not None:
+        desc = f"est.MSRP: ${msrp}\n" + desc
+    return {
+        "id": lot_id, "lotNumber": "2m", "lead": lead, "description": desc, "quantity": 1.0,
+        "auction": {"id": 1, "eventName": "Overstock", "bidCloseDateTime": "2026-11-29T00:00:00",
+                    "buyerPremium": "15% Buyer's Premium Added to each lot", "currencyAbbreviation": "USD"},
+        "lotState": {"bidCount": 2, "highBid": bid, "minBid": bid + 1, "isClosed": False, "status": "OPEN",
+                     "timeLeftSeconds": 3600.0, **state},
+    }
+
+
+class ParseTest(unittest.TestCase):
+    def test_msrp(self):
+        self.assertEqual(atx.parse_msrp("est.MSRP: $2,299\nNotes: x"), 2299.0)
+        self.assertEqual(atx.parse_msrp("est. MSRP: 212.50"), 212.5)
+        self.assertIsNone(atx.parse_msrp("Qty: 5 Stakes est. MSRP per Stake $11.50"))
+        self.assertIsNone(atx.parse_msrp("Condition: new"))
+
+    def test_fields(self):
+        lot = atx.to_lot(raw(7, 500, bid=26.0), NOW, 0.0725)
+        self.assertEqual(lot["id"], "atx-7")
+        self.assertEqual(lot["condition"], "New, not in original packaging")
+        self.assertEqual((lot["brand"], lot["model"], lot["asin"]), ("PetSafe", "ZPA00-18078", "B0DPHXT3Q4"))
+        self.assertEqual(lot["url"], "https://atxauctionsogden.hibid.com/lot/7/petsafe-dog-door-for-sliding-glass-door")
+        self.assertEqual(lot["ends"], "2026-11-27T04:00:00Z")
+        self.assertEqual(lot["bid"], 26.0)
+        self.assertEqual(lot["buyer_cost_rate"], 0.2334)
+
+    def test_not_a_product(self):
+        self.assertIsNone(atx.to_lot(raw(1, None), NOW, 0.0725))
+        self.assertIsNone(atx.to_lot(raw(1, 500, isClosed=True), NOW, 0.0725))
+
+    def test_select(self):
+        lots = [raw(1, 399), raw(2, 400), raw(3, 900), raw(4, 1200), raw(5, None)]
+        eligible, fresh = atx.select_lots(lots, ["atx-4"], NOW, 0.0725)
+        self.assertEqual([lot["id"] for lot in eligible], ["atx-2", "atx-3", "atx-4"])
+        self.assertEqual([lot["id"] for lot in fresh], ["atx-3", "atx-2"])
+
+
+class FinalizeTest(unittest.TestCase):
+    def setUp(self):
+        _, fresh = atx.select_lots([raw(3, 900, bid=80.0), raw(2, 400)], [], NOW, 0.0725)
+        self.atx = {"error": None, "eligible_count": 5, "new_count": 2,
+                    "scanned_ids": ["atx-2", "atx-3", "atx-9"], "lots": fresh}
+
+    def output(self, finds, skipped=()):
+        return {"scanned_at": "x", "location": "Salt Lake City", "scanned_ids": ["bw-1"],
+                "finds": list(finds), "skipped": list(skipped), "notes": ""}
+
+    def find(self, fid, median=650, **extra):
+        return {"auction_id": fid, "url": "wrong", "title": "wrong", "retail_value": 1, "current_bid": 999,
+                "ends_at": "wrong", "condition": "wrong", "category": "wrong",
+                "ebay": {"median_sold": median, "comp_count": 3 if median else 0, "match": "exact",
+                         "search_url": "https://www.ebay.com/sh/research", "note": "3 listings"}, **extra}
+
+    def test_atx_find_takes_fetched_facts(self):
+        out = atx.finalize_output(self.output([self.find("atx-3"), self.find("bw-1")]), self.atx, RULE)
+        a, b = out["finds"]
+        self.assertEqual((a["retail_value"], a["current_bid"], a["category"], a["source"]), (900.0, 80.0, "ATX Ogden", "atx_ogden"))
+        self.assertEqual(a["buyer_cost_rate"], 0.2334)
+        # 650 * 0.75 * 0.864 * 0.6 / 1.2334 = 204.9
+        self.assertIn("ATX max bid $204 after the 15% buyer's premium", a["ebay"]["note"])
+        self.assertTrue(a["ebay"]["note"].startswith("3 listings | "))
+        self.assertEqual(b["title"], "wrong")  # BuyWander finds are untouched
+        self.assertEqual(out["scanned_ids"], ["bw-1", "atx-2", "atx-3", "atx-9"])
+        self.assertEqual(out["location"], "ATX Ogden + Salt Lake City")
+        self.assertIn("1 new ones left for later runs", out["notes"])
+
+    def test_rerun_does_not_stack_the_note(self):
+        once = atx.finalize_output(self.output([self.find("atx-3")]), self.atx, RULE)
+        twice = atx.finalize_output(once, self.atx, RULE)
+        self.assertEqual(once["finds"][0]["ebay"]["note"], twice["finds"][0]["ebay"]["note"])
+
+    def test_unknown_atx_id_is_dropped_and_no_comps_has_no_bid(self):
+        out = atx.finalize_output(self.output([self.find("atx-777"), self.find("atx-2", median=None)]), self.atx, RULE)
+        self.assertEqual([f["auction_id"] for f in out["finds"]], ["atx-2"])
+        self.assertNotIn("max bid", out["finds"][0]["ebay"]["note"])
+
+    def test_fetch_error_is_reported(self):
+        out = atx.finalize_output(self.output([self.find("bw-1")]), {"error": "URLError: timed out", "lots": [], "scanned_ids": []}, RULE)
+        self.assertIn("could not be read (URLError: timed out)", out["notes"])
+        self.assertEqual(out["location"], "Salt Lake City")
+
+
+if __name__ == "__main__":
+    unittest.main()

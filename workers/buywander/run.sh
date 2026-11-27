@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# BuyWander nightly deal scan, invoked by cron at 5pm Mountain.
+# BuyWander and ATX Ogden nightly deal scan, invoked by cron at 5pm Mountain.
+#
+# Two sources, one cap: ATX Auctions Ogden (a HiBid portal, pickup in Ogden)
+# is read over plain HTTP by atx.py and gets the first BUYWANDER_ATX_MAX
+# pricing slots; BuyWander fills the rest of BUYWANDER_MAX_ITEMS.
 #
 # Runs `claude -p --chrome` with workers/buywander/prompt.md so Claude reads
-# BuyWander and eBay sold listings inside the operator's own Chrome (already
+# BuyWander and eBay Terapeak sold data inside the operator's own Chrome (already
 # logged in), then posts the resulting JSON to the dashboard, which stores it,
 # updates the seen list and emails the finds. See AGENTS.md ("BuyWander").
 #
@@ -23,7 +27,9 @@ PROJECT_ROOT="$(cd "$HERE/../.." && pwd)"
 DASHBOARD_URL="${DASHBOARD_URL:-http://localhost:3000}"
 RUN_HOUR="${BUYWANDER_RUN_HOUR:-17}"          # local hour in America/Denver
 MODEL="${BUYWANDER_MODEL:-sonnet}"
-MAX_ITEMS="${BUYWANDER_MAX_ITEMS:-40}"
+MAX_ITEMS="${BUYWANDER_MAX_ITEMS:-20}"         # lots priced per run, both sources
+ATX_MAX="${BUYWANDER_ATX_MAX:-10}"            # of those, ATX Ogden lots priced first (0 turns ATX off)
+if (( ATX_MAX > MAX_ITEMS )); then ATX_MAX="$MAX_ITEMS"; fi
 TIMEOUT_SECONDS="${BUYWANDER_TIMEOUT:-1500}"  # 25 minutes
 LOCKFILE="${LOCKFILE:-/tmp/command-center-buywander.lock}"
 RUNS_DIR="$HERE/runs"
@@ -71,6 +77,7 @@ run_dir="$RUNS_DIR/$stamp"
 mkdir -p "$run_dir"
 seen_file="$run_dir/seen.json"
 out_file="$run_dir/output.json"
+atx_file="$run_dir/atx.json"
 prompt_file="$run_dir/prompt.md"
 log_file="$run_dir/claude.log"
 
@@ -81,14 +88,24 @@ if ! curl -sS --fail --max-time 30 -H "Authorization: Bearer $AGENT_TOKEN" \
   echo '{"ids":[]}' > "$seen_file"
 fi
 
+if (( ATX_MAX > 0 )); then
+  log "reading ATX Ogden lots"
+  python3 "$HERE/atx.py" fetch "$seen_file" "$atx_file" || true
+fi
+if [[ ! -s "$atx_file" ]]; then
+  echo '{"source":"atx_ogden","error":"not read","eligible_count":0,"new_count":0,"scanned_ids":[],"lots":[]}' > "$atx_file"
+fi
+
 sed -e "s|{{OUTPUT_FILE}}|$out_file|g" \
     -e "s|{{SEEN_FILE}}|$seen_file|g" \
+    -e "s|{{ATX_FILE}}|$atx_file|g" \
+    -e "s|{{ATX_MAX}}|$ATX_MAX|g" \
     -e "s|{{MAX_ITEMS}}|$MAX_ITEMS|g" \
     "$HERE/prompt.md" > "$prompt_file"
 
 ALLOWED_TOOLS="Read,Write,mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__find"
 
-log "starting claude ($MODEL, max $MAX_ITEMS lots, timeout ${TIMEOUT_SECONDS}s)"
+log "starting claude ($MODEL, max $MAX_ITEMS lots of which $ATX_MAX ATX first, timeout ${TIMEOUT_SECONDS}s)"
 set +e
 ( cd "$run_dir" && timeout "$TIMEOUT_SECONDS" claude -p --chrome \
     --model "$MODEL" \
@@ -111,6 +128,14 @@ fi
 if ! python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$out_file" 2>/dev/null; then
   log "output is not valid JSON: $out_file"
   exit 1
+fi
+
+# ATX facts (price, bid, end time, url, buyer cost) come from the fetch, not
+# from what the model copied; this also writes the ATX max bid into the note.
+if (( ATX_MAX > 0 )); then
+  if ! python3 "$HERE/atx.py" finalize "$out_file" "$atx_file"; then
+    log "could not merge the ATX lots into the output; posting it as written"
+  fi
 fi
 
 if [[ $DRY -eq 1 ]]; then
