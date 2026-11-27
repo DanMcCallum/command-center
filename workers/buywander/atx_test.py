@@ -37,6 +37,11 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(lot["ends"], "2026-11-27T04:00:00Z")
         self.assertEqual(lot["bid"], 26.0)
         self.assertEqual(lot["buyer_cost_rate"], 0.2334)
+        self.assertEqual((lot["damage"], lot["missing_parts"], lot["functional"]), (None, None, None))
+        dented = raw(8, 1609)
+        dented["description"] += "\nDamaged?: Yes\nDamage Description: very dented\nMissing Parts?: No\nFunctional?: Unable to Test"
+        lot = atx.to_lot(dented, NOW, 0.0725)
+        self.assertEqual((lot["damage"], lot["missing_parts"], lot["functional"]), ("very dented", None, "Unable to Test"))
 
     def test_not_a_product(self):
         self.assertIsNone(atx.to_lot(raw(1, None), NOW, 0.0725))

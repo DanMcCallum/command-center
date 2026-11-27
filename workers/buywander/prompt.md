@@ -27,7 +27,8 @@ the browser: the file is the whole input. Its `lots` array holds the open ATX
 lots with an MSRP of $400 or more that earlier runs have not settled, highest
 MSRP first: `id` (starts with `atx-`), `title`, `retail`, `bid`, `ends`,
 `url`, `condition`, `brand`, `model`, `upc`, `asin`, `notes` (the auction
-house's inspection notes). If `lots` is empty or the file has an `error`,
+house's inspection notes), `damage`, `missing_parts` and `functional` (what
+the auction house found wrong with it; null when it reported nothing). If `lots` is empty or the file has an `error`,
 there is nothing to price from ATX and BuyWander gets the whole max.
 
 ## 1. Read the BuyWander lots
@@ -154,6 +155,35 @@ human" challenge, a "verify it's you" page or a sign-in page, do not retry,
 do not try to solve it and do not sign in: mark the lot and every remaining
 lot "ebay blocked" and say which page it was in `notes`.
 
+**Condition decides which sold prices count.** A price for a new, complete,
+working unit says nothing about a dented or incomplete one, so sort every
+lot into one of three states before searching:
+
+- *New and whole*: ATX `condition` starting "New" with `damage`,
+  `missing_parts` and `functional` all null (flawed outer packaging with "no
+  damage found" in `notes` still counts as whole); BuyWander `New` or
+  `AppearsNew`. Search with the URL above as it is.
+- *Used but whole and working*: ATX `condition` starting "Used" with those
+  three fields null; BuyWander `GentlyUsed` or `Used`. Add `&conditionId=3000`
+  to the URL (the Used filter; the page then shows a "Used" chip) so the
+  comps are used sales, and end the `note` with "used comps". The looser
+  second search keeps the same parameter.
+- *Damaged, incomplete or untested*: ATX lots where `damage` or
+  `missing_parts` is not null, `functional` is "Unable to Test" or anything
+  but working, or `condition` says shipping damage or missing parts;
+  BuyWander `EasyFix` or `HeavyUse`. Search once with `&conditionId=3000`
+  and keep ONLY sold rows whose own title states a comparable fault (for
+  example "dented", "scratch and dent", "damaged box and unit", "missing
+  remote", "untested", "as is", "for repair") on the same product. With two
+  or more such rows, price the lot from them, set `match` to `"loose"` and
+  start the `note` with the fault and "priced from N sold in similar
+  condition". With fewer than two, do not price it and do not run the looser
+  search: leave it out of `finds` and list it under `skipped` with the
+  reason "condition: <the fault in a few words>; no sold comps in that
+  state". Never price one of these from whole, working units.
+
+A search for a damaged lot counts toward the max like any other.
+
 **Second, looser search.** If the first search leaves you with no
 same-product comps, search once more with a broader query: keep the brand
 and the product type, drop the model number, size, colour and finish (for
@@ -204,10 +234,11 @@ An ATX find uses the same shape: `auction_id` is the lot's `id` exactly as in
 the file (with the `atx-` prefix), `url`, `title`, `retail_value` (`retail`),
 `current_bid` (`bid`), `ends_at` (`ends`) and `condition` are copied from the
 file, `category` is `"ATX Ogden"`, `bwsku` is `""` and `size_description` is
-null. When the lot's `condition` or `notes` say missing parts, shipping
-damage, customer return or untested, start the `note` with that (for example
-"missing remote; 5 listings, ...") because the comps are for complete working
-units. ATX finds go first in `finds`.
+null. ATX finds go first in `finds`.
+
+The dashboard drops any find that has no comps or whose current bid is
+already above the max bid it computes, so a short `finds` list is fine: never
+pad it, and never stretch a match to fill it.
 
 Copy `size_description` verbatim from the lot's `size` (it looks like "L: 95.3 cm x W: 57.9 cm x H: 101.6 cm, Weight: 11.567 kg"; the server turns it into a UPS shipping estimate). `finds` holds only the lots you priced (including ones with null median).
 Numbers are numbers, not strings. Then close the tab you created and reply

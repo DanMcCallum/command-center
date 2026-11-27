@@ -25,6 +25,7 @@ import {
   type BuywanderNotify,
   type BuywanderRun,
   type BuywanderSeen,
+  type BuywanderSkipped,
 } from './buywander-types';
 import { publishNtfy, type NtfyMessage } from './ntfy';
 import { estimateShipping } from './shipping';
@@ -217,11 +218,46 @@ export function sortFinds(finds: BuywanderFind[]): BuywanderFind[] {
 /** Skip reason the agent uses when a lot was left unpriced only by the per-run cap. */
 export const OVER_MAX_REASON = 'over max';
 
+/** Skip reason given to a lot the scan searched and found no sold comps for. */
+export const NO_COMPS_REASON = 'no eBay sold comps';
+
+/**
+ * Keeps only the finds worth showing: priced against at least one sold comp,
+ * with a current bid that has not already passed the max bid (operator
+ * decision 2026-11-27). The rest move to `skipped` with the reason, so they
+ * are settled and not searched again. The one exception is a lot eBay refused
+ * to answer for ("ebay blocked"): it is dropped without a trace so the next
+ * run retries it. Takes scored finds. Pure.
+ */
+export function screenFinds(
+  finds: BuywanderFind[],
+  skipped: BuywanderSkipped[] = [],
+): { finds: BuywanderFind[]; skipped: BuywanderSkipped[] } {
+  const kept: BuywanderFind[] = [];
+  const out = [...skipped];
+  const skip = (f: BuywanderFind, reason: string) =>
+    out.push({ auction_id: f.auction_id, url: f.url, title: f.title, retail_value: f.retail_value, reason });
+  for (const f of finds) {
+    const priced = typeof f.ebay.median_sold === 'number' && f.ebay.median_sold > 0 && f.ebay.comp_count > 0;
+    if (!priced) {
+      if (!/ebay blocked/i.test(f.ebay.note ?? '')) skip(f, NO_COMPS_REASON);
+      continue;
+    }
+    if (typeof f.max_bid === 'number' && f.current_bid > f.max_bid) {
+      skip(f, `bid ${fmtMoney(f.current_bid)} is already over the max bid ${fmtMoney(f.max_bid)} (eBay ${fmtMoney(f.ebay.median_sold)})`);
+      continue;
+    }
+    kept.push(f);
+  }
+  return { finds: kept, skipped: out };
+}
+
 /**
  * Which auction ids a run settles: the lots it priced with at least one eBay
- * comp and the lots it skipped for cause. Lots skipped as "over max" and
- * lots that found no comps at all stay unseen, so a later run tries them
- * again while they are live (auctions close within a few days). Pure.
+ * comp and the lots it skipped for cause. Lots skipped as "over max" stay
+ * unseen, so a later run tries them while they are live. Call it on a
+ * screened run: screenFinds has by then moved the no-comp and overbid lots
+ * into `skipped` and dropped the ones eBay blocked. Pure.
  */
 export function idsToRemember(output: BuywanderAgentOutput): string[] {
   const ids = new Set<string>();
@@ -244,14 +280,15 @@ export async function recordRun(output: BuywanderAgentOutput, rule: BuywanderBid
     const seen = pruneSeen(await getSeen());
     const now = nowIso();
     const newCount = output.scanned_ids.filter(id => !(id in seen)).length;
-    for (const id of idsToRemember(output)) {
+    const screened = screenFinds(sortFinds(output.finds.map(f => scoreFind(f, rule))), output.skipped ?? []);
+    for (const id of idsToRemember({ ...output, ...screened })) {
       if (!(id in seen)) seen[id] = now;
     }
     const run: BuywanderRun = {
       ...output,
-      finds: sortFinds(output.finds.map(f => scoreFind(f, rule))),
+      finds: screened.finds,
       bid_rule: rule,
-      skipped: output.skipped ?? [],
+      skipped: screened.skipped,
       id: `bw-${now.replace(/[-:.TZ]/g, '').slice(0, 14)}-${Math.random().toString(36).slice(2, 6)}`,
       received_at: now,
       new_count: newCount,

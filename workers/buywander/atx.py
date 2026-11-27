@@ -76,6 +76,11 @@ def parse_field(description, label):
     return m.group(1).strip() if m else None
 
 
+def yes_only(value):
+    """'Yes'/'Unknown' answers are worth passing on; 'No' and blanks are not."""
+    return value if value and value.strip().lower() not in ("no", "n/a", "none") else None
+
+
 def clean_condition(raw):
     """'*NEW   CANCELED DELIVERY' -> 'New, canceled delivery'."""
     if not raw:
@@ -144,6 +149,10 @@ def to_lot(raw, now, tax_rate):
         "upc": parse_field(description, "UPC"),
         "asin": parse_field(description, "ASIN"),
         "notes": parse_field(description, "Notes"),
+        # What the auction house found wrong with it; None when it reported nothing.
+        "damage": parse_field(description, "Damage Description") or yes_only(parse_field(description, "Damaged?")),
+        "missing_parts": parse_field(description, "Missing Parts Description") or yes_only(parse_field(description, "Missing Parts?")),
+        "functional": parse_field(description, "Functional?"),
         "quantity": raw.get("quantity") or 1,
         "auction": auction.get("eventName") or "",
         "buyer_cost_rate": round((1 + premium) * (1 + tax_rate) - 1, 4),

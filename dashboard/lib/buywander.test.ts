@@ -8,6 +8,7 @@ import {
   pruneSeen,
   DEFAULT_BID_RULE,
   scoreFind,
+  screenFinds,
   sortFinds,
   suggestedMaxBid,
   validateAgentOutput,
@@ -157,4 +158,23 @@ test('scoreFind uses a lot’s own buyer cost for the max bid (ATX premium plus 
   assert.equal(scoreFind(find({ buyer_cost_rate: 0.5 })).spread, 650 - 51 * 1.5);
   const med = find({}).ebay.median_sold as number;
   assert.equal(atx.max_bid, suggestedMaxBid(med, { ...DEFAULT_BID_RULE, buyer_cost_rate: 0.2334 }));
+});
+
+test('screenFinds keeps priced lots still under the max bid and settles the rest', () => {
+  const ebay = find().ebay;
+  const scored = [
+    find({ auction_id: 'good' }),                                   // bid 51, max 204
+    find({ auction_id: 'overbid', current_bid: 205 }),
+    find({ auction_id: 'at-max', current_bid: 204 }),
+    find({ auction_id: 'nocomp', ebay: { ...ebay, median_sold: null, comp_count: 0, note: 'no sold results' } }),
+    find({ auction_id: 'blocked', ebay: { ...ebay, median_sold: null, comp_count: 0, note: 'ebay blocked' } }),
+  ].map(f => scoreFind(f));
+  const out = screenFinds(scored, [{ auction_id: 'pallet', url: 'u', title: 't', retail_value: 500, reason: 'variety pack' }]);
+  assert.deepEqual(out.finds.map(f => f.auction_id), ['good', 'at-max']);
+  assert.deepEqual(out.skipped.map(s => s.auction_id), ['pallet', 'overbid', 'nocomp']);
+  assert.match(out.skipped[1].reason, /^bid \$205 is already over the max bid \$204/);
+  assert.equal(out.skipped[2].reason, 'no eBay sold comps');
+  // the blocked lot is neither shown nor settled, so the next run retries it
+  const remembered = idsToRemember({ ...output(), ...out });
+  assert.deepEqual(remembered.sort(), ['at-max', 'good', 'nocomp', 'overbid', 'pallet']);
 });
