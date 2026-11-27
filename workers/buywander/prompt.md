@@ -15,6 +15,12 @@ Inputs for this run:
 - Max lots to price against eBay this run, both sources together: {{MAX_ITEMS}}
 - ATX lots for this run (JSON, already fetched for you): `{{ATX_FILE}}`
 - Max ATX lots to price, before any BuyWander lot, per auction house: {{ATX_CAPS}} ({{ATX_MAX}} in all)
+- Max BuyWander lots to price: {{BW_MAX}}
+
+This session is one batch of a larger scan, so it may cover only one source.
+When the BuyWander max is 0, skip step 1 completely (do not open
+buywander.com), price no BuyWander lot, and write `scanned_ids` as `[]` and
+`location` as `""`. When the ATX file has no lots, price only BuyWander.
 
 There are two sources. ATX lots (two auction houses, Ogden and Salt Lake
 City, in one file) are priced first, up to their max; BuyWander lots then fill whatever is left of the overall max. Both use
@@ -79,9 +85,8 @@ next house. A house's unused slots do not pass to the other house. ATX lots
 you did not reach are left out of the output entirely (not in `finds`, not in
 `skipped`), so a later run picks them up.
 
-**Then BuyWander.** The BuyWander budget is {{MAX_ITEMS}} minus the number of
-ATX lots you are pricing. Price the remaining BuyWander lots, newest first,
-up to that budget. If there are more new BuyWander lots than the budget, list
+**Then BuyWander.** The BuyWander budget is {{BW_MAX}}. Price the new
+BuyWander lots, newest first, up to that budget. If there are more new BuyWander lots than the budget, list
 the remainder under `skipped` with reason `over max`.
 
 Do the ATX searches before the BuyWander ones in step 3.
@@ -101,6 +106,9 @@ import name with no eBay presence is better dropped for the product type and
 model alone). In the same tab navigate to
 
 `https://www.ebay.com/sh/research?marketplace=EBAY-US&keywords=<query, words joined with +, URL-encoded>&dayRange=90&tabName=SOLD`
+
+Keep the keywords to the 3 to 5 words that identify the product: long queries
+with brand, model and size together return nothing.
 
 Wait 5 seconds (the table fills in after the page loads), then read the page
 with the page-text tool. Do not read it with page JavaScript: the browser
@@ -195,9 +203,13 @@ same-product comps, search once more with a broader query: keep the brand
 and the product type, drop the model number, size, colour and finish (for
 example "Kingston Brass pressure balanced shower faucet" instead of
 "Kingston KB8340BXSO", or "Caracole nightstand" instead of "Caracole
-Lyon Nightstand"). Keep sold listings that are the same kind of product from
-the same brand at a comparable tier, still dropping parts, accessories and
-bundles. Record these with `match` set to `"loose"`, `search_url` set to
+Lyon Nightstand"). Keep only sold listings of the same kind of product from
+the SAME brand at a comparable tier; a different brand's product is never a
+comp. When the brand itself has no sold listings on eBay (an unknown import
+name such as a marketplace-only mattress or appliance brand), there are no
+comps: do not fall back to generic or other-brand listings. Parts,
+accessories and bundles are still dropped. Record same-brand comps found this
+way with `match` set to `"loose"`, `search_url` set to
 the second URL, and a `note` that says what you widened to. Only if the
 second search also finds nothing, set `median_sold` to null, `comp_count`
 0, `match` to `"none"`, and `search_url` to the first URL.

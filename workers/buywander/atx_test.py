@@ -127,5 +127,32 @@ class FinalizeTest(unittest.TestCase):
         self.assertEqual(out["location"], "ATX Salt Lake + Salt Lake City")
 
 
+
+class BatchTest(unittest.TestCase):
+    def lots(self, src, n, start):
+        return [atx.to_lot(raw(start + i, 500 + i), NOW, src) for i in range(n)]
+
+    def test_split_cuts_each_house_into_batches_and_ends_with_buywander(self):
+        data = {"sources": [{"source": "atx_ogden", "label": "ATX Ogden", "max": 20, "error": None},
+                            {"source": "atx_slc", "label": "ATX Salt Lake", "max": 10, "error": None}],
+                "lots": self.lots(OGDEN, 25, 100) + self.lots(SLC, 15, 200)}
+        batches = atx.split_batches(data, 10, 10)
+        self.assertEqual([(b["sources"][0]["label"] if b["sources"] else "BuyWander",
+                           b["sources"][0]["max"] if b["sources"] else b["bw_max"], len(b["lots"])) for b in batches],
+                         [("ATX Ogden", 10, 13), ("ATX Ogden", 10, 12), ("ATX Salt Lake", 10, 15), ("BuyWander", 10, 0)])
+        ids = [lot["id"] for b in batches for lot in b["lots"]]
+        self.assertEqual(ids, [lot["id"] for lot in data["lots"]])  # nothing lost, order kept
+        self.assertEqual(atx.split_batches({"sources": [], "lots": []}, 10, 0), [])
+
+    def test_merge_joins_batches(self):
+        a = {"scanned_at": "t1", "location": "", "scanned_ids": [], "finds": [{"auction_id": "atx-1"}], "skipped": [], "notes": "one"}
+        b = {"scanned_at": "t2", "location": "Salt Lake City", "scanned_ids": ["x", "y"], "finds": [{"auction_id": "x"}],
+             "skipped": [{"auction_id": "y"}], "notes": ""}
+        m = atx.merge_outputs([a, b])
+        self.assertEqual((m["scanned_at"], m["location"], m["scanned_ids"], m["notes"]), ("t1", "Salt Lake City", ["x", "y"], "one"))
+        self.assertEqual([f["auction_id"] for f in m["finds"]], ["atx-1", "x"])
+        self.assertEqual(len(m["skipped"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

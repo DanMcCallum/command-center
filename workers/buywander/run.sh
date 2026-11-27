@@ -29,7 +29,8 @@ DASHBOARD_URL="${DASHBOARD_URL:-http://localhost:3000}"
 RUN_HOUR="${BUYWANDER_RUN_HOUR:-17}"          # local hour in America/Denver
 MODEL="${BUYWANDER_MODEL:-sonnet}"
 MAX_ITEMS="${BUYWANDER_MAX_ITEMS:-40}"         # lots priced per run, all sources (30 ATX + 10 BuyWander)
-TIMEOUT_SECONDS="${BUYWANDER_TIMEOUT:-2700}"  # 45 minutes
+BATCH_SIZE="${BUYWANDER_BATCH_SIZE:-10}"       # lots per Claude session
+BATCH_TIMEOUT="${BUYWANDER_TIMEOUT:-900}"     # seconds per session
 LOCKFILE="${LOCKFILE:-/tmp/command-center-buywander.lock}"
 RUNS_DIR="$HERE/runs"
 KEEP_RUNS=14
@@ -95,32 +96,57 @@ fi
 # ATX slots this run: the sum of the houses' caps, never more than the overall max.
 ATX_MAX="$(python3 -c 'import json,sys; print(int(json.load(open(sys.argv[1])).get("max_total") or 0))' "$atx_file" 2>/dev/null || echo 0)"
 if (( ATX_MAX > MAX_ITEMS )); then ATX_MAX="$MAX_ITEMS"; fi
-ATX_CAPS="$(python3 -c 'import json,sys; print(", ".join("%s %d" % (s["label"], s["max"]) for s in json.load(open(sys.argv[1])).get("sources", []) if not s.get("error") and s.get("max", 0) > 0) or "none")' "$atx_file" 2>/dev/null || echo none)"
-
-sed -e "s|{{OUTPUT_FILE}}|$out_file|g" \
-    -e "s|{{SEEN_FILE}}|$seen_file|g" \
-    -e "s|{{ATX_FILE}}|$atx_file|g" \
-    -e "s|{{ATX_MAX}}|$ATX_MAX|g" \
-    -e "s|{{ATX_CAPS}}|$ATX_CAPS|g" \
-    -e "s|{{MAX_ITEMS}}|$MAX_ITEMS|g" \
-    "$HERE/prompt.md" > "$prompt_file"
+BW_MAX=$(( MAX_ITEMS - ATX_MAX ))
 
 ALLOWED_TOOLS="Read,Write,mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__find"
 
-log "starting claude ($MODEL, max $MAX_ITEMS lots, ATX first: $ATX_CAPS; timeout ${TIMEOUT_SECONDS}s)"
-set +e
-( cd "$run_dir" && timeout "$TIMEOUT_SECONDS" claude -p --chrome \
-    --model "$MODEL" \
-    --allowedTools "$ALLOWED_TOOLS" \
-    --output-format json \
-    "$(cat "$prompt_file")" > "$run_dir/claude.json" 2> "$log_file" )
-status=$?
-set -e
-if [[ $status -ne 0 ]]; then
-  log "claude exited $status; see $log_file"
-fi
-if [[ -s "$run_dir/claude.json" ]]; then
-  python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("claude:", d.get("subtype"), "turns", d.get("num_turns"), "cost $%.2f" % (d.get("total_cost_usd") or 0)); r=d.get("result") or ""; print("reply:", r.strip().splitlines()[-1] if r.strip() else "")' "$run_dir/claude.json" 2>/dev/null || true
+# One Claude session per batch of at most BATCH_SIZE lots: Terapeak pages are
+# large, and a single session for 40 lots ran out of room after 11.
+mapfile -t batches < <(python3 "$HERE/atx.py" split "$atx_file" "$run_dir" "$BATCH_SIZE" "$BW_MAX")
+log "pricing up to $MAX_ITEMS lots ($ATX_MAX ATX, $BW_MAX BuyWander) in ${#batches[@]} batches of up to $BATCH_SIZE ($MODEL, ${BATCH_TIMEOUT}s each)"
+batch_outputs=()
+for batch_file in "${batches[@]}"; do
+  n="$(basename "$batch_file" .json)"; n="${n#batch-}"
+  batch_out="$run_dir/output-$n.json"
+  read -r b_atx b_bw b_caps < <(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); a=sum(s["max"] for s in b["sources"]); print(a, b["bw_max"], (",_".join("%s_%d" % (s["label"], s["max"]) for s in b["sources"]) or "none").replace(" ", "_"))' "$batch_file")
+  b_caps="${b_caps//_/ }"
+  sed -e "s|{{OUTPUT_FILE}}|$batch_out|g" \
+      -e "s|{{SEEN_FILE}}|$seen_file|g" \
+      -e "s|{{ATX_FILE}}|$batch_file|g" \
+      -e "s|{{ATX_MAX}}|$b_atx|g" \
+      -e "s|{{ATX_CAPS}}|$b_caps|g" \
+      -e "s|{{BW_MAX}}|$b_bw|g" \
+      -e "s|{{MAX_ITEMS}}|$(( b_atx + b_bw ))|g" \
+      "$HERE/prompt.md" > "$run_dir/prompt-$n.md"
+  log "batch $n: ATX $b_caps, BuyWander $b_bw"
+  set +e
+  ( cd "$run_dir" && timeout "$BATCH_TIMEOUT" claude -p --chrome \
+      --model "$MODEL" \
+      --allowedTools "$ALLOWED_TOOLS" \
+      --output-format json \
+      "$(cat "$run_dir/prompt-$n.md")" > "$run_dir/claude-$n.json" 2>> "$log_file" )
+  status=$?
+  set -e
+  if [[ $status -ne 0 ]]; then
+    log "batch $n: claude exited $status; see $log_file"
+  fi
+  if [[ -s "$run_dir/claude-$n.json" ]]; then
+    python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("claude:", d.get("subtype"), "turns", d.get("num_turns"), "cost $%.2f" % (d.get("total_cost_usd") or 0)); r=d.get("result") or ""; print("reply:", r.strip().splitlines()[-1] if r.strip() else "")' "$run_dir/claude-$n.json" 2>/dev/null || true
+  fi
+  if [[ -s "$batch_out" ]] && python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$batch_out" 2>/dev/null; then
+    batch_outputs+=("$batch_out")
+    # eBay refusing searches will refuse the next batch too; stop and let a later run retry.
+    if grep -qi 'ebay blocked' "$batch_out"; then
+      log "batch $n reports eBay blocked; skipping the remaining batches"
+      break
+    fi
+  else
+    log "batch $n wrote no usable output"
+  fi
+done
+
+if (( ${#batch_outputs[@]} > 0 )); then
+  python3 "$HERE/atx.py" merge "$out_file" "${batch_outputs[@]}"
 fi
 
 if [[ ! -s "$out_file" ]]; then

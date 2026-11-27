@@ -12,6 +12,15 @@ in Chrome. Each house has its own number of pricing slots per run.
       at or above the retail floor, and write the new ones (not in the seen
       list), highest MSRP first, for the Claude run to price against Terapeak.
 
+  atx.py split <atx.json> <dir> <batch size> <buywander budget>
+      Cut the run into batches of at most <batch size> lots, one Claude
+      session each (one long session ran out of room on 2026-11-27 after 11
+      lots): batch-NN.json files, ATX houses first, BuyWander last. Prints
+      the file names.
+
+  atx.py merge <output.json> <batch output>...
+      Join the batch outputs into one scan output.
+
   atx.py finalize <output.json> <atx.json>
       After the Claude run: overwrite the facts of each ATX find with the
       values fetched here (the model only supplies the eBay comps), add the
@@ -200,6 +209,50 @@ def atx_max_bid(median, rule, buyer_cost_rate):
     ATX buyer cost (premium and sales tax) in place of BuyWander's."""
     net = median * rule["sale_price_share"] * (1 - rule["ebay_fee_rate"])
     return max(0, math.floor(net * (1 - rule["target_margin"]) / (1 + buyer_cost_rate)))
+
+
+def split_batches(atx, batch_size, bw_budget):
+    """The run as a list of batches, each one Claude session's worth of work:
+    {"sources": [one house with its share of the cap], "lots": [...],
+    "bw_max": 0}, then a last one for BuyWander alone. A house's spare
+    candidates are shared out so every batch has a couple. Pure."""
+    batches = []
+    for info in atx.get("sources", []):
+        cap = info.get("max", 0)
+        lots = [lot for lot in atx.get("lots", []) if lot["source"] == info["source"]]
+        if info.get("error") or cap <= 0 or not lots:
+            continue
+        parts = -(-cap // batch_size)
+        per = -(-len(lots) // parts)
+        for i in range(parts):
+            chunk = lots[i * per:(i + 1) * per]
+            share = min(batch_size, cap - i * batch_size)
+            if chunk and share > 0:
+                batches.append({"sources": [{"source": info["source"], "label": info["label"], "max": share}],
+                                "lots": chunk, "bw_max": 0})
+    if bw_budget > 0:
+        batches.append({"sources": [], "lots": [], "bw_max": bw_budget})
+    return batches
+
+
+def merge_outputs(outputs):
+    """One scan output from the batch outputs, in batch order. Pure."""
+    merged = {"scanned_at": "", "location": "", "scanned_ids": [], "finds": [], "skipped": [], "notes": ""}
+    notes, seen_ids = [], set()
+    for out in outputs:
+        merged["scanned_at"] = merged["scanned_at"] or str(out.get("scanned_at") or "")
+        merged["location"] = merged["location"] or str(out.get("location") or "")
+        for sid in out.get("scanned_ids") or []:
+            if sid not in seen_ids:
+                seen_ids.add(sid)
+                merged["scanned_ids"].append(sid)
+        merged["finds"].extend(out.get("finds") or [])
+        merged["skipped"].extend(out.get("skipped") or [])
+        if str(out.get("notes") or "").strip():
+            notes.append(str(out["notes"]).strip())
+    merged["scanned_at"] = merged["scanned_at"] or iso_utc(datetime.datetime.now(datetime.timezone.utc))
+    merged["notes"] = "\n".join(notes)
+    return merged
 
 
 def finalize_output(output, atx, rule):
@@ -442,8 +495,36 @@ def cmd_finalize(output_path, atx_path):
     print(f"atx: {n} ATX finds in the output")
 
 
+def cmd_split(atx_path, out_dir, batch_size, bw_budget):
+    with open(atx_path, encoding="utf8") as fh:
+        atx = json.load(fh)
+    for i, batch in enumerate(split_batches(atx, batch_size, bw_budget), 1):
+        path = os.path.join(out_dir, f"batch-{i:02d}.json")
+        with open(path, "w", encoding="utf8") as fh:
+            json.dump(batch, fh, indent=2)
+            fh.write("\n")
+        print(path)
+
+
+def cmd_merge(output_path, paths):
+    outputs = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf8") as fh:
+                outputs.append(json.load(fh))
+        except (OSError, ValueError):
+            print(f"atx: skipping unreadable batch output {path}", file=sys.stderr)
+    with open(output_path, "w", encoding="utf8") as fh:
+        json.dump(merge_outputs(outputs), fh, indent=2)
+        fh.write("\n")
+
+
 def main(argv):
-    if len(argv) == 4 and argv[1] == "fetch":
+    if len(argv) == 6 and argv[1] == "split":
+        cmd_split(argv[2], argv[3], int(argv[4]), int(argv[5]))
+    elif len(argv) >= 3 and argv[1] == "merge":
+        cmd_merge(argv[2], argv[3:])
+    elif len(argv) == 4 and argv[1] == "fetch":
         cmd_fetch(argv[2], argv[3])
     elif len(argv) == 4 and argv[1] == "finalize":
         cmd_finalize(argv[2], argv[3])
