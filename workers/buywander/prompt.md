@@ -1,4 +1,4 @@
-# BuyWander and ATX nightly deal scan
+# Nightly deal scan: price one batch of auction lots
 
 You are running unattended from cron inside the operator's own Chrome (the
 claude-in-chrome tools). Do exactly this job, write the output file, close
@@ -8,87 +8,34 @@ anywhere; if a page asks you to log in, record that in `notes` and stop.
 
 Inputs for this run:
 
+- Lots to deal with (JSON, already fetched for you): `{{BATCH_FILE}}`
 - Output file (write this exactly): `{{OUTPUT_FILE}}`
-- Already-seen auction ids (JSON `{"ids": [...]}`): `{{SEEN_FILE}}`
-- Store location: Salt Lake City, id `08dde114-da37-1ddb-6c02-e090d6310000`
-- Retail floor: $400
-- Max lots to price against eBay this run, both sources together: {{MAX_ITEMS}}
-- ATX lots for this run (JSON, already fetched for you): `{{ATX_FILE}}`
-- Max ATX lots to price, before any BuyWander lot, per auction house: {{ATX_CAPS}} ({{ATX_MAX}} in all)
-- Max BuyWander lots to price: {{BW_MAX}}
 
-This session is one batch of a larger scan, so it may cover only one source.
-When the BuyWander max is 0, skip step 1 completely (do not open
-buywander.com), price no BuyWander lot, and write `scanned_ids` as `[]` and
-`location` as `""`. When the ATX file has no lots, price only BuyWander.
+This session is one batch of a larger scan. The script that started you has
+already read the auction sites, so do not open buywander.com or hibid.com:
+the batch file is the whole input, and the only site you load is eBay.
 
-There are two sources. ATX lots (two auction houses, Ogden and Salt Lake
-City, in one file) are priced first, up to their max; BuyWander lots then fill whatever is left of the overall max. Both use
-the same skip rules (step 2) and the same Terapeak pricing (step 3).
+## 1. Read the lots
 
-## 0. Read the ATX lots
+Read `{{BATCH_FILE}}` with the Read tool. Its `lots` array holds {{LOT_COUNT}}
+lots from {{LOT_SOURCES}}. Each has `id`, `label` (the auction house),
+`title`, `retail`, `bid`, `ends`, `condition`, and where the house gives
+them `brand`, `model`, `upc`, `asin`, `type`, `category`, `size`, `notes`
+(the house's inspection notes), `damage`, `missing_parts` and `functional`
+(what the house found wrong with it; null when it reported nothing).
 
-Read `{{ATX_FILE}}` with the Read tool. Do not open the ATX or HiBid site in
-the browser: the file is the whole input. Its `lots` array holds the open ATX
-lots with an MSRP of $400 or more that earlier runs have not settled, highest
-MSRP first, one auction house after the other (the `label` field says which):
-`id` (starts with `atx-`), `title`, `retail`, `bid`, `ends`,
-`url`, `label` (which house), `condition`, `brand`, `model`, `upc`, `asin`, `notes` (the auction
-house's inspection notes), `damage`, `missing_parts` and `functional` (what
-the auction house found wrong with it; null when it reported nothing). If `lots` is empty or the file has an `error`,
-there is nothing to price from ATX and BuyWander gets the whole max.
+Walk the lots in file order and give every one exactly one outcome: priced
+(in `finds`) or skipped (in `skipped`, with a short `reason`). Only if you
+truly run out of room, leave the lots you did not reach out of the output
+entirely, so a later run picks them up.
 
-## 1. Read the BuyWander lots
+## 2. Lots to skip without searching
 
-Create a new tab and navigate it to `https://buywander.com/auctions`. Confirm
-the page shows the account menu (initials "DM" in the top right) and not a
-login form. Then run this JavaScript in the tab (one call) and keep its result:
-
-```js
-const body = {pageNumber:1, pageSize:200, storeLocationIds:['08dde114-da37-1ddb-6c02-e090d6310000'], minRetailPrice:400, sortBy:'NewArrivals'};
-const r = await fetch('https://bwapi.buywander.com/api/site/v1/Auctions/search', {method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
-const j = await r.json();
-({status: r.status, total: j.totalCount, lots: j.items.filter(x => x.auction).map(x => ({
-  id: x.auction.id, title: x.auction.item?.title, retail: x.auction.item?.price,
-  bid: x.auction.winningBid?.amount ?? 0, ends: x.auction.endDate,
-  condition: x.auction.item?.condition, category: x.auction.item?.categoryName,
-  type: x.auction.item?.type, bwsku: x.auction.item?.bwsku, size: x.auction.item?.sizeDescription ?? null,
-  brand: x.auction.item?.brand ?? null, model: x.auction.item?.model ?? null
-}))})
-```
-
-If `status` is not 200 or `lots` is empty while `total` is above zero, retry
-once after 5 seconds, then record the problem in `notes` and still write the
-output file with what you have.
-
-Every lot's public page is `https://buywander.com/auctions?auctionId=<id>`.
-
-## 2. Decide what to price
-
-Read the seen file. A BuyWander lot is NEW when its id is not in `ids`; every
-lot in the ATX file is already new. Put every BuyWander lot id from step 1
-(new or not) into `scanned_ids`; the ATX ids are added for you afterwards.
-
-From the NEW lots of either source, skip and list under `skipped` (with a
-short `reason`):
-
-- `type` is `VarietyPack` or the title says variety pack, pallet, lot of
+- `type` is `VarietyPack`, or the title says variety pack, pallet, lot of
   returns, mixed, or "no returns": these have no single eBay comp.
 - `condition` is `MixedCondition` with a generic title.
 - Titles with no identifiable product (brand and model, or a specific named
   product) that could be searched on eBay.
-
-**ATX first.** The file holds exactly the ATX lots this session is to deal
-with ({{ATX_CAPS}}). Walk them in file order and give every one an outcome:
-priced in `finds`, or in `skipped` with a reason. Only if you truly run out
-of room, leave the lots you did not reach out of the output entirely (not in
-`finds`, not in `skipped`), so a later run picks them up.
-
-**Then BuyWander.** The BuyWander budget is {{BW_MAX}}. Price the new
-BuyWander lots, newest first, up to that budget. If there are more new BuyWander lots than the budget, list
-the remainder under `skipped` with reason `over max`.
-
-Do the ATX searches before the BuyWander ones in step 3.
 
 ## 3. eBay sold comps from Terapeak, one lot at a time
 
@@ -100,9 +47,7 @@ browser.
 For each lot to price, build a search query from the brand, model and the
 distinctive words of the title (drop sizes, colours, marketing filler). An
 ATX lot gives `brand` and `model` outright; use them with the product type
-from the title (its titles are cut short, and a `brand` that is an unknown
-import name with no eBay presence is better dropped for the product type and
-model alone). In the same tab navigate to
+from the title (its titles are cut short). In the same tab navigate to
 
 `https://www.ebay.com/sh/research?marketplace=EBAY-US&keywords=<query, words joined with +, URL-encoded>&dayRange=90&tabName=SOLD`
 
@@ -191,11 +136,9 @@ lot into one of three states before searching:
   or more such rows, price the lot from them, set `match` to `"loose"` and
   start the `note` with the fault and "priced from N sold in similar
   condition". With fewer than two, do not price it and do not run the looser
-  search: leave it out of `finds` and list it under `skipped` with the
+  search: list it under `skipped` (not in `finds`) with the
   reason "condition: <the fault in a few words>; no sold comps in that
   state". Never price one of these from whole, working units.
-
-A search for a damaged lot counts toward the max like any other.
 
 **Second, looser search.** If the first search leaves you with no
 same-product comps, search once more with a broader query: keep the brand
@@ -222,50 +165,36 @@ no commentary in the file):
 
 ```json
 {
-  "scanned_at": "<ISO 8601 UTC now>",
-  "location": "Salt Lake City",
-  "scanned_ids": ["<every lot id from step 1>"],
   "finds": [
     {
-      "auction_id": "<id>",
-      "url": "https://buywander.com/auctions?auctionId=<id>",
-      "title": "<title>",
-      "retail_value": 899.99,
-      "current_bid": 51,
-      "ends_at": "<endDate as given>",
-      "condition": "<condition as given>",
-      "category": "<categoryName as given, trimmed>",
-      "bwsku": "<bwsku>",
-      "size_description": "<size exactly as given, or null>",
+      "auction_id": "<the lot's id exactly as in the file>",
       "bulky": false,
       "ebay": { "median_sold": 725, "comp_count": 6, "units_sold": 14, "last_sold": "2026-11-20", "match": "exact", "search_url": "<url>", "note": "<one line>" }
     }
   ],
   "skipped": [
-    { "auction_id": "<id>", "url": "<url>", "title": "<title>", "retail_value": 400, "reason": "<short>" }
+    { "auction_id": "<id>", "reason": "<short>" }
   ],
   "notes": "<empty string, or anything the operator must know>"
 }
 ```
 
-An ATX find uses the same shape: `auction_id` is the lot's `id` exactly as in
-the file (with the `atx-` prefix), `url`, `title`, `retail_value` (`retail`),
-`current_bid` (`bid`), `ends_at` (`ends`) and `condition` are copied from the
-file, `category` is the lot's `label`, `bwsku` is `""` and `size_description` is
-null. ATX finds go first in `finds`.
+Only the id, `bulky` and the `ebay` block come from you: the script fills in
+the title, prices, bid, end time and link from its own copy of the lot.
+`finds` holds every lot you searched, including the ones that found nothing
+(`median_sold` null, `comp_count` 0, `units_sold` 0, `last_sold` null,
+`match` "none"). Numbers are numbers, not strings.
 
 Set `bulky` to true when the item plainly cannot ship as an ordinary parcel
 (a treadmill, sofa, mattress, large appliance, bathtub, a TV of 65 inches or
-more, anything a person cannot carry alone) and false otherwise; with no
-comps, leave `units_sold` 0 and `last_sold` null. The dashboard grades how
-easily each lot will sell from `units_sold` and `bulky`, so count the units
-carefully and only over the rows you kept.
+more, anything a person cannot carry alone) and false otherwise. The
+dashboard grades how easily each lot will sell from `units_sold` and `bulky`,
+so count the units carefully and only over the rows you kept.
 
-The dashboard drops any find that has no comps or whose current bid is
-already above the max bid it computes, so a short `finds` list is fine: never
-pad it, and never stretch a match to fill it.
+The dashboard drops any find that has no comps, whose current bid is already
+above the max bid it computes, or that would net under its profit floor, and
+the script then sends more lots in another session. So never stretch a match
+to make a lot pass: an honest "no comps" is the right answer.
 
-Copy `size_description` verbatim from the lot's `size` (it looks like "L: 95.3 cm x W: 57.9 cm x H: 101.6 cm, Weight: 11.567 kg"; the server turns it into a UPS shipping estimate). `finds` holds only the lots you priced (including ones with null median).
-Numbers are numbers, not strings. Then close the tab you created and reply
-with one line: how many lots were scanned, new, priced and skipped, with the
-priced count split into ATX and BuyWander.
+Then close the tab you created and reply with one line: how many lots were
+priced with comps, priced without, and skipped.

@@ -1,30 +1,34 @@
 #!/usr/bin/env python3
-"""ATX Auctions (HiBid) side of the nightly deal scan.
+"""Lot side of the nightly deal scan: reads the auction sites, hands the lots
+to the Claude sessions in batches, and turns their answers into the scan output.
 
-ATX sells liquidation lots on HiBid, local pickup only, from two houses:
-ATX Auctions Ogden (its own portal) and ATX Auctions Utah in Salt Lake City
-(HiBid company 88566). The catalogs are public: HiBid's GraphQL endpoint
-answers without a login, so the lots are read here with plain HTTP instead of
-in Chrome. The scan keeps pricing ATX lots, Ogden's first, until a target
-number have passed the dashboard's rules (see run.sh).
+Two pools of lots, both read over plain HTTP with no login:
+
+- ATX Auctions on HiBid, local pickup only, from two houses: ATX Auctions
+  Ogden (its own portal) and ATX Auctions Utah in Salt Lake City (HiBid
+  company 88566). HiBid's GraphQL endpoint is public.
+- BuyWander's Salt Lake City store, through the site's own search endpoint.
+
+run.sh keeps pricing lots from each pool until a target number have passed
+the dashboard's rules.
 
   atx.py fetch <seen.json> <atx.json>
-      Read every open lot of every source, keep the ones whose "est.MSRP" is
-      at or above the retail floor, and write the new ones (not in the seen
-      list), house by house and highest MSRP first, for pricing on Terapeak.
+  atx.py bwfetch <seen.json> <bw.json>
+      Read every open lot at or above the retail floor and write the new ones
+      (not in the seen list) in pricing order: ATX house by house, highest
+      MSRP first; BuyWander newest first.
 
-  atx.py batch <atx.json> <offset> <count> <batch.json>
-      Write the next <count> lots of that list as one Claude session's work
+  atx.py batch <pool.json> <offset> <count> <batch.json>
+      Write the next <count> lots of a pool as one Claude session's work
       (one long session ran out of room on 2026-11-27 after 11 lots). Prints
-      how many lots the batch holds.
+      how many lots the batch holds and where they are from.
 
   atx.py merge <output.json> <batch output>...
-      Join the batch outputs into one scan output.
+      Join the batch outputs.
 
-  atx.py finalize <output.json> <atx.json>
-      After the Claude run: overwrite the facts of each ATX find with the
-      values fetched here (the model only supplies the eBay comps), add the
-      ATX ids to scanned_ids, and write the ATX max bid into the find's note.
+  atx.py finalize <output.json> <pool.json>...
+      Build the scan output the dashboard accepts: the model supplies only
+      each lot's id and eBay comps; every other fact comes from the pools.
 
 See AGENTS.md ("BuyWander nightly deal scan").
 """
@@ -63,6 +67,19 @@ MAX_PAGES = 30
 ATX_TARGET = 10
 ATX_SEARCH_MAX = 60
 DEFAULT_PREMIUM = 0.15
+
+# BuyWander: the Salt Lake City store, the only one within pickup range.
+BW_SEARCH_URL = "https://bwapi.buywander.com/api/site/v1/Auctions/search"
+BW_ORIGIN = "https://buywander.com"
+BW_STORE_ID = "08dde114-da37-1ddb-6c02-e090d6310000"
+BW_SOURCE = "buywander"
+BW_LABEL = "BuyWander"
+BW_LOCATION = "Salt Lake City"
+# BuyWander lots the run must get approved and the most it may search trying
+# (operator decision 2026-11-27). BUYWANDER_BW_TARGET / BUYWANDER_BW_SEARCH_MAX
+# override; a target of 0 turns BuyWander off.
+BW_TARGET = 10
+BW_SEARCH_MAX = 40
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
 AUCTION_QUERY = """query AuctionsByAuctioneerSearch($auctioneerId: Int, $pageNumber: Int, $pageLength: Int) {
@@ -211,117 +228,149 @@ def atx_max_bid(median, rule, buyer_cost_rate):
     return max(0, math.floor(net * (1 - rule["target_margin"]) / (1 + buyer_cost_rate)))
 
 
-def make_batch(atx, offset, count):
-    """The next `count` lots of the fetched list as one Claude session's work:
-    {"sources": [each house in it with its lot count as max], "lots", "bw_max": 0}.
-    Pure."""
-    lots = atx.get("lots", [])[offset:offset + count]
-    sources = []
-    for src in SOURCES:
-        n = len([lot for lot in lots if lot["source"] == src["source"]])
-        if n:
-            sources.append({"source": src["source"], "label": src["label"], "max": n})
-    return {"sources": sources, "lots": lots, "bw_max": 0}
+def bw_lot(raw):
+    """One BuyWander search item -> the record the scan uses, or None."""
+    auction = (raw or {}).get("auction") or {}
+    item = auction.get("item") or {}
+    if not auction.get("id") or not isinstance(item.get("price"), (int, float)):
+        return None
+    return {
+        "id": auction["id"],
+        "source": BW_SOURCE,
+        "label": BW_LABEL,
+        "pickup": BW_LOCATION,
+        "url": f"{BW_ORIGIN}/auctions?auctionId={auction['id']}",
+        "title": " ".join(str(item.get("title") or "").split()),
+        "retail": float(item["price"]),
+        "bid": float((auction.get("winningBid") or {}).get("amount") or 0),
+        "ends": auction.get("endDate") or "",
+        "started": auction.get("startDate") or "",
+        "condition": item.get("condition") or "Unknown",
+        "category": " ".join(str(item.get("categoryName") or "").split()),
+        "type": item.get("type"),
+        "bwsku": item.get("bwsku") or "",
+        "size": item.get("sizeDescription"),
+        "notes": item.get("publicNotes"),
+    }
+
+
+def select_bw_lots(raw_items, seen_ids, floor=RETAIL_FLOOR):
+    """(lots at or above the floor, the new ones newest first). Pure."""
+    eligible = [lot for lot in (bw_lot(r) for r in raw_items) if lot and lot["retail"] >= floor]
+    seen = set(seen_ids)
+    fresh = [lot for lot in eligible if lot["id"] not in seen]
+    fresh.sort(key=lambda lot: lot["started"], reverse=True)
+    return eligible, fresh
+
+
+def make_batch(pool, offset, count):
+    """The next `count` lots of a pool as one Claude session's work:
+    {"lots": [...], "labels": [each house in it, in order]}. Pure."""
+    lots = pool.get("lots", [])[offset:offset + count]
+    labels = []
+    for lot in lots:
+        if lot["label"] not in labels:
+            labels.append(lot["label"])
+    return {"lots": lots, "labels": labels}
 
 
 def merge_outputs(outputs):
-    """One scan output from the batch outputs, in batch order. Pure."""
-    merged = {"scanned_at": "", "location": "", "scanned_ids": [], "finds": [], "skipped": [], "notes": ""}
-    notes, seen_ids = [], set()
+    """The batch outputs joined, in batch order. Pure."""
+    merged = {"finds": [], "skipped": [], "notes": ""}
+    notes = []
     for out in outputs:
-        merged["scanned_at"] = merged["scanned_at"] or str(out.get("scanned_at") or "")
-        merged["location"] = merged["location"] or str(out.get("location") or "")
-        for sid in out.get("scanned_ids") or []:
-            if sid not in seen_ids:
-                seen_ids.add(sid)
-                merged["scanned_ids"].append(sid)
         merged["finds"].extend(out.get("finds") or [])
         merged["skipped"].extend(out.get("skipped") or [])
         if str(out.get("notes") or "").strip():
             notes.append(str(out["notes"]).strip())
-    merged["scanned_at"] = merged["scanned_at"] or iso_utc(datetime.datetime.now(datetime.timezone.utc))
     merged["notes"] = "\n".join(notes)
     return merged
 
 
-def finalize_output(output, atx, rule):
-    """Returns the output with ATX finds corrected from the fetched lots. Pure."""
-    lots = {lot["id"]: lot for lot in atx.get("lots", [])}
+def finalize_output(output, pools, rule, now=None):
+    """The scan output the dashboard accepts. The model's output carries only
+    ids, `bulky` and the eBay comps; titles, prices, bids, end times and links
+    come from the pools, and a lot no pool offered is dropped (never store an
+    invented one). Pure apart from the clock."""
+    lots = {}
+    for pool in pools:
+        for lot in pool.get("lots", []):
+            lots[lot["id"]] = lot
     finds = []
     for find in output.get("finds", []):
-        fid = find.get("auction_id")
-        if not isinstance(fid, str) or not fid.startswith(ID_PREFIX):
-            finds.append(find)
-            continue
-        lot = lots.get(fid)
+        lot = lots.get(find.get("auction_id"))
         if lot is None:
-            continue  # not a lot this run offered; never store an invented one
+            continue
         ebay = dict(find.get("ebay") or {})
-        note = re.sub(r"\s*\|?\s*ATX (?:max bid|adds) .*$", "", ebay.get("note") or "").strip()
-        median = ebay.get("median_sold")
-        pct = f"{lot['buyer_premium'] * 100:g}%"
-        if isinstance(median, (int, float)) and median > 0:
-            bid = atx_max_bid(median, rule, lot["buyer_cost_rate"])
-            tail = f"ATX max bid ${bid} after the {pct} buyer's premium and sales tax; pickup in {lot['pickup']}"
-        else:
-            tail = f"ATX adds a {pct} buyer's premium and sales tax; pickup in {lot['pickup']}"
-        ebay["note"] = f"{note} | {tail}" if note else tail
-        finds.append({
-            **find,
+        ebay.setdefault("median_sold", None)
+        ebay.setdefault("comp_count", 0)
+        ebay.setdefault("search_url", "")
+        record = {
+            "auction_id": lot["id"],
             "url": lot["url"],
             "title": lot["title"],
             "retail_value": lot["retail"],
             "current_bid": lot["bid"],
             "ends_at": lot["ends"],
             "condition": lot["condition"],
-            "category": lot["label"],
-            "bwsku": f"lot {lot['lot_number']}" if lot["lot_number"] else "",
-            "size_description": None,
-            "source": lot["source"],
-            "buyer_cost_rate": lot["buyer_cost_rate"],
-            "ebay": ebay,
-        })
+            "bulky": find.get("bulky") is True,
+        }
+        if lot["source"] == BW_SOURCE:
+            record.update(category=lot.get("category") or "", bwsku=lot.get("bwsku") or "",
+                          size_description=lot.get("size"))
+        else:
+            note = re.sub(r"\s*\|?\s*ATX (?:max bid|adds) .*$", "", ebay.get("note") or "").strip()
+            median = ebay.get("median_sold")
+            pct = f"{lot['buyer_premium'] * 100:g}%"
+            if isinstance(median, (int, float)) and median > 0:
+                bid = atx_max_bid(median, rule, lot["buyer_cost_rate"])
+                tail = f"ATX max bid ${bid} after the {pct} buyer's premium and sales tax; pickup in {lot['pickup']}"
+            else:
+                tail = f"ATX adds a {pct} buyer's premium and sales tax; pickup in {lot['pickup']}"
+            ebay["note"] = f"{note} | {tail}" if note else tail
+            record.update(category=lot["label"], bwsku=f"lot {lot['lot_number']}" if lot["lot_number"] else "",
+                          size_description=None, source=lot["source"], buyer_cost_rate=lot["buyer_cost_rate"])
+        record["ebay"] = ebay
+        finds.append(record)
     skipped = []
     for skip in output.get("skipped") or []:
-        sid = skip.get("auction_id")
-        if isinstance(sid, str) and sid.startswith(ID_PREFIX):
-            lot = lots.get(sid)
-            if lot is None:
-                continue
-            skip = {**skip, "url": lot["url"], "title": lot["title"], "retail_value": lot["retail"], "source": lot["source"]}
-        skipped.append(skip)
-
-    scanned = list(output.get("scanned_ids") or [])
-    have = set(scanned)
-    for sid in atx.get("scanned_ids", []):
-        if sid not in have:
-            scanned.append(sid)
-            have.add(sid)
-
-    notes = [str(output.get("notes") or "").strip()]
-    handled = {f["auction_id"] for f in finds} | {s.get("auction_id") for s in skipped}
-    labels = []
-    for info in atx.get("sources", []):
-        label = info["label"]
-        if info.get("error"):
-            notes.append(f"{label}: lots could not be read ({info['error']})")
+        lot = lots.get(skip.get("auction_id"))
+        if lot is None:
             continue
-        labels.append(label)
-        offered = [lot["id"] for lot in lots.values() if lot["source"] == info["source"]]
-        waiting = info.get("new_count", 0) - len([i for i in offered if i in handled])
-        notes.append(
-            f"{label}: {info.get('eligible_count', 0)} open lots at ${RETAIL_FLOOR}+ MSRP, "
-            f"{max(0, waiting)} new ones left for later runs"
-        )
-    if labels:
+        entry = {"auction_id": lot["id"], "url": lot["url"], "title": lot["title"],
+                 "retail_value": lot["retail"], "reason": str(skip.get("reason") or "skipped")}
+        if lot["source"] != BW_SOURCE:
+            entry["source"] = lot["source"]
+        skipped.append(entry)
+
+    handled = {f["auction_id"] for f in finds} | {s["auction_id"] for s in skipped}
+    scanned, have = [], set()
+    notes = [str(output.get("notes") or "").strip()]
+    places = []
+    for pool in pools:
+        for sid in pool.get("scanned_ids", []):
+            if sid not in have:
+                have.add(sid)
+                scanned.append(sid)
+        for info in pool.get("sources", []):
+            label = info["label"]
+            if info.get("error"):
+                notes.append(f"{label}: lots could not be read ({info['error']})")
+                continue
+            if info.get("off"):
+                continue
+            places.append(info.get("place") or label)
+            offered = [lot["id"] for lot in pool.get("lots", []) if lot["source"] == info["source"]]
+            waiting = len([i for i in offered if i not in handled])
+            notes.append(
+                f"{label}: {info.get('eligible_count', 0)} open lots at ${RETAIL_FLOOR}+ retail, "
+                f"{waiting} new ones left for later runs"
+            )
+    if any(lot["source"] != BW_SOURCE for lot in lots.values()):
         notes.append("ATX lots without an MSRP line are not scanned")
-    location = str(output.get("location") or "").strip()
-    for label in reversed(labels):
-        if label not in location:
-            location = f"{label} + {location}" if location else label
     return {
-        **output,
-        "location": location,
+        "scanned_at": iso_utc(now or datetime.datetime.now(datetime.timezone.utc)),
+        "location": " + ".join(places),
         "scanned_ids": scanned,
         "finds": finds,
         "skipped": skipped,
@@ -435,7 +484,7 @@ def cmd_fetch(seen_path, out_path):
     target = env_count("BUYWANDER_ATX_TARGET", ATX_TARGET)
     sources, scanned, offered = [], [], []
     for src in SOURCES:
-        info = {"source": src["source"], "label": src["label"], "error": None,
+        info = {"source": src["source"], "label": src["label"], "error": None, "off": target <= 0,
                 "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
         sources.append(info)
         if target <= 0:
@@ -468,29 +517,72 @@ def cmd_fetch(seen_path, out_path):
         fh.write("\n")
 
 
-def cmd_finalize(output_path, atx_path):
+def cmd_finalize(output_path, pool_paths):
     with open(output_path, encoding="utf8") as fh:
         output = json.load(fh)
-    with open(atx_path, encoding="utf8") as fh:
-        atx = json.load(fh)
-    final = finalize_output(output, atx, bid_rule())
+    pools = []
+    for path in pool_paths:
+        with open(path, encoding="utf8") as fh:
+            pools.append(json.load(fh))
+    final = finalize_output(output, pools, bid_rule())
     tmp = output_path + ".tmp"
     with open(tmp, "w", encoding="utf8") as fh:
         json.dump(final, fh, indent=2)
         fh.write("\n")
     os.replace(tmp, output_path)
-    n = len([f for f in final["finds"] if f.get("source") in SOURCE_BY_KEY])
-    print(f"atx: {n} ATX finds in the output")
+    print(f"finalize: {len(final['finds'])} finds, {len(final['skipped'])} skipped")
 
 
-def cmd_batch(atx_path, offset, count, out_path):
-    with open(atx_path, encoding="utf8") as fh:
-        atx = json.load(fh)
-    batch = make_batch(atx, offset, count)
+def fetch_bw_items():
+    body = json.dumps({"pageNumber": 1, "pageSize": 200, "storeLocationIds": [BW_STORE_ID],
+                       "minRetailPrice": RETAIL_FLOOR, "sortBy": "NewArrivals"}).encode()
+    req = urllib.request.Request(BW_SEARCH_URL, data=body, headers={
+        "Content-Type": "application/json", "Accept": "application/json",
+        "Origin": BW_ORIGIN, "User-Agent": USER_AGENT,
+    })
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.loads(res.read().decode("utf8")).get("items") or []
+
+
+def cmd_bwfetch(seen_path, out_path):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    try:
+        with open(seen_path, encoding="utf8") as fh:
+            seen_ids = json.load(fh).get("ids", [])
+    except (OSError, ValueError):
+        seen_ids = []
+    target = env_count("BUYWANDER_BW_TARGET", BW_TARGET)
+    info = {"source": BW_SOURCE, "label": BW_LABEL, "place": BW_LOCATION, "error": None, "off": target <= 0,
+            "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
+    scanned, fresh = [], []
+    if target > 0:
+        try:
+            items = fetch_bw_items()
+            eligible, fresh = select_bw_lots(items, seen_ids)
+            scanned = [lot["id"] for lot in eligible]
+            info.update(open_lot_count=len(items), eligible_count=len(eligible), new_count=len(fresh))
+            print(f"buywander: {len(eligible)} open lots at ${RETAIL_FLOOR}+ retail, {len(fresh)} new")
+        except Exception as err:
+            info["error"] = f"{type(err).__name__}: {err}"[:300]
+            print(f"buywander: fetch failed: {info['error']}")
+    result = {
+        "fetched_at": iso_utc(now), "error": info["error"], "sources": [info],
+        "target": target, "search_max": env_count("BUYWANDER_BW_SEARCH_MAX", BW_SEARCH_MAX),
+        "scanned_ids": scanned, "lots": fresh,
+    }
+    with open(out_path, "w", encoding="utf8") as fh:
+        json.dump(result, fh, indent=2)
+        fh.write("\n")
+
+
+def cmd_batch(pool_path, offset, count, out_path):
+    with open(pool_path, encoding="utf8") as fh:
+        pool = json.load(fh)
+    batch = make_batch(pool, offset, count)
     with open(out_path, "w", encoding="utf8") as fh:
         json.dump(batch, fh, indent=2)
         fh.write("\n")
-    print(len(batch["lots"]))
+    print(len(batch["lots"]), " and ".join(batch["labels"]) or "none")
 
 
 def cmd_merge(output_path, paths):
@@ -500,7 +592,7 @@ def cmd_merge(output_path, paths):
             with open(path, encoding="utf8") as fh:
                 outputs.append(json.load(fh))
         except (OSError, ValueError):
-            print(f"atx: skipping unreadable batch output {path}", file=sys.stderr)
+            print(f"merge: skipping unreadable batch output {path}", file=sys.stderr)
     with open(output_path, "w", encoding="utf8") as fh:
         json.dump(merge_outputs(outputs), fh, indent=2)
         fh.write("\n")
@@ -513,8 +605,10 @@ def main(argv):
         cmd_merge(argv[2], argv[3:])
     elif len(argv) == 4 and argv[1] == "fetch":
         cmd_fetch(argv[2], argv[3])
-    elif len(argv) == 4 and argv[1] == "finalize":
-        cmd_finalize(argv[2], argv[3])
+    elif len(argv) == 4 and argv[1] == "bwfetch":
+        cmd_bwfetch(argv[2], argv[3])
+    elif len(argv) >= 4 and argv[1] == "finalize":
+        cmd_finalize(argv[2], argv[3:])
     else:
         print(__doc__, file=sys.stderr)
         return 2

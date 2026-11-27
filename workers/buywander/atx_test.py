@@ -22,6 +22,13 @@ def raw(lot_id, msrp, bid=0.0, lead="PetSafe Dog Door for Sliding Glass Door", *
     }
 
 
+def bw_raw(aid, price, bid, started="2026-11-26T00:00:00Z"):
+    return {"auction": {"id": aid, "startDate": started, "endDate": "2026-11-29T02:00:00+00:00",
+                        "winningBid": {"amount": bid} if bid else None,
+                        "item": {"title": f"Lot {aid}", "price": price, "condition": "AppearsNew", "categoryName": " Strollers ",
+                                 "type": "Unique", "bwsku": "SLC-1", "sizeDescription": "A49", "publicNotes": None}}}
+
+
 class ParseTest(unittest.TestCase):
     def test_msrp(self):
         self.assertEqual(atx.parse_msrp("est.MSRP: $2,299\nNotes: x"), 2299.0)
@@ -70,62 +77,78 @@ class FinalizeTest(unittest.TestCase):
     def setUp(self):
         lots = [atx.to_lot(raw(3, 900, bid=80.0), NOW, OGDEN), atx.to_lot(raw(2, 400), NOW, OGDEN),
                 atx.to_lot(raw(6, 1000, bid=10.0), NOW, SLC)]
-        _, fresh = atx.select_lots(lots, [])
-        self.atx = {"error": None, "eligible_count": 6, "new_count": 3,
-                    "sources": [
-                        {"source": "atx_ogden", "label": "ATX Ogden", "error": None, "eligible_count": 5, "new_count": 2},
-                        {"source": "atx_slc", "label": "ATX Salt Lake", "error": None, "eligible_count": 1, "new_count": 1},
-                    ],
-                    "scanned_ids": ["atx-2", "atx-3", "atx-9"], "lots": fresh}
-
-    def output(self, finds, skipped=()):
-        return {"scanned_at": "x", "location": "Salt Lake City", "scanned_ids": ["bw-1"],
-                "finds": list(finds), "skipped": list(skipped), "notes": ""}
+        self.atx = {"sources": [
+                        {"source": "atx_ogden", "label": "ATX Ogden", "error": None, "eligible_count": 5},
+                        {"source": "atx_slc", "label": "ATX Salt Lake", "error": None, "eligible_count": 1}],
+                    "scanned_ids": ["atx-2", "atx-3", "atx-9"], "lots": lots}
+        _, fresh = atx.select_bw_lots([bw_raw("g-1", 899.99, 51), bw_raw("g-2", 450, 0)], [])
+        self.bw = {"sources": [{"source": "buywander", "label": "BuyWander", "place": "Salt Lake City",
+                                "error": None, "eligible_count": 7}],
+                   "scanned_ids": ["g-1", "g-2", "g-old"], "lots": fresh}
 
     def find(self, fid, median=650, **extra):
-        return {"auction_id": fid, "url": "wrong", "title": "wrong", "retail_value": 1, "current_bid": 999,
-                "ends_at": "wrong", "condition": "wrong", "category": "wrong",
-                "ebay": {"median_sold": median, "comp_count": 3 if median else 0, "match": "exact",
+        return {"auction_id": fid, "bulky": False,
+                "ebay": {"median_sold": median, "comp_count": 3 if median else 0, "units_sold": 5, "match": "exact",
                          "search_url": "https://www.ebay.com/sh/research", "note": "3 listings"}, **extra}
 
-    def test_atx_find_takes_fetched_facts(self):
-        out = atx.finalize_output(self.output([self.find("atx-3"), self.find("bw-1")]), self.atx, RULE)
+    def run_finalize(self, finds, skipped=(), pools=None):
+        out = {"finds": list(finds), "skipped": list(skipped), "notes": ""}
+        return atx.finalize_output(out, pools or [self.atx, self.bw], RULE, NOW)
+
+    def test_facts_come_from_the_pools(self):
+        out = self.run_finalize([self.find("atx-3", title="wrong", current_bid=1), self.find("g-1")])
         a, b = out["finds"]
-        self.assertEqual((a["retail_value"], a["current_bid"], a["category"], a["source"]), (900.0, 80.0, "ATX Ogden", "atx_ogden"))
+        self.assertEqual((a["title"], a["retail_value"], a["current_bid"], a["category"], a["source"]),
+                         ("PetSafe Dog Door for Sliding Glass Door", 900.0, 80.0, "ATX Ogden", "atx_ogden"))
         self.assertEqual(a["buyer_cost_rate"], 0.2334)
         # 650 * 0.75 * 0.864 * 0.6 / 1.2334 = 204.9
-        self.assertIn("ATX max bid $204 after the 15% buyer's premium", a["ebay"]["note"])
-        self.assertTrue(a["ebay"]["note"].startswith("3 listings | "))
-        self.assertEqual(b["title"], "wrong")  # BuyWander finds are untouched
-        self.assertEqual(out["scanned_ids"], ["bw-1", "atx-2", "atx-3", "atx-9"])
+        self.assertIn("3 listings | ATX max bid $204 after the 15% buyer's premium", a["ebay"]["note"])
+        self.assertEqual((b["url"], b["retail_value"], b["current_bid"], b["category"], b["bwsku"], b["size_description"]),
+                         ("https://buywander.com/auctions?auctionId=g-1", 899.99, 51.0, "Strollers", "SLC-1", "A49"))
+        self.assertNotIn("source", b)
+        self.assertEqual(b["ebay"]["note"], "3 listings")
+        self.assertEqual(out["scanned_ids"], ["atx-2", "atx-3", "atx-9", "g-1", "g-2", "g-old"])
         self.assertEqual(out["location"], "ATX Ogden + ATX Salt Lake + Salt Lake City")
-        self.assertIn("ATX Ogden: 5 open lots at $400+ MSRP, 1 new ones left for later runs", out["notes"])
-        self.assertIn("ATX Salt Lake: 1 open lots at $400+ MSRP, 1 new ones left for later runs", out["notes"])
+        self.assertEqual(out["scanned_at"], "2026-11-27T03:00:00Z")
+        self.assertIn("ATX Ogden: 5 open lots at $400+ retail, 1 new ones left for later runs", out["notes"])
+        self.assertIn("BuyWander: 7 open lots at $400+ retail, 1 new ones left for later runs", out["notes"])
 
     def test_salt_lake_find_gets_its_own_label_and_pickup(self):
-        out = atx.finalize_output(self.output([self.find("atx-6")]), self.atx, RULE)
-        f = out["finds"][0]
+        f = self.run_finalize([self.find("atx-6")])["finds"][0]
         self.assertEqual((f["category"], f["source"], f["current_bid"]), ("ATX Salt Lake", "atx_slc", 10.0))
         self.assertIn("pickup in Salt Lake City", f["ebay"]["note"])
 
-    def test_rerun_does_not_stack_the_note(self):
-        once = atx.finalize_output(self.output([self.find("atx-3")]), self.atx, RULE)
-        twice = atx.finalize_output(once, self.atx, RULE)
-        self.assertEqual(once["finds"][0]["ebay"]["note"], twice["finds"][0]["ebay"]["note"])
-
-    def test_unknown_atx_id_is_dropped_and_no_comps_has_no_bid(self):
-        out = atx.finalize_output(self.output([self.find("atx-777"), self.find("atx-2", median=None)]), self.atx, RULE)
+    def test_unknown_ids_are_dropped_and_skips_are_filled_in(self):
+        out = self.run_finalize([self.find("atx-777"), self.find("nope"), self.find("atx-2", median=None)],
+                                [{"auction_id": "g-2", "reason": "variety pack"}, {"auction_id": "ghost", "reason": "x"}])
         self.assertEqual([f["auction_id"] for f in out["finds"]], ["atx-2"])
         self.assertNotIn("max bid", out["finds"][0]["ebay"]["note"])
+        self.assertEqual(out["skipped"], [{"auction_id": "g-2", "url": "https://buywander.com/auctions?auctionId=g-2",
+                                           "title": "Lot g-2", "retail_value": 450.0, "reason": "variety pack"}])
 
-    def test_fetch_error_is_reported(self):
-        broken = {"error": None, "lots": [], "scanned_ids": [], "sources": [
-            {"source": "atx_ogden", "label": "ATX Ogden", "error": "URLError: timed out"},
-            {"source": "atx_slc", "label": "ATX Salt Lake", "error": None, "eligible_count": 0, "new_count": 0}]}
-        out = atx.finalize_output(self.output([self.find("bw-1")]), broken, RULE)
+    def test_a_find_missing_comp_fields_still_validates(self):
+        f = self.run_finalize([{"auction_id": "g-1"}])["finds"][0]
+        self.assertEqual((f["ebay"]["median_sold"], f["ebay"]["comp_count"], f["ebay"]["search_url"], f["bulky"]), (None, 0, "", False))
+
+    def test_fetch_error_and_switched_off_sources(self):
+        broken = {"sources": [{"source": "atx_ogden", "label": "ATX Ogden", "error": "URLError: timed out"},
+                              {"source": "atx_slc", "label": "ATX Salt Lake", "error": None, "off": True}],
+                  "scanned_ids": [], "lots": []}
+        out = self.run_finalize([self.find("g-1")], pools=[broken, self.bw])
         self.assertIn("ATX Ogden: lots could not be read (URLError: timed out)", out["notes"])
-        self.assertEqual(out["location"], "ATX Salt Lake + Salt Lake City")
+        self.assertNotIn("ATX Salt Lake", out["notes"])
+        self.assertEqual(out["location"], "Salt Lake City")
 
+
+class BuywanderTest(unittest.TestCase):
+    def test_select_keeps_new_lots_over_the_floor_newest_first(self):
+        items = [bw_raw("a", 500, 3, started="2026-11-25T00:00:00Z"), bw_raw("b", 399, 0), bw_raw("c", 700, 0, started="2026-11-27T00:00:00Z"),
+                 bw_raw("d", 800, 0), {"auction": None}]
+        eligible, fresh = atx.select_bw_lots(items, ["d"])
+        self.assertEqual(sorted(lot["id"] for lot in eligible), ["a", "c", "d"])
+        self.assertEqual([lot["id"] for lot in fresh], ["c", "a"])
+        lot = fresh[1]
+        self.assertEqual((lot["label"], lot["bid"], lot["type"], lot["condition"]), ("BuyWander", 3.0, "Unique", "AppearsNew"))
 
 
 class BatchTest(unittest.TestCase):
@@ -135,18 +158,15 @@ class BatchTest(unittest.TestCase):
     def test_batch_takes_the_next_lots_and_names_the_houses_in_it(self):
         data = {"lots": self.lots(OGDEN, 12, 100) + self.lots(SLC, 15, 200)}
         b = atx.make_batch(data, 10, 10)
-        self.assertEqual([(x["label"], x["max"]) for x in b["sources"]], [("ATX Ogden", 2), ("ATX Salt Lake", 8)])
+        self.assertEqual(b["labels"], ["ATX Ogden", "ATX Salt Lake"])
         self.assertEqual([lot["id"] for lot in b["lots"]], [lot["id"] for lot in data["lots"][10:20]])
-        self.assertEqual(atx.make_batch(data, 27, 10), {"sources": [], "lots": [], "bw_max": 0})
+        self.assertEqual(atx.make_batch(data, 27, 10), {"lots": [], "labels": []})
 
     def test_merge_joins_batches(self):
-        a = {"scanned_at": "t1", "location": "", "scanned_ids": [], "finds": [{"auction_id": "atx-1"}], "skipped": [], "notes": "one"}
-        b = {"scanned_at": "t2", "location": "Salt Lake City", "scanned_ids": ["x", "y"], "finds": [{"auction_id": "x"}],
-             "skipped": [{"auction_id": "y"}], "notes": ""}
+        a = {"finds": [{"auction_id": "atx-1"}], "skipped": [], "notes": "one"}
+        b = {"finds": [{"auction_id": "x"}], "skipped": [{"auction_id": "y"}], "notes": ""}
         m = atx.merge_outputs([a, b])
-        self.assertEqual((m["scanned_at"], m["location"], m["scanned_ids"], m["notes"]), ("t1", "Salt Lake City", ["x", "y"], "one"))
-        self.assertEqual([f["auction_id"] for f in m["finds"]], ["atx-1", "x"])
-        self.assertEqual(len(m["skipped"]), 1)
+        self.assertEqual(([f["auction_id"] for f in m["finds"]], len(m["skipped"]), m["notes"]), (["atx-1", "x"], 1, "one"))
 
 
 if __name__ == "__main__":
