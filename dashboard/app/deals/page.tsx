@@ -14,6 +14,7 @@ import {
   buyerCostRate,
   BUYWANDER_TAX_ON_FINAL,
 } from '@/lib/buywander-types';
+import type { LiveFind, LiveState } from '@/lib/buywander-live';
 import { formatRelative } from '@/lib/utils';
 
 const BTN_SMALL = 'text-xs px-2 py-1 rounded bg-[#2F2F2F] text-[#D4D4D4] hover:bg-[#3A3A3A] disabled:opacity-60 disabled:cursor-default';
@@ -146,6 +147,8 @@ export default function DealsPage() {
           Max bid is the eBay median net of eBay fees, less the target margin,
           divided by the buyer cost rate (premium plus tax) (hover the column for the rates);
           shipping is shown but not subtracted, since some lots sell locally.
+          Bids are re-checked when the page loads: the Bid and Profit columns show the
+          bid as it stands, and a lot that has gone over its max bid is greyed out at the bottom.
           Times are Mountain.
         </p>
       </header>
@@ -292,6 +295,23 @@ function RunSection({
 }) {
   const [showSkipped, setShowSkipped] = useState(false);
   const skipped = run.skipped ?? [];
+  // Bids as they stand now, for runs that still have a lot open. The scan's
+  // own numbers show until this answers, and stay if it fails.
+  const [live, setLive] = useState<{ checked_at: string; lots: Record<string, LiveFind> } | null>(null);
+  const hasOpenLot = run.finds.some(f => Date.parse(f.ends_at) > Date.now());
+  useEffect(() => {
+    if (!hasOpenLot) return;
+    let cancelled = false;
+    fetch(`/api/buywander/live?run=${encodeURIComponent(run.id)}`, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => { if (!cancelled && data?.lots) setLive(data); })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [run.id, hasOpenLot]);
+  // Lots that no longer qualify sink below the ones that do; the scan's order holds within each group.
+  const gone = (f: BuywanderFind) => { const s = live?.lots[f.auction_id]?.state; return s === 'over_max' || s === 'low_profit' || s === 'ended' ? 1 : 0; };
+  const finds = live ? [...run.finds].sort((a, b) => gone(a) - gone(b)) : run.finds;
+  const stillGood = live ? finds.filter(f => gone(f) === 0).length : null;
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -302,6 +322,11 @@ function RunSection({
           {formatRelative(run.received_at)} · {run.new_count} new of {run.scanned_ids.length} over $400 · {run.finds.length} scored
         </span>
         <NotifyBadge run={run} />
+        {live && (
+          <span className="text-xs text-[#6B6B6B]">
+            bids checked {new Date(live.checked_at).toLocaleTimeString('en-US', { timeZone: 'America/Denver', hour: 'numeric', minute: '2-digit' })}: {stillGood} of {run.finds.length} still under the max bid
+          </span>
+        )}
       </div>
 
       {run.finds.length === 0 ? (
@@ -327,8 +352,8 @@ function RunSection({
               </tr>
             </thead>
             <tbody>
-              {run.finds.map(f => (
-                <FindRow key={f.auction_id} find={f} bought={boughtIds.has(f.auction_id)} onBought={() => onBought(f, run.id)} />
+              {finds.map(f => (
+                <FindRow key={f.auction_id} find={f} live={live?.lots[f.auction_id]} bought={boughtIds.has(f.auction_id)} onBought={() => onBought(f, run.id)} />
               ))}
             </tbody>
           </table>
@@ -364,24 +389,38 @@ function RunSection({
   );
 }
 
-function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: boolean; onBought: () => void }) {
+const GONE_LABEL: Partial<Record<LiveState, string>> = {
+  over_max: 'bid is over the max now',
+  low_profit: 'nets under $100 now',
+  ended: 'ended',
+};
+
+function FindRow({ find, live, bought, onBought }: { find: BuywanderFind; live?: LiveFind; bought: boolean; onBought: () => void }) {
   const hasComps = find.ebay.median_sold !== null;
+  const goneLabel = live ? GONE_LABEL[live.state] : undefined;
+  const liveBid = live?.current_bid ?? null;
+  const bidMoved = liveBid !== null && liveBid !== find.current_bid;
+  const profit = live?.profit_est ?? find.profit_est ?? find.spread;
   const margin = find.margin ?? null;
   const marginClass =
     margin === null ? 'text-[#6B6B6B]' : margin >= 0.5 ? 'text-emerald-400' : margin >= 0.25 ? 'text-amber-300' : 'text-[#D4D4D4]';
   return (
-    <tr className="border-t border-[#2F2F2F] align-top">
+    <tr className={`border-t border-[#2F2F2F] align-top ${goneLabel ? 'opacity-50' : ''}`}>
       <td className="px-3 py-2 max-w-xs">
         <a href={find.url} target="_blank" rel="noreferrer" className="text-white hover:underline">
           {find.title}
         </a>
+        {goneLabel && <span className="ml-1 text-[10px] uppercase tracking-wide text-red-300">{goneLabel}</span>}
         {find.source?.startsWith('atx_') && (
           <span className="ml-1 text-[10px] uppercase tracking-wide text-sky-300" title={`${find.category} on HiBid: local pickup only, 15% buyer's premium plus sales tax (already in the max bid)`}>ATX</span>
         )}
         {find.ebay.note && <div className="text-xs text-[#6B6B6B] mt-0.5">{find.ebay.note}</div>}
       </td>
       <td className="px-3 py-2 text-right font-mono">{fmtMoney(find.retail_value)}</td>
-      <td className="px-3 py-2 text-right font-mono">{fmtMoney(find.current_bid)}</td>
+      <td className="px-3 py-2 text-right font-mono whitespace-nowrap" title={bidMoved ? `${fmtMoney(find.current_bid)} when scanned` : undefined}>
+        {fmtMoney(liveBid ?? find.current_bid)}
+        {bidMoved && <div className="text-[10px] text-[#6B6B6B]">was {fmtMoney(find.current_bid)}</div>}
+      </td>
       <td className="px-3 py-2 text-right font-mono whitespace-nowrap">
         <a href={find.ebay.search_url} target="_blank" rel="noreferrer" className="hover:underline">
           {hasComps ? fmtMoney(find.ebay.median_sold) : 'none'}
@@ -399,7 +438,7 @@ function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: bool
           <span className="text-[#6B6B6B]" title={find.ebay.last_sold ? `last sold ${find.ebay.last_sold}` : undefined}> {find.ebay.units_sold} sold</span>
         )}
       </td>
-      <td className="px-3 py-2 text-right font-mono text-white">{fmtMoney(find.profit_est ?? find.spread)}</td>
+      <td className="px-3 py-2 text-right font-mono text-white">{fmtMoney(profit)}</td>
       <td className={`px-3 py-2 text-right font-mono ${marginClass}`}>{fmtPct(margin)}</td>
       <td className="px-3 py-2 text-right font-mono whitespace-nowrap" title={find.shipping_note}>
         {find.shipping_est === null ? <span className="text-amber-300">freight</span> : fmtMoney(find.shipping_est)}
