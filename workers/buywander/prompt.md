@@ -78,12 +78,11 @@ short `reason`):
 - Titles with no identifiable product (brand and model, or a specific named
   product) that could be searched on eBay.
 
-**ATX first.** Each auction house has its own max ({{ATX_CAPS}}). For each
-house in turn, walk its lots in file order, applying the skip rules, and
-price the first ones that pass, up to that house's max; then move on to the
-next house. A house's unused slots do not pass to the other house. ATX lots
-you did not reach are left out of the output entirely (not in `finds`, not in
-`skipped`), so a later run picks them up.
+**ATX first.** The file holds exactly the ATX lots this session is to deal
+with ({{ATX_CAPS}}). Walk them in file order and give every one an outcome:
+priced in `finds`, or in `skipped` with a reason. Only if you truly run out
+of room, leave the lots you did not reach out of the output entirely (not in
+`finds`, not in `skipped`), so a later run picks them up.
 
 **Then BuyWander.** The BuyWander budget is {{BW_MAX}}. Price the new
 BuyWander lots, newest first, up to that budget. If there are more new BuyWander lots than the budget, list

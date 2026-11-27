@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # BuyWander and ATX nightly deal scan, invoked by cron at 5pm Mountain.
 #
-# Two sources: ATX Auctions on HiBid (Ogden and Salt Lake City, local pickup)
-# is read over plain HTTP by atx.py and priced first, each house up to its own
-# cap (BUYWANDER_ATX_OGDEN_MAX, default 20; BUYWANDER_ATX_SLC_MAX, default 10;
-# 0 turns a house off); BuyWander fills the rest of BUYWANDER_MAX_ITEMS.
+# Two sources. ATX Auctions on HiBid (Ogden and Salt Lake City, local pickup)
+# is read over plain HTTP by atx.py and priced first, in batches, until
+# BUYWANDER_ATX_TARGET lots (default 10) have passed the dashboard's rules or
+# BUYWANDER_ATX_SEARCH_MAX (default 60) have been searched; 0 turns ATX off.
+# Then BUYWANDER_MAX_ITEMS BuyWander lots (default 10) are priced.
 #
 # Runs `claude -p --chrome` with workers/buywander/prompt.md so Claude reads
 # BuyWander and eBay Terapeak sold data inside the operator's own Chrome (already
@@ -28,7 +29,7 @@ PROJECT_ROOT="$(cd "$HERE/../.." && pwd)"
 DASHBOARD_URL="${DASHBOARD_URL:-http://localhost:3000}"
 RUN_HOUR="${BUYWANDER_RUN_HOUR:-17}"          # local hour in America/Denver
 MODEL="${BUYWANDER_MODEL:-sonnet}"
-MAX_ITEMS="${BUYWANDER_MAX_ITEMS:-40}"         # lots priced per run, all sources (30 ATX + 10 BuyWander)
+BW_MAX="${BUYWANDER_MAX_ITEMS:-10}"            # BuyWander lots priced per run
 BATCH_SIZE="${BUYWANDER_BATCH_SIZE:-10}"       # lots per Claude session
 BATCH_TIMEOUT="${BUYWANDER_TIMEOUT:-900}"     # seconds per session
 LOCKFILE="${LOCKFILE:-/tmp/command-center-buywander.lock}"
@@ -91,22 +92,20 @@ fi
 log "reading ATX lots"
 python3 "$HERE/atx.py" fetch "$seen_file" "$atx_file" || true
 if [[ ! -s "$atx_file" ]]; then
-  echo '{"error":"not read","sources":[],"max_total":0,"scanned_ids":[],"lots":[]}' > "$atx_file"
+  echo '{"error":"not read","sources":[],"target":0,"search_max":0,"scanned_ids":[],"lots":[]}' > "$atx_file"
 fi
-# ATX slots this run: the sum of the houses' caps, never more than the overall max.
-ATX_MAX="$(python3 -c 'import json,sys; print(int(json.load(open(sys.argv[1])).get("max_total") or 0))' "$atx_file" 2>/dev/null || echo 0)"
-if (( ATX_MAX > MAX_ITEMS )); then ATX_MAX="$MAX_ITEMS"; fi
-BW_MAX=$(( MAX_ITEMS - ATX_MAX ))
-
 ALLOWED_TOOLS="Read,Write,mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__find"
+
+batch_outputs=()
+blocked=0
+batch_no=0
 
 # One Claude session per batch of at most BATCH_SIZE lots: Terapeak pages are
 # large, and a single session for 40 lots ran out of room after 11.
-mapfile -t batches < <(python3 "$HERE/atx.py" split "$atx_file" "$run_dir" "$BATCH_SIZE" "$BW_MAX")
-log "pricing up to $MAX_ITEMS lots ($ATX_MAX ATX, $BW_MAX BuyWander) in ${#batches[@]} batches of up to $BATCH_SIZE ($MODEL, ${BATCH_TIMEOUT}s each)"
-batch_outputs=()
-for batch_file in "${batches[@]}"; do
-  n="$(basename "$batch_file" .json)"; n="${n#batch-}"
+run_batch() {  # run_batch <batch.json>; appends to batch_outputs, sets blocked
+  local batch_file="$1" n batch_out b_atx b_bw b_caps status
+  batch_no=$(( batch_no + 1 ))
+  n="$(printf '%02d' "$batch_no")"
   batch_out="$run_dir/output-$n.json"
   read -r b_atx b_bw b_caps < <(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); a=sum(s["max"] for s in b["sources"]); print(a, b["bw_max"], (",_".join("%s_%d" % (s["label"], s["max"]) for s in b["sources"]) or "none").replace(" ", "_"))' "$batch_file")
   b_caps="${b_caps//_/ }"
@@ -137,13 +136,56 @@ for batch_file in "${batches[@]}"; do
     batch_outputs+=("$batch_out")
     # eBay refusing searches will refuse the next batch too; stop and let a later run retry.
     if grep -qi 'ebay blocked' "$batch_out"; then
-      log "batch $n reports eBay blocked; skipping the remaining batches"
-      break
+      log "batch $n reports eBay blocked; no more batches this run"
+      blocked=1
     fi
   else
     log "batch $n wrote no usable output"
   fi
+}
+
+# How many ATX lots priced so far pass the dashboard's rules (comps, bid under
+# the max bid, profit over the floor). The dashboard scores them, stores nothing.
+atx_approved() {
+  local partial="$run_dir/partial.json" answer
+  (( ${#batch_outputs[@]} > 0 )) || { echo 0; return; }
+  python3 "$HERE/atx.py" merge "$partial" "${batch_outputs[@]}" >/dev/null 2>&1
+  python3 "$HERE/atx.py" finalize "$partial" "$atx_file" >/dev/null 2>&1 || true
+  if answer="$(curl -sS --fail --max-time 60 -H "Authorization: Bearer $AGENT_TOKEN" -H "Content-Type: application/json" \
+       --data-binary "@$partial" "$DASHBOARD_URL/api/buywander/screen" 2>/dev/null)"; then
+    python3 -c 'import json,sys; print(sum(1 for a in json.loads(sys.argv[1]).get("approved", []) if str(a.get("source") or "").startswith("atx_")))' "$answer"
+  else
+    # Dashboard cannot say: count every ATX lot that found comps, which ends the search sooner, never later.
+    python3 -c 'import json,sys; print(sum(1 for f in json.load(open(sys.argv[1]))["finds"] if str(f.get("source") or "").startswith("atx_") and f["ebay"].get("median_sold")))' "$partial"
+  fi
+}
+
+# ATX: keep pricing lots, Ogden's first, until ATX_TARGET are approved, the
+# lots run out, or ATX_SEARCH_MAX have been searched.
+read -r ATX_TARGET ATX_SEARCH_MAX atx_total < <(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(int(d.get("target") or 0), int(d.get("search_max") or 0), len(d.get("lots", [])))' "$atx_file" 2>/dev/null || echo "0 0 0")
+offset=0
+approved=0
+log "ATX: want $ATX_TARGET approved lots; $atx_total new lots to draw on, at most $ATX_SEARCH_MAX searched"
+while (( approved < ATX_TARGET && offset < atx_total && offset < ATX_SEARCH_MAX && blocked == 0 )); do
+  # About one lot in four passes, so look up three for each one still wanted.
+  count=$(( (ATX_TARGET - approved) * 3 ))
+  (( count > BATCH_SIZE )) && count="$BATCH_SIZE"
+  (( count > ATX_SEARCH_MAX - offset )) && count=$(( ATX_SEARCH_MAX - offset ))
+  batch_file="$run_dir/batch-$(printf '%02d' $(( batch_no + 1 ))).json"
+  got="$(python3 "$HERE/atx.py" batch "$atx_file" "$offset" "$count" "$batch_file")"
+  (( got > 0 )) || break
+  run_batch "$batch_file"
+  offset=$(( offset + got ))
+  approved="$(atx_approved)"
+  log "ATX: $approved of $ATX_TARGET approved after $offset lots"
 done
+
+# BuyWander: one batch of its own.
+if (( BW_MAX > 0 && blocked == 0 )); then
+  batch_file="$run_dir/batch-$(printf '%02d' $(( batch_no + 1 ))).json"
+  echo "{\"sources\": [], \"lots\": [], \"bw_max\": $BW_MAX}" > "$batch_file"
+  run_batch "$batch_file"
+fi
 
 if (( ${#batch_outputs[@]} > 0 )); then
   python3 "$HERE/atx.py" merge "$out_file" "${batch_outputs[@]}"

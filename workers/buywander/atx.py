@@ -5,18 +5,18 @@ ATX sells liquidation lots on HiBid, local pickup only, from two houses:
 ATX Auctions Ogden (its own portal) and ATX Auctions Utah in Salt Lake City
 (HiBid company 88566). The catalogs are public: HiBid's GraphQL endpoint
 answers without a login, so the lots are read here with plain HTTP instead of
-in Chrome. Each house has its own number of pricing slots per run.
+in Chrome. The scan keeps pricing ATX lots, Ogden's first, until a target
+number have passed the dashboard's rules (see run.sh).
 
   atx.py fetch <seen.json> <atx.json>
       Read every open lot of every source, keep the ones whose "est.MSRP" is
       at or above the retail floor, and write the new ones (not in the seen
-      list), highest MSRP first, for the Claude run to price against Terapeak.
+      list), house by house and highest MSRP first, for pricing on Terapeak.
 
-  atx.py split <atx.json> <dir> <batch size> <buywander budget>
-      Cut the run into batches of at most <batch size> lots, one Claude
-      session each (one long session ran out of room on 2026-11-27 after 11
-      lots): batch-NN.json files, ATX houses first, BuyWander last. Prints
-      the file names.
+  atx.py batch <atx.json> <offset> <count> <batch.json>
+      Write the next <count> lots of that list as one Claude session's work
+      (one long session ran out of room on 2026-11-27 after 11 lots). Prints
+      how many lots the batch holds.
 
   atx.py merge <output.json> <batch output>...
       Join the batch outputs into one scan output.
@@ -42,16 +42,13 @@ import urllib.request
 # lots); `auctioneer_id` is set for a house without a portal of its own, whose
 # lots are found through its open auctions. `tax_rate` is the combined sales
 # tax at the pickup address; BUYWANDER_ATX_TAX_RATE overrides it for all.
-# `max` is how many of the house's lots one run prices (operator decision
-# 2026-11-27: 20 Ogden, 10 Salt Lake); the env var named in `max_env`
-# overrides it and 0 turns the house off. Listed in pricing order.
+# Listed in pricing order: Ogden is the operator's home town, so its lots are
+# priced before Salt Lake's.
 SOURCES = [
     {"source": "atx_ogden", "label": "ATX Ogden", "pickup": "Ogden",
-     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725,
-     "max": 20, "max_env": "BUYWANDER_ATX_OGDEN_MAX"},
+     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725},
     {"source": "atx_slc", "label": "ATX Salt Lake", "pickup": "Salt Lake City",
-     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845,
-     "max": 10, "max_env": "BUYWANDER_ATX_SLC_MAX"},
+     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845},
 ]
 SOURCE_BY_KEY = {src["source"]: src for src in SOURCES}
 # HiBid lot ids are unique across the whole site, so one prefix serves every house.
@@ -59,9 +56,12 @@ ID_PREFIX = "atx-"
 RETAIL_FLOOR = 400
 PAGE_LENGTH = 100
 MAX_PAGES = 30
-# The Claude run is shown each house's max plus this many spare lots, for the
-# ones its skip rules turn away.
-SPARE_CANDIDATES = 5
+# ATX lots the run must get approved (priced, bid under the max bid, profit
+# over the floor) and the most it may search trying; operator decision
+# 2026-11-27. BUYWANDER_ATX_TARGET / BUYWANDER_ATX_SEARCH_MAX override; a
+# target of 0 turns ATX off.
+ATX_TARGET = 10
+ATX_SEARCH_MAX = 60
 DEFAULT_PREMIUM = 0.15
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
@@ -211,28 +211,17 @@ def atx_max_bid(median, rule, buyer_cost_rate):
     return max(0, math.floor(net * (1 - rule["target_margin"]) / (1 + buyer_cost_rate)))
 
 
-def split_batches(atx, batch_size, bw_budget):
-    """The run as a list of batches, each one Claude session's worth of work:
-    {"sources": [one house with its share of the cap], "lots": [...],
-    "bw_max": 0}, then a last one for BuyWander alone. A house's spare
-    candidates are shared out so every batch has a couple. Pure."""
-    batches = []
-    for info in atx.get("sources", []):
-        cap = info.get("max", 0)
-        lots = [lot for lot in atx.get("lots", []) if lot["source"] == info["source"]]
-        if info.get("error") or cap <= 0 or not lots:
-            continue
-        parts = -(-cap // batch_size)
-        per = -(-len(lots) // parts)
-        for i in range(parts):
-            chunk = lots[i * per:(i + 1) * per]
-            share = min(batch_size, cap - i * batch_size)
-            if chunk and share > 0:
-                batches.append({"sources": [{"source": info["source"], "label": info["label"], "max": share}],
-                                "lots": chunk, "bw_max": 0})
-    if bw_budget > 0:
-        batches.append({"sources": [], "lots": [], "bw_max": bw_budget})
-    return batches
+def make_batch(atx, offset, count):
+    """The next `count` lots of the fetched list as one Claude session's work:
+    {"sources": [each house in it with its lot count as max], "lots", "bw_max": 0}.
+    Pure."""
+    lots = atx.get("lots", [])[offset:offset + count]
+    sources = []
+    for src in SOURCES:
+        n = len([lot for lot in lots if lot["source"] == src["source"]])
+        if n:
+            sources.append({"source": src["source"], "label": src["label"], "max": n})
+    return {"sources": sources, "lots": lots, "bw_max": 0}
 
 
 def merge_outputs(outputs):
@@ -314,8 +303,6 @@ def finalize_output(output, atx, rule):
     labels = []
     for info in atx.get("sources", []):
         label = info["label"]
-        if info.get("max", 1) <= 0:
-            continue
         if info.get("error"):
             notes.append(f"{label}: lots could not be read ({info['error']})")
             continue
@@ -445,13 +432,13 @@ def cmd_fetch(seen_path, out_path):
     except (OSError, ValueError):
         seen_ids = []
     tax_override = env_fraction("BUYWANDER_ATX_TAX_RATE", None)
+    target = env_count("BUYWANDER_ATX_TARGET", ATX_TARGET)
     sources, scanned, offered = [], [], []
     for src in SOURCES:
-        cap = env_count(src["max_env"], src["max"])
-        info = {"source": src["source"], "label": src["label"], "max": cap, "error": None,
+        info = {"source": src["source"], "label": src["label"], "error": None,
                 "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
         sources.append(info)
-        if cap <= 0:
+        if target <= 0:
             continue
         try:
             raw = fetch_source(src)
@@ -459,7 +446,7 @@ def cmd_fetch(seen_path, out_path):
             eligible, fresh = select_lots(lots, seen_ids)
             info.update(open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh))
             scanned.extend(lot["id"] for lot in eligible)
-            offered.extend(fresh[:cap + SPARE_CANDIDATES])
+            offered.extend(fresh)
             print(f"atx: {src['label']}: {len(raw)} open lots, {len(eligible)} at ${RETAIL_FLOOR}+ MSRP, {len(fresh)} new")
         except Exception as err:  # the scan carries on with the other sources
             info["error"] = f"{type(err).__name__}: {err}"[:300]
@@ -470,9 +457,10 @@ def cmd_fetch(seen_path, out_path):
         # Set only when no house could be read; per-house errors are in `sources`.
         "error": "; ".join(f"{i['label']}: {i['error']}" for i in failed) if len(failed) == len(sources) else None,
         "sources": sources,
-        "max_total": sum(i["max"] for i in sources if not i["error"]),
+        "target": target,
+        "search_max": env_count("BUYWANDER_ATX_SEARCH_MAX", ATX_SEARCH_MAX),
         "scanned_ids": scanned,
-        # House by house in pricing order, each highest MSRP first.
+        # Every new lot, house by house in pricing order, each highest MSRP first.
         "lots": offered,
     }
     with open(out_path, "w", encoding="utf8") as fh:
@@ -495,15 +483,14 @@ def cmd_finalize(output_path, atx_path):
     print(f"atx: {n} ATX finds in the output")
 
 
-def cmd_split(atx_path, out_dir, batch_size, bw_budget):
+def cmd_batch(atx_path, offset, count, out_path):
     with open(atx_path, encoding="utf8") as fh:
         atx = json.load(fh)
-    for i, batch in enumerate(split_batches(atx, batch_size, bw_budget), 1):
-        path = os.path.join(out_dir, f"batch-{i:02d}.json")
-        with open(path, "w", encoding="utf8") as fh:
-            json.dump(batch, fh, indent=2)
-            fh.write("\n")
-        print(path)
+    batch = make_batch(atx, offset, count)
+    with open(out_path, "w", encoding="utf8") as fh:
+        json.dump(batch, fh, indent=2)
+        fh.write("\n")
+    print(len(batch["lots"]))
 
 
 def cmd_merge(output_path, paths):
@@ -520,8 +507,8 @@ def cmd_merge(output_path, paths):
 
 
 def main(argv):
-    if len(argv) == 6 and argv[1] == "split":
-        cmd_split(argv[2], argv[3], int(argv[4]), int(argv[5]))
+    if len(argv) == 6 and argv[1] == "batch":
+        cmd_batch(argv[2], int(argv[3]), int(argv[4]), argv[5])
     elif len(argv) >= 3 and argv[1] == "merge":
         cmd_merge(argv[2], argv[3:])
     elif len(argv) == 4 and argv[1] == "fetch":
