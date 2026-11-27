@@ -9,14 +9,14 @@ Two pools of lots, both read over plain HTTP with no login:
   company 88566). HiBid's GraphQL endpoint is public.
 - BuyWander's Salt Lake City store, through the site's own search endpoint.
 
-run.sh keeps pricing lots from each pool until a target number have passed
-the dashboard's rules.
+Each house is its own pool with its own target: run.sh keeps pricing a
+pool's lots until that many have passed the dashboard's rules.
 
-  atx.py fetch <seen.json> <atx.json>
+  atx.py fetch <seen.json> <dir>
   atx.py bwfetch <seen.json> <bw.json>
       Read every open lot at or above the retail floor and write the new ones
-      (not in the seen list) in pricing order: ATX house by house, highest
-      MSRP first; BuyWander newest first.
+      (not in the seen list) in pricing order: an ATX house's highest MSRP
+      first, into <dir>/<source>.json; BuyWander newest first.
 
   atx.py batch <pool.json> <offset> <count> <batch.json>
       Write the next <count> lots of a pool as one Claude session's work
@@ -46,13 +46,19 @@ import urllib.request
 # lots); `auctioneer_id` is set for a house without a portal of its own, whose
 # lots are found through its open auctions. `tax_rate` is the combined sales
 # tax at the pickup address; BUYWANDER_ATX_TAX_RATE overrides it for all.
-# Listed in pricing order: Ogden is the operator's home town, so its lots are
-# priced before Salt Lake's.
+# `target` is how many of the house's lots a run must get approved (priced,
+# bid under the max bid, profit over the floor); operator decision 2026-11-27:
+# 10 Ogden, 5 Salt Lake, 5 BuyWander. The env var in `target_env` overrides it
+# and 0 turns the house off. A run searches at most SEARCH_PER_TARGET lots for
+# each one wanted (BUYWANDER_SEARCH_PER_TARGET overrides).
+SEARCH_PER_TARGET = 6
 SOURCES = [
     {"source": "atx_ogden", "label": "ATX Ogden", "pickup": "Ogden",
-     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725},
+     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725,
+     "target": 10, "target_env": "BUYWANDER_ATX_OGDEN_TARGET"},
     {"source": "atx_slc", "label": "ATX Salt Lake", "pickup": "Salt Lake City",
-     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845},
+     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845,
+     "target": 5, "target_env": "BUYWANDER_ATX_SLC_TARGET"},
 ]
 SOURCE_BY_KEY = {src["source"]: src for src in SOURCES}
 # HiBid lot ids are unique across the whole site, so one prefix serves every house.
@@ -60,12 +66,6 @@ ID_PREFIX = "atx-"
 RETAIL_FLOOR = 400
 PAGE_LENGTH = 100
 MAX_PAGES = 30
-# ATX lots the run must get approved (priced, bid under the max bid, profit
-# over the floor) and the most it may search trying; operator decision
-# 2026-11-27. BUYWANDER_ATX_TARGET / BUYWANDER_ATX_SEARCH_MAX override; a
-# target of 0 turns ATX off.
-ATX_TARGET = 10
-ATX_SEARCH_MAX = 60
 DEFAULT_PREMIUM = 0.15
 
 # BuyWander: the Salt Lake City store, the only one within pickup range.
@@ -75,11 +75,9 @@ BW_STORE_ID = "08dde114-da37-1ddb-6c02-e090d6310000"
 BW_SOURCE = "buywander"
 BW_LABEL = "BuyWander"
 BW_LOCATION = "Salt Lake City"
-# BuyWander lots the run must get approved and the most it may search trying
-# (operator decision 2026-11-27). BUYWANDER_BW_TARGET / BUYWANDER_BW_SEARCH_MAX
-# override; a target of 0 turns BuyWander off.
-BW_TARGET = 10
-BW_SEARCH_MAX = 40
+# BuyWander lots a run must get approved; BUYWANDER_BW_TARGET overrides and 0
+# turns BuyWander off.
+BW_TARGET = 5
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
 AUCTION_QUERY = """query AuctionsByAuctioneerSearch($auctioneerId: Int, $pageNumber: Int, $pageLength: Int) {
@@ -473,48 +471,46 @@ def fetch_source(src):
     return lots
 
 
-def cmd_fetch(seen_path, out_path):
-    now = datetime.datetime.now(datetime.timezone.utc)
+def search_max(target):
+    return target * env_count("BUYWANDER_SEARCH_PER_TARGET", SEARCH_PER_TARGET)
+
+
+def write_pool(path, info, target, scanned, lots, now):
+    pool = {"fetched_at": iso_utc(now), "error": info["error"], "sources": [info],
+            "target": target, "search_max": search_max(target), "scanned_ids": scanned, "lots": lots}
+    with open(path, "w", encoding="utf8") as fh:
+        json.dump(pool, fh, indent=2)
+        fh.write("\n")
+
+
+def read_seen(seen_path):
     try:
         with open(seen_path, encoding="utf8") as fh:
-            seen_ids = json.load(fh).get("ids", [])
+            return json.load(fh).get("ids", [])
     except (OSError, ValueError):
-        seen_ids = []
+        return []
+
+
+def cmd_fetch(seen_path, out_dir):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    seen_ids = read_seen(seen_path)
     tax_override = env_fraction("BUYWANDER_ATX_TAX_RATE", None)
-    target = env_count("BUYWANDER_ATX_TARGET", ATX_TARGET)
-    sources, scanned, offered = [], [], []
     for src in SOURCES:
+        target = env_count(src["target_env"], src["target"])
         info = {"source": src["source"], "label": src["label"], "error": None, "off": target <= 0,
                 "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
-        sources.append(info)
-        if target <= 0:
-            continue
-        try:
-            raw = fetch_source(src)
-            lots = [to_lot(r, now, src, tax_override) for r in raw]
-            eligible, fresh = select_lots(lots, seen_ids)
-            info.update(open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh))
-            scanned.extend(lot["id"] for lot in eligible)
-            offered.extend(fresh)
-            print(f"atx: {src['label']}: {len(raw)} open lots, {len(eligible)} at ${RETAIL_FLOOR}+ MSRP, {len(fresh)} new")
-        except Exception as err:  # the scan carries on with the other sources
-            info["error"] = f"{type(err).__name__}: {err}"[:300]
-            print(f"atx: {src['label']}: fetch failed: {info['error']}")
-    failed = [i for i in sources if i["error"]]
-    result = {
-        "fetched_at": iso_utc(now),
-        # Set only when no house could be read; per-house errors are in `sources`.
-        "error": "; ".join(f"{i['label']}: {i['error']}" for i in failed) if len(failed) == len(sources) else None,
-        "sources": sources,
-        "target": target,
-        "search_max": env_count("BUYWANDER_ATX_SEARCH_MAX", ATX_SEARCH_MAX),
-        "scanned_ids": scanned,
-        # Every new lot, house by house in pricing order, each highest MSRP first.
-        "lots": offered,
-    }
-    with open(out_path, "w", encoding="utf8") as fh:
-        json.dump(result, fh, indent=2)
-        fh.write("\n")
+        scanned, fresh = [], []
+        if target > 0:
+            try:
+                raw = fetch_source(src)
+                eligible, fresh = select_lots([to_lot(r, now, src, tax_override) for r in raw], seen_ids)
+                scanned = [lot["id"] for lot in eligible]
+                info.update(open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh))
+                print(f"{src['label']}: {len(raw)} open lots, {len(eligible)} at ${RETAIL_FLOOR}+ MSRP, {len(fresh)} new")
+            except Exception as err:  # the scan carries on with the other pools
+                info["error"] = f"{type(err).__name__}: {err}"[:300]
+                print(f"{src['label']}: fetch failed: {info['error']}")
+        write_pool(os.path.join(out_dir, src["source"] + ".json"), info, target, scanned, fresh, now)
 
 
 def cmd_finalize(output_path, pool_paths):
@@ -546,11 +542,7 @@ def fetch_bw_items():
 
 def cmd_bwfetch(seen_path, out_path):
     now = datetime.datetime.now(datetime.timezone.utc)
-    try:
-        with open(seen_path, encoding="utf8") as fh:
-            seen_ids = json.load(fh).get("ids", [])
-    except (OSError, ValueError):
-        seen_ids = []
+    seen_ids = read_seen(seen_path)
     target = env_count("BUYWANDER_BW_TARGET", BW_TARGET)
     info = {"source": BW_SOURCE, "label": BW_LABEL, "place": BW_LOCATION, "error": None, "off": target <= 0,
             "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
@@ -561,18 +553,11 @@ def cmd_bwfetch(seen_path, out_path):
             eligible, fresh = select_bw_lots(items, seen_ids)
             scanned = [lot["id"] for lot in eligible]
             info.update(open_lot_count=len(items), eligible_count=len(eligible), new_count=len(fresh))
-            print(f"buywander: {len(eligible)} open lots at ${RETAIL_FLOOR}+ retail, {len(fresh)} new")
+            print(f"{BW_LABEL}: {len(eligible)} open lots at ${RETAIL_FLOOR}+ retail, {len(fresh)} new")
         except Exception as err:
             info["error"] = f"{type(err).__name__}: {err}"[:300]
-            print(f"buywander: fetch failed: {info['error']}")
-    result = {
-        "fetched_at": iso_utc(now), "error": info["error"], "sources": [info],
-        "target": target, "search_max": env_count("BUYWANDER_BW_SEARCH_MAX", BW_SEARCH_MAX),
-        "scanned_ids": scanned, "lots": fresh,
-    }
-    with open(out_path, "w", encoding="utf8") as fh:
-        json.dump(result, fh, indent=2)
-        fh.write("\n")
+            print(f"{BW_LABEL}: fetch failed: {info['error']}")
+    write_pool(out_path, info, target, scanned, fresh, now)
 
 
 def cmd_batch(pool_path, offset, count, out_path):
