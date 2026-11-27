@@ -190,6 +190,13 @@ export interface BuywanderNotify {
 
 export type BuywanderSeen = Record<string, string>; // auction id -> first seen ISO
 
+/**
+ * BuyWander's settled `finalAmount` already carries the 15% premium (AISIN
+ * lot: bid 131, finalAmount 150.65), so only the 7.45% sales tax is added to
+ * reach the total paid.
+ */
+export const BUYWANDER_TAX_ON_FINAL = 0.0745;
+
 /** Buyer cost rate for one lot: its own (another auction house) or the rule's. */
 export function buyerCostRate(find: Pick<BuywanderFind, 'buyer_cost_rate'>, rule: Pick<BuywanderBidRule, 'buyer_cost_rate'> = DEFAULT_BID_RULE): number {
   return typeof find.buyer_cost_rate === 'number' ? find.buyer_cost_rate : rule.buyer_cost_rate;

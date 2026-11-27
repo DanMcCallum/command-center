@@ -12,6 +12,7 @@ import {
   type BuywanderRun,
   allInCost,
   buyerCostRate,
+  BUYWANDER_TAX_ON_FINAL,
 } from '@/lib/buywander-types';
 import { formatRelative } from '@/lib/utils';
 
@@ -63,7 +64,8 @@ export default function DealsPage() {
       const lotRes = await fetch(`/api/buywander/lot/${encodeURIComponent(find.auction_id)}`);
       if (lotRes.ok) {
         const { lot } = (await lotRes.json()) as { lot?: { final_amount?: number | null } };
-        if (typeof lot?.final_amount === 'number') paidDefault = allInCost(lot.final_amount, rate);
+        // finalAmount includes the premium; only the sales tax is still to add.
+        if (typeof lot?.final_amount === 'number') paidDefault = allInCost(lot.final_amount, BUYWANDER_TAX_ON_FINAL);
       }
     } catch {
       // ignore

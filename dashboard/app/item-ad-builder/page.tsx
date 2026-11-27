@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import PhotoPicker, { type PickedPhoto } from '@/components/PhotoPicker';
 import { suggestItemPrice } from '@/lib/item-pricing';
-import { allInCost, BUYWANDER_BUYER_COST_RATE, type BuywanderPurchase } from '@/lib/buywander-types';
+import { allInCost, BUYWANDER_TAX_ON_FINAL, type BuywanderPurchase } from '@/lib/buywander-types';
 import type { Task } from '@/lib/types';
 
 // Keys match config/posting-platforms.json (manual entries) and the
@@ -252,8 +252,8 @@ function ItemAdBuilderForm() {
           setRetailValue(prev => prev || String(l.retail_value));
         }
         if (typeof l.final_amount === 'number' && Number.isFinite(l.final_amount)) {
-          // Price paid is the all-in cost: the hammer price plus premium and tax.
-          setPaidUsd(prev => prev || String(allInCost(l.final_amount as number, BUYWANDER_BUYER_COST_RATE)));
+          // Price paid is the all-in cost: finalAmount has the premium, the sales tax is added here.
+          setPaidUsd(prev => prev || String(allInCost(l.final_amount as number, BUYWANDER_TAX_ON_FINAL)));
         }
       } catch {
         if (!cancelled) setLotState('error');
