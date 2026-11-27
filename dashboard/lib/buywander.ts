@@ -225,6 +225,8 @@ export function bidRuleFromEnv(): BuywanderBidRule {
     shipping_multiplier: pos('BUYWANDER_SHIPPING_MULTIPLIER', DEFAULT_BID_RULE.shipping_multiplier),
     default_shipping: pos('BUYWANDER_DEFAULT_SHIPPING', DEFAULT_BID_RULE.default_shipping),
     min_profit: pos('BUYWANDER_MIN_PROFIT', DEFAULT_BID_RULE.min_profit ?? 0),
+    // BUYWANDER_SKIP_SLOW=0 lists slow sellers again.
+    skip_slow: readProjectEnvVar('BUYWANDER_SKIP_SLOW') !== '0',
   };
 }
 
@@ -257,8 +259,8 @@ export const NO_COMPS_REASON = 'no eBay sold comps';
 /**
  * Keeps only the finds worth showing: priced against at least one sold comp,
  * with a current bid that has not already passed the max bid, and an expected
- * profit at that bid of at least the rule's min_profit (operator decisions
- * 2026-11-27). The rest move to `skipped` with the reason, so they
+ * profit at that bid of at least the rule's min_profit, and not graded slow
+ * to sell (operator decisions 2026-11-27). The rest move to `skipped` with the reason, so they
  * are settled and not searched again. The one exception is a lot eBay refused
  * to answer for ("ebay blocked"): it is dropped without a trace so the next
  * run retries it. Takes scored finds. Pure.
@@ -285,6 +287,12 @@ export function screenFinds(
     }
     if (typeof f.profit_est === 'number' && f.profit_est < minProfit) {
       skip(f, `profit ${fmtMoney(f.profit_est)} at the current bid is under the ${fmtMoney(minProfit)} floor (eBay ${fmtMoney(f.ebay.median_sold)})`);
+      continue;
+    }
+    if (rule.skip_slow && f.sell_speed === 'slow') {
+      const units = typeof f.ebay.units_sold === 'number' ? f.ebay.units_sold : f.ebay.comp_count;
+      const local = f.bulky === true || f.shipping_est === null ? ', local pickup only' : '';
+      skip(f, `sells slowly: ${units} sold on eBay in 90 days${local} (eBay ${fmtMoney(f.ebay.median_sold)}, profit ${fmtMoney(f.profit_est)})`);
       continue;
     }
     kept.push(f);

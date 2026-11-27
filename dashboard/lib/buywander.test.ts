@@ -208,3 +208,13 @@ test('screenFinds drops lots that would net under the profit floor at the curren
   assert.match(out.skipped[0].reason, /^profit \$93 at the current bid is under the \$100 floor/);
   assert.equal(screenFinds(scored, [], { ...DEFAULT_BID_RULE, min_profit: 0 }).finds.length, 2);
 });
+
+test('screenFinds drops slow sellers unless the rule allows them', () => {
+  const e = (units_sold: number) => ({ median_sold: 650, comp_count: 2, units_sold, search_url: '' });
+  const scored = [find({ auction_id: 'steady', ebay: e(3) }), find({ auction_id: 'slow', ebay: e(2) }), find({ auction_id: 'bulkySteady', ebay: e(9), bulky: true })].map(f => scoreFind(f));
+  const out = screenFinds(scored, []);
+  assert.deepEqual(out.finds.map(f => f.auction_id), ['steady']);
+  assert.match(out.skipped[0].reason, /^sells slowly: 2 sold on eBay in 90 days \(eBay \$650, profit \$358\)$/);
+  assert.match(out.skipped[1].reason, /^sells slowly: 9 sold on eBay in 90 days, local pickup only/);
+  assert.equal(screenFinds(scored, [], { ...DEFAULT_BID_RULE, skip_slow: false }).finds.length, 3);
+});

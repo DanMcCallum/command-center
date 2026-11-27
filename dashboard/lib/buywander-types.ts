@@ -131,6 +131,12 @@ export interface BuywanderBidRule {
    * stored before that have none, meaning no floor.
    */
   min_profit?: number;
+  /**
+   * When true a lot graded "slow" (under 3 units sold in 90 days, or a
+   * freight-sized item under 10) is not listed (operator decision
+   * 2026-11-27). Rules stored before that have none, meaning slow lots show.
+   */
+  skip_slow?: boolean;
 }
 
 /** Share of the eBay sold median that item ads ask (operator decision 2026-11-19). */
@@ -147,6 +153,7 @@ export const DEFAULT_BID_RULE: BuywanderBidRule = {
   shipping_multiplier: 1,
   default_shipping: 20,
   min_profit: 100,
+  skip_slow: true,
 };
 
 export interface BuywanderSkipped {
