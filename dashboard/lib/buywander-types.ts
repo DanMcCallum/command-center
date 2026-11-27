@@ -125,6 +125,12 @@ export interface BuywanderBidRule {
   shipping_multiplier: number;
   /** Dollars assumed when a lot has no dimensions. */
   default_shipping: number;
+  /**
+   * A lot is only listed when its expected profit at the current bid is at
+   * least this many dollars (operator decision 2026-11-27: $100). Rules
+   * stored before that have none, meaning no floor.
+   */
+  min_profit?: number;
 }
 
 /** Share of the eBay sold median that item ads ask (operator decision 2026-11-19). */
@@ -140,6 +146,7 @@ export const DEFAULT_BID_RULE: BuywanderBidRule = {
   buyer_cost_rate: BUYWANDER_BUYER_COST_RATE,
   shipping_multiplier: 1,
   default_shipping: 20,
+  min_profit: 100,
 };
 
 export interface BuywanderSkipped {

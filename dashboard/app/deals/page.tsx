@@ -136,7 +136,7 @@ export default function DealsPage() {
         </div>
         <p className="text-sm text-[#6B6B6B] max-w-2xl">
           Nightly BuyWander and ATX Auctions scan at 5pm Mountain: new lots with a retail value
-          over $400, priced against eBay sold comps (a &quot;loose&quot; tag means
+          over $400, priced against eBay sold comps and kept only when they would net at least $100 at the current bid (a &quot;loose&quot; tag means
           the same brand and product type, not the exact model). Lots are listed easiest to sell first
           (units sold on eBay in 90 days), then by profit: the planned sale price after eBay fees,
           minus what the current bid would cost with the 15% buyer&apos;s premium and sales tax. Ship est is a UPS Ground planning number from the

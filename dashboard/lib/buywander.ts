@@ -224,6 +224,7 @@ export function bidRuleFromEnv(): BuywanderBidRule {
     buyer_cost_rate: num('BUYWANDER_BUYER_COST_RATE', DEFAULT_BID_RULE.buyer_cost_rate),
     shipping_multiplier: pos('BUYWANDER_SHIPPING_MULTIPLIER', DEFAULT_BID_RULE.shipping_multiplier),
     default_shipping: pos('BUYWANDER_DEFAULT_SHIPPING', DEFAULT_BID_RULE.default_shipping),
+    min_profit: pos('BUYWANDER_MIN_PROFIT', DEFAULT_BID_RULE.min_profit ?? 0),
   };
 }
 
@@ -255,8 +256,9 @@ export const NO_COMPS_REASON = 'no eBay sold comps';
 
 /**
  * Keeps only the finds worth showing: priced against at least one sold comp,
- * with a current bid that has not already passed the max bid (operator
- * decision 2026-11-27). The rest move to `skipped` with the reason, so they
+ * with a current bid that has not already passed the max bid, and an expected
+ * profit at that bid of at least the rule's min_profit (operator decisions
+ * 2026-11-27). The rest move to `skipped` with the reason, so they
  * are settled and not searched again. The one exception is a lot eBay refused
  * to answer for ("ebay blocked"): it is dropped without a trace so the next
  * run retries it. Takes scored finds. Pure.
@@ -264,7 +266,9 @@ export const NO_COMPS_REASON = 'no eBay sold comps';
 export function screenFinds(
   finds: BuywanderFind[],
   skipped: BuywanderSkipped[] = [],
+  rule: BuywanderBidRule = DEFAULT_BID_RULE,
 ): { finds: BuywanderFind[]; skipped: BuywanderSkipped[] } {
+  const minProfit = rule.min_profit ?? 0;
   const kept: BuywanderFind[] = [];
   const out = [...skipped];
   const skip = (f: BuywanderFind, reason: string) =>
@@ -277,6 +281,10 @@ export function screenFinds(
     }
     if (typeof f.max_bid === 'number' && f.current_bid > f.max_bid) {
       skip(f, `bid ${fmtMoney(f.current_bid)} is already over the max bid ${fmtMoney(f.max_bid)} (eBay ${fmtMoney(f.ebay.median_sold)})`);
+      continue;
+    }
+    if (typeof f.profit_est === 'number' && f.profit_est < minProfit) {
+      skip(f, `profit ${fmtMoney(f.profit_est)} at the current bid is under the ${fmtMoney(minProfit)} floor (eBay ${fmtMoney(f.ebay.median_sold)})`);
       continue;
     }
     kept.push(f);
@@ -312,7 +320,7 @@ export async function recordRun(output: BuywanderAgentOutput, rule: BuywanderBid
     const seen = pruneSeen(await getSeen());
     const now = nowIso();
     const newCount = output.scanned_ids.filter(id => !(id in seen)).length;
-    const screened = screenFinds(sortFinds(output.finds.map(f => scoreFind(f, rule))), output.skipped ?? []);
+    const screened = screenFinds(sortFinds(output.finds.map(f => scoreFind(f, rule))), output.skipped ?? [], rule);
     for (const id of idsToRemember({ ...output, ...screened })) {
       if (!(id in seen)) seen[id] = now;
     }

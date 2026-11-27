@@ -198,3 +198,13 @@ test('screenFinds keeps priced lots still under the max bid and settles the rest
   const remembered = idsToRemember({ ...output(), ...out });
   assert.deepEqual(remembered.sort(), ['at-max', 'good', 'nocomp', 'overbid', 'pallet']);
 });
+
+test('screenFinds drops lots that would net under the profit floor at the current bid', () => {
+  const e = (median_sold: number) => ({ median_sold, comp_count: 3, search_url: '' });
+  // 200 * 0.75 * 0.864 = 129.60 net: bid 20 costs 24.71 -> 104.89; bid 30 costs 37.07 -> 92.53
+  const scored = [find({ auction_id: 'ok', current_bid: 20, ebay: e(200) }), find({ auction_id: 'thin', current_bid: 30, ebay: e(200) })].map(f => scoreFind(f));
+  const out = screenFinds(scored, []);
+  assert.deepEqual(out.finds.map(f => f.auction_id), ['ok']);
+  assert.match(out.skipped[0].reason, /^profit \$93 at the current bid is under the \$100 floor/);
+  assert.equal(screenFinds(scored, [], { ...DEFAULT_BID_RULE, min_profit: 0 }).finds.length, 2);
+});
