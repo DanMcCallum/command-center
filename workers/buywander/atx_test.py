@@ -54,8 +54,7 @@ class ParseTest(unittest.TestCase):
         lots.append(atx.to_lot(raw(6, 1000), NOW, SLC))
         eligible, fresh = atx.select_lots(lots, ["atx-4"])
         self.assertEqual(sorted(lot["id"] for lot in eligible), ["atx-2", "atx-3", "atx-4", "atx-6"])
-        # the houses take turns, each highest MSRP first; Ogden then finishes alone
-        self.assertEqual([lot["id"] for lot in fresh], ["atx-3", "atx-6", "atx-2"])
+        self.assertEqual([lot["id"] for lot in fresh], ["atx-6", "atx-3", "atx-2"])
         self.assertEqual(atx.clean_condition("USED_"), "Used")
         self.assertEqual(atx.clean_condition("NEW OTHER"), "New, other")
 

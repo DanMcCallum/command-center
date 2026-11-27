@@ -5,7 +5,7 @@ ATX sells liquidation lots on HiBid, local pickup only, from two houses:
 ATX Auctions Ogden (its own portal) and ATX Auctions Utah in Salt Lake City
 (HiBid company 88566). The catalogs are public: HiBid's GraphQL endpoint
 answers without a login, so the lots are read here with plain HTTP instead of
-in Chrome. Both houses share one pool and the scan's ATX slots.
+in Chrome. Each house has its own number of pricing slots per run.
 
   atx.py fetch <seen.json> <atx.json>
       Read every open lot of every source, keep the ones whose "est.MSRP" is
@@ -33,11 +33,16 @@ import urllib.request
 # lots); `auctioneer_id` is set for a house without a portal of its own, whose
 # lots are found through its open auctions. `tax_rate` is the combined sales
 # tax at the pickup address; BUYWANDER_ATX_TAX_RATE overrides it for all.
+# `max` is how many of the house's lots one run prices (operator decision
+# 2026-11-27: 20 Ogden, 10 Salt Lake); the env var named in `max_env`
+# overrides it and 0 turns the house off. Listed in pricing order.
 SOURCES = [
     {"source": "atx_ogden", "label": "ATX Ogden", "pickup": "Ogden",
-     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725},
+     "host": "atxauctionsogden.hibid.com", "auctioneer_id": None, "tax_rate": 0.0725,
+     "max": 20, "max_env": "BUYWANDER_ATX_OGDEN_MAX"},
     {"source": "atx_slc", "label": "ATX Salt Lake", "pickup": "Salt Lake City",
-     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845},
+     "host": "hibid.com", "auctioneer_id": 88566, "tax_rate": 0.0845,
+     "max": 10, "max_env": "BUYWANDER_ATX_SLC_MAX"},
 ]
 SOURCE_BY_KEY = {src["source"]: src for src in SOURCES}
 # HiBid lot ids are unique across the whole site, so one prefix serves every house.
@@ -45,8 +50,9 @@ ID_PREFIX = "atx-"
 RETAIL_FLOOR = 400
 PAGE_LENGTH = 100
 MAX_PAGES = 30
-# How many new lots the Claude run is shown; it prices the first ATX_MAX it can.
-CANDIDATE_LIMIT = 30
+# The Claude run is shown each house's max plus this many spare lots, for the
+# ones its skip rules turn away.
+SPARE_CANDIDATES = 5
 DEFAULT_PREMIUM = 0.15
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
@@ -180,25 +186,12 @@ def to_lot(raw, now, src, tax_rate=None):
 
 
 def select_lots(lots, seen_ids, floor=RETAIL_FLOOR):
-    """(lots at or above the floor, the new ones in pricing order). Takes
-    to_lot records from any mix of houses. The order takes turns between the
-    houses, each one's lots highest MSRP first, so the scan's ATX slots are
-    shared evenly and the bigger catalog does not crowd the other out; when
-    one house runs dry the rest go to the other."""
+    """(lots at or above the floor, the new ones highest MSRP first). Takes
+    the to_lot records of one house."""
     eligible = [lot for lot in lots if lot and lot["retail"] >= floor]
     seen = set(seen_ids)
-    queues = {}
-    for lot in eligible:
-        if lot["id"] not in seen:
-            queues.setdefault(lot["source"], []).append(lot)
-    for queue in queues.values():
-        queue.sort(key=lambda lot: (-lot["retail"], lot["id"]))
-    order = [key for key in SOURCE_BY_KEY if key in queues]
-    fresh = []
-    while any(queues[key] for key in order):
-        for key in order:
-            if queues[key]:
-                fresh.append(queues[key].pop(0))
+    fresh = [lot for lot in eligible if lot["id"] not in seen]
+    fresh.sort(key=lambda lot: (-lot["retail"], lot["id"]))
     return eligible, fresh
 
 
@@ -268,6 +261,8 @@ def finalize_output(output, atx, rule):
     labels = []
     for info in atx.get("sources", []):
         label = info["label"]
+        if info.get("max", 1) <= 0:
+            continue
         if info.get("error"):
             notes.append(f"{label}: lots could not be read ({info['error']})")
             continue
@@ -318,6 +313,14 @@ def env_fraction(name, fallback, allow_one=False):
         return fallback
     ok = (0 < v <= 1) if allow_one else (0 <= v < 1)
     return v if ok else fallback
+
+
+def env_count(name, fallback):
+    try:
+        v = int(read_env(name) or "")
+    except ValueError:
+        return fallback
+    return v if v >= 0 else fallback
 
 
 def bid_rule():
@@ -389,32 +392,35 @@ def cmd_fetch(seen_path, out_path):
     except (OSError, ValueError):
         seen_ids = []
     tax_override = env_fraction("BUYWANDER_ATX_TAX_RATE", None)
-    sources, all_lots = [], []
+    sources, scanned, offered = [], [], []
     for src in SOURCES:
-        info = {"source": src["source"], "label": src["label"], "error": None,
+        cap = env_count(src["max_env"], src["max"])
+        info = {"source": src["source"], "label": src["label"], "max": cap, "error": None,
                 "open_lot_count": 0, "eligible_count": 0, "new_count": 0}
+        sources.append(info)
+        if cap <= 0:
+            continue
         try:
             raw = fetch_source(src)
             lots = [to_lot(r, now, src, tax_override) for r in raw]
             eligible, fresh = select_lots(lots, seen_ids)
             info.update(open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh))
-            all_lots.extend(eligible)
+            scanned.extend(lot["id"] for lot in eligible)
+            offered.extend(fresh[:cap + SPARE_CANDIDATES])
             print(f"atx: {src['label']}: {len(raw)} open lots, {len(eligible)} at ${RETAIL_FLOOR}+ MSRP, {len(fresh)} new")
         except Exception as err:  # the scan carries on with the other sources
             info["error"] = f"{type(err).__name__}: {err}"[:300]
             print(f"atx: {src['label']}: fetch failed: {info['error']}")
-        sources.append(info)
-    eligible, fresh = select_lots(all_lots, seen_ids)
     failed = [i for i in sources if i["error"]]
     result = {
         "fetched_at": iso_utc(now),
         # Set only when no house could be read; per-house errors are in `sources`.
         "error": "; ".join(f"{i['label']}: {i['error']}" for i in failed) if len(failed) == len(sources) else None,
         "sources": sources,
-        "eligible_count": len(eligible),
-        "new_count": len(fresh),
-        "scanned_ids": [lot["id"] for lot in eligible],
-        "lots": fresh[:CANDIDATE_LIMIT],
+        "max_total": sum(i["max"] for i in sources if not i["error"]),
+        "scanned_ids": scanned,
+        # House by house in pricing order, each highest MSRP first.
+        "lots": offered,
     }
     with open(out_path, "w", encoding="utf8") as fh:
         json.dump(result, fh, indent=2)

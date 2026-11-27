@@ -14,7 +14,7 @@ Inputs for this run:
 - Retail floor: $400
 - Max lots to price against eBay this run, both sources together: {{MAX_ITEMS}}
 - ATX lots for this run (JSON, already fetched for you): `{{ATX_FILE}}`
-- Max ATX lots to price, before any BuyWander lot: {{ATX_MAX}}
+- Max ATX lots to price, before any BuyWander lot, per auction house: {{ATX_CAPS}} ({{ATX_MAX}} in all)
 
 There are two sources. ATX lots (two auction houses, Ogden and Salt Lake
 City, in one file) are priced first, up to their max; BuyWander lots then fill whatever is left of the overall max. Both use
@@ -25,7 +25,7 @@ the same skip rules (step 2) and the same Terapeak pricing (step 3).
 Read `{{ATX_FILE}}` with the Read tool. Do not open the ATX or HiBid site in
 the browser: the file is the whole input. Its `lots` array holds the open ATX
 lots with an MSRP of $400 or more that earlier runs have not settled, highest
-MSRP first within each house, the two houses taking turns (keep that order):
+MSRP first, one auction house after the other (the `label` field says which):
 `id` (starts with `atx-`), `title`, `retail`, `bid`, `ends`,
 `url`, `label` (which house), `condition`, `brand`, `model`, `upc`, `asin`, `notes` (the auction
 house's inspection notes), `damage`, `missing_parts` and `functional` (what
@@ -72,10 +72,12 @@ short `reason`):
 - Titles with no identifiable product (brand and model, or a specific named
   product) that could be searched on eBay.
 
-**ATX first.** Walk the ATX lots in file order, applying
-the skip rules, and price the first {{ATX_MAX}} that pass. Stop walking the
-file there: ATX lots you did not reach are left out of the output entirely
-(not in `finds`, not in `skipped`), so a later run picks them up.
+**ATX first.** Each auction house has its own max ({{ATX_CAPS}}). For each
+house in turn, walk its lots in file order, applying the skip rules, and
+price the first ones that pass, up to that house's max; then move on to the
+next house. A house's unused slots do not pass to the other house. ATX lots
+you did not reach are left out of the output entirely (not in `finds`, not in
+`skipped`), so a later run picks them up.
 
 **Then BuyWander.** The BuyWander budget is {{MAX_ITEMS}} minus the number of
 ATX lots you are pricing. Price the remaining BuyWander lots, newest first,
