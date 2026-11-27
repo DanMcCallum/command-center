@@ -46,8 +46,8 @@ test('median handles empty, odd and even lists', () => {
 const FREE = { ebay_fee_rate: 0, target_margin: 0, buyer_cost_rate: 0, shipping_multiplier: 1, default_shipping: 0 };
 
 test('suggestedMaxBid applies fee, margin and pickup cost, floored, ignoring shipping', () => {
-  // sale price 650 * 0.75 = 487.5; * 0.864 = 421.2 net; * 0.6 = 252.72; / 1.0725 = 235.64 -> 235
-  assert.equal(suggestedMaxBid(650), 235);
+  // sale price 650 * 0.75 = 487.5; * 0.864 = 421.2 net; * 0.6 = 252.72; / 1.2357 = 204.52 -> 204
+  assert.equal(suggestedMaxBid(650), 204);
   // FREE has no sale_price_share (like runs stored before 2026-11-19): the full median
   assert.equal(suggestedMaxBid(650, FREE), 650);
   assert.equal(suggestedMaxBid(10, { ...FREE, target_margin: 0.95 }), 0);
@@ -58,12 +58,12 @@ test('scoreFind prices shipping from the size string without touching the max bi
   const stroller = scoreFind(find({ size_description: 'L: 95.3 cm x W: 57.9 cm x H: 101.6 cm, Weight: 11.567 kg' }));
   assert.equal(stroller.shipping_est, null);
   assert.match(stroller.shipping_note!, /freight/);
-  assert.equal(stroller.max_bid, 235);
+  assert.equal(stroller.max_bid, 204);
   // 20 x 12 x 8 in, 9 lb: dim 13.8 -> 14 lb billable -> 25.8 -> $26
   const box = scoreFind(find({ size_description: 'L: 20 in x W: 12 in x H: 8 in, Weight: 9 lbs' }));
   assert.equal(box.shipping_est, 26);
   assert.match(box.shipping_note!, /14 lb billable \(dimensional\)/);
-  assert.equal(box.max_bid, 235);
+  assert.equal(box.max_bid, 204);
   const none = scoreFind(find({ size_description: 'A49' }));
   assert.equal(none.shipping_est, 20);
   assert.match(none.shipping_note!, /assuming \$20/);
@@ -71,10 +71,10 @@ test('scoreFind prices shipping from the size string without touching the max bi
 
 test('scoreFind computes spread, margin and max bid, null without comps', () => {
   const scored = scoreFind(find());
-  assert.equal(scored.spread, 599);
-  assert.equal(scored.margin, 0.92);
+  assert.equal(scored.spread, 586.98); // 650 - 51 * 1.2357
+  assert.equal(scored.margin, 0.9);
   assert.equal(scored.shipping_est, 20);
-  assert.equal(scored.max_bid, 235);
+  assert.equal(scored.max_bid, 204);
   const none = scoreFind(find({ ebay: { median_sold: null, comp_count: 0, search_url: '' } }));
   assert.equal(none.spread, null);
   assert.equal(none.margin, null);
@@ -114,8 +114,8 @@ test('ntfyMessage leads with the count and lists finds best spread first', () =>
   const msg = ntfyMessage(output({ finds: [low, none, find()] }), 'https://dash.example/');
   assert.equal(msg.title, 'BuyWander Salt Lake City: 3 new lots over $400');
   const lines = msg.body.split('\n');
-  assert.match(lines[0], /^UPPAbaby Cruz V3 Stroller: eBay \$650 vs bid \$51, spread \$599 \(92%\), ship \$20, max bid \$235$/);
-  assert.match(lines[1], /^Salt Cell Chlorine Generator Replacement Fit fo…: eBay \$275 vs bid \$0, spread \$275 \(100%\), ship \$20, max bid \$99$/);
+  assert.match(lines[0], /^UPPAbaby Cruz V3 Stroller: eBay \$650 vs bid \$51, spread \$587 \(90%\), ship \$20, max bid \$204$/);
+  assert.match(lines[1], /^Salt Cell Chlorine Generator Replacement Fit fo…: eBay \$275 vs bid \$0, spread \$275 \(100%\), ship \$20, max bid \$86$/);
   assert.equal(lines[2], '1 more with no eBay comps');
   assert.equal(msg.click, 'https://dash.example/deals');
   assert.equal(msg.priority, 4);
@@ -153,8 +153,8 @@ test('hasPricedFind is false when eBay priced nothing, true with one priced find
 test('scoreFind uses a lot’s own buyer cost for the max bid (ATX premium plus tax)', () => {
   const bw = scoreFind(find({}));
   const atx = scoreFind(find({ source: 'atx_ogden', buyer_cost_rate: 0.2334 }));
-  assert.equal(atx.spread, bw.spread);
-  assert.ok((atx.max_bid ?? 0) < (bw.max_bid ?? 0));
+  assert.ok((atx.max_bid ?? 0) >= (bw.max_bid ?? 0)); // nearly the same charge: 1.2334 against 1.2357
+  assert.equal(scoreFind(find({ buyer_cost_rate: 0.5 })).spread, 650 - 51 * 1.5);
   const med = find({}).ebay.median_sold as number;
   assert.equal(atx.max_bid, suggestedMaxBid(med, { ...DEFAULT_BID_RULE, buyer_cost_rate: 0.2334 }));
 });

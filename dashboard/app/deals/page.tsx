@@ -10,6 +10,8 @@ import {
   type BuywanderFind,
   type BuywanderPurchase,
   type BuywanderRun,
+  allInCost,
+  buyerCostRate,
 } from '@/lib/buywander-types';
 import { formatRelative } from '@/lib/utils';
 
@@ -54,12 +56,14 @@ export default function DealsPage() {
 
   const markBought = useCallback(async (find: BuywanderFind, runId: string) => {
     // BuyWander's settled finalAmount beats the bid the scan saw; fall back quietly.
-    let paidDefault: number | null | undefined = find.current_bid;
+    // The prompt asks for the total paid, so gross the bid up by the premium and tax.
+    const rate = buyerCostRate(find);
+    let paidDefault: number | null | undefined = allInCost(find.current_bid, rate);
     try {
       const lotRes = await fetch(`/api/buywander/lot/${encodeURIComponent(find.auction_id)}`);
       if (lotRes.ok) {
         const { lot } = (await lotRes.json()) as { lot?: { final_amount?: number | null } };
-        if (typeof lot?.final_amount === 'number') paidDefault = lot.final_amount;
+        if (typeof lot?.final_amount === 'number') paidDefault = allInCost(lot.final_amount, rate);
       }
     } catch {
       // ignore
@@ -74,7 +78,7 @@ export default function DealsPage() {
       window.alert('That does not look like a BuyWander order id (8-4-4-4-12 hex, like the auction ids).');
       return;
     }
-    const paid = promptPrice('Price paid (blank if unknown)', paidDefault);
+    const paid = promptPrice('Total paid with the buyer premium and sales tax (blank if unknown)', paidDefault);
     if (paid === undefined) return;
     const res = await fetch('/api/buywander/purchases', {
       method: 'POST',
@@ -92,7 +96,7 @@ export default function DealsPage() {
   }, [upsertPurchase]);
 
   const editPrice = useCallback(async (p: BuywanderPurchase) => {
-    const paid = promptPrice('Price paid (blank to clear)', p.paid_usd);
+    const paid = promptPrice('Total paid with the buyer premium and sales tax (blank to clear)', p.paid_usd);
     if (paid === undefined) return;
     const res = await fetch(`/api/buywander/purchases/${encodeURIComponent(p.auction_id)}`, {
       method: 'PATCH',
@@ -134,10 +138,10 @@ export default function DealsPage() {
           Nightly BuyWander scan at 5pm Mountain: new lots with a retail value
           over $400, priced against eBay sold comps (a &quot;loose&quot; tag means
           the same brand and product type, not the exact model). Spread is the eBay median
-          minus the current bid. Ship est is a UPS Ground planning number from the
+          minus what the current bid would cost with the 15% buyer&apos;s premium and sales tax. Ship est is a UPS Ground planning number from the
           lot&apos;s listed size and weight (hover a value for the billable weight).
           Max bid is the eBay median net of eBay fees, less the target margin,
-          divided by the pickup cost rate (hover the column for the rates);
+          divided by the buyer cost rate (premium plus tax) (hover the column for the rates);
           shipping is shown but not subtracted, since some lots sell locally.
           Times are Mountain.
         </p>
@@ -410,7 +414,7 @@ function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: bool
 function ruleTitle(run: BuywanderRun): string {
   const r = run.bid_rule;
   if (!r) return 'Rule not recorded for this run';
-  return `sell at ${fmtPct(r.sale_price_share ?? 1)} of the eBay median, eBay fee ${fmtPct(r.ebay_fee_rate)}, target margin ${fmtPct(r.target_margin)}, pickup cost ${fmtPct(r.buyer_cost_rate)}, shipping x${r.shipping_multiplier} (default ${fmtMoney(r.default_shipping)} without dimensions)`;
+  return `sell at ${fmtPct(r.sale_price_share ?? 1)} of the eBay median, eBay fee ${fmtPct(r.ebay_fee_rate)}, target margin ${fmtPct(r.target_margin)}, buyer premium plus tax ${fmtPct(r.buyer_cost_rate)}, shipping x${r.shipping_multiplier} (default ${fmtMoney(r.default_shipping)} without dimensions)`;
 }
 
 function NotifyBadge({ run }: { run: BuywanderRun }) {

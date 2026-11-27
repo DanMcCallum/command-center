@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import PhotoPicker, { type PickedPhoto } from '@/components/PhotoPicker';
 import { suggestItemPrice } from '@/lib/item-pricing';
-import type { BuywanderPurchase } from '@/lib/buywander-types';
+import { allInCost, BUYWANDER_BUYER_COST_RATE, type BuywanderPurchase } from '@/lib/buywander-types';
 import type { Task } from '@/lib/types';
 
 // Keys match config/posting-platforms.json (manual entries) and the
@@ -252,7 +252,8 @@ function ItemAdBuilderForm() {
           setRetailValue(prev => prev || String(l.retail_value));
         }
         if (typeof l.final_amount === 'number' && Number.isFinite(l.final_amount)) {
-          setPaidUsd(prev => prev || String(l.final_amount));
+          // Price paid is the all-in cost: the hammer price plus premium and tax.
+          setPaidUsd(prev => prev || String(allInCost(l.final_amount as number, BUYWANDER_BUYER_COST_RATE)));
         }
       } catch {
         if (!cancelled) setLotState('error');
@@ -867,7 +868,7 @@ function ItemAdBuilderForm() {
               className={inputClass}
             />
           </Field>
-          <Field label="Price paid (USD)">
+          <Field label="Total paid, with premium and tax (USD)">
             <input
               type="number"
               step="0.01"

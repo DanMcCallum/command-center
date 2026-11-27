@@ -5,7 +5,7 @@ import unittest
 import atx
 
 NOW = datetime.datetime(2026, 11, 27, 3, 0, 0, tzinfo=datetime.timezone.utc)
-RULE = {"sale_price_share": 0.75, "ebay_fee_rate": 0.136, "target_margin": 0.4, "buyer_cost_rate": 0.0725}
+RULE = {"sale_price_share": 0.75, "ebay_fee_rate": 0.136, "target_margin": 0.4}
 
 
 def raw(lot_id, msrp, bid=0.0, lead="PetSafe Dog Door for Sliding Glass Door", **state):

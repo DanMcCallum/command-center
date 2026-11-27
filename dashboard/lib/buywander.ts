@@ -16,6 +16,8 @@ import {
   fmtEnds,
   fmtMoney,
   fmtPct,
+  allInCost,
+  buyerCostRate,
   DEFAULT_BID_RULE,
   type BuywanderAgentOutput,
   type BuywanderBidRule,
@@ -168,9 +170,10 @@ export function scoreFind(find: BuywanderFind, rule: BuywanderBidRule = DEFAULT_
   const base = { ...find, shipping_est: shipping, shipping_note: shippingNote };
   const med = find.ebay.median_sold;
   if (med === null || med <= 0) return { ...base, spread: null, margin: null, max_bid: null };
-  const spread = round2(med - find.current_bid);
   // A lot from another auction house carries its own buyer cost (premium, tax).
-  const lotRule = typeof find.buyer_cost_rate === 'number' ? { ...rule, buyer_cost_rate: find.buyer_cost_rate } : rule;
+  const lotRule = { ...rule, buyer_cost_rate: buyerCostRate(find, rule) };
+  // Profit room at the current bid, counting the bid at its all-in cost.
+  const spread = round2(med - allInCost(find.current_bid, lotRule.buyer_cost_rate));
   return { ...base, spread, margin: round2(spread / med), max_bid: suggestedMaxBid(med, lotRule) };
 }
 

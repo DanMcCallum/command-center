@@ -37,6 +37,8 @@ MAX_PAGES = 30
 # How many new lots the Claude run is shown; it prices the first ATX_MAX it can.
 CANDIDATE_LIMIT = 30
 DEFAULT_PREMIUM = 0.15
+# Combined sales tax in Ogden (Weber County); BUYWANDER_ATX_TAX_RATE overrides.
+ATX_TAX_RATE = 0.0725
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
 LOT_QUERY = """query LotSearch($pageNumber: Int!, $pageLength: Int!, $status: AuctionLotStatus = null, $countAsView: Boolean = true) {
@@ -278,7 +280,6 @@ def bid_rule():
         "sale_price_share": env_fraction("BUYWANDER_SALE_PRICE_SHARE", 0.75, allow_one=True),
         "ebay_fee_rate": env_fraction("BUYWANDER_EBAY_FEE_RATE", 0.136),
         "target_margin": env_fraction("BUYWANDER_TARGET_MARGIN", 0.4),
-        "buyer_cost_rate": env_fraction("BUYWANDER_BUYER_COST_RATE", 0.0725),
     }
 
 
@@ -330,7 +331,7 @@ def cmd_fetch(seen_path, out_path):
         seen_ids = []
     try:
         raw = fetch_all()
-        eligible, fresh = select_lots(raw, seen_ids, now, bid_rule()["buyer_cost_rate"])
+        eligible, fresh = select_lots(raw, seen_ids, now, env_fraction("BUYWANDER_ATX_TAX_RATE", ATX_TAX_RATE))
         result.update(
             open_lot_count=len(raw), eligible_count=len(eligible), new_count=len(fresh),
             scanned_ids=[lot["id"] for lot in eligible], lots=fresh[:CANDIDATE_LIMIT],

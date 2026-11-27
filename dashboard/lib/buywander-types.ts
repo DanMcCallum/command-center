@@ -46,7 +46,11 @@ export interface BuywanderFind {
    * max_bid uses it in place of the rule's buyer_cost_rate.
    */
   buyer_cost_rate?: number;
-  /** eBay median minus current bid; null without comps. Server-computed. */
+  /**
+   * eBay median minus what the current bid would cost all-in (bid plus the
+   * buyer's premium and sales tax); null without comps. Server-computed.
+   * Runs stored before 2026-11-27 subtracted the bare bid.
+   */
   spread?: number | null;
   /** spread / median, 0..1; null without comps. Server-computed. */
   margin?: number | null;
@@ -76,7 +80,12 @@ export interface BuywanderBidRule {
   ebay_fee_rate: number;
   /** Profit kept as a fraction of net resale, e.g. 0.4. */
   target_margin: number;
-  /** Added to the hammer price at BuyWander (sales tax, premium), e.g. 0.0725. */
+  /**
+   * Added to the hammer price at BuyWander: the 15% buyer's premium, then
+   * 7.45% sales tax on bid plus premium, 0.2357 in all (every order through
+   * 2026-11-22 came to 1.2357 times the bid). Rules stored before 2026-11-27
+   * carry 0.0725, which left the premium out.
+   */
   buyer_cost_rate: number;
   /** Scales the UPS table (1 = table as is); use to tune toward real invoices. */
   shipping_multiplier: number;
@@ -87,11 +96,14 @@ export interface BuywanderBidRule {
 /** Share of the eBay sold median that item ads ask (operator decision 2026-11-19). */
 export const DEFAULT_SALE_PRICE_SHARE = 0.75;
 
+/** BuyWander's buyer cost on top of the bid: 1.15 premium x 1.0745 tax - 1. */
+export const BUYWANDER_BUYER_COST_RATE = 0.2357;
+
 export const DEFAULT_BID_RULE: BuywanderBidRule = {
   sale_price_share: DEFAULT_SALE_PRICE_SHARE,
   ebay_fee_rate: 0.136,
   target_margin: 0.4,
-  buyer_cost_rate: 0.0725,
+  buyer_cost_rate: BUYWANDER_BUYER_COST_RATE,
   shipping_multiplier: 1,
   default_shipping: 20,
 };
@@ -137,6 +149,16 @@ export interface BuywanderNotify {
 
 export type BuywanderSeen = Record<string, string>; // auction id -> first seen ISO
 
+/** Buyer cost rate for one lot: its own (another auction house) or the rule's. */
+export function buyerCostRate(find: Pick<BuywanderFind, 'buyer_cost_rate'>, rule: Pick<BuywanderBidRule, 'buyer_cost_rate'> = DEFAULT_BID_RULE): number {
+  return typeof find.buyer_cost_rate === 'number' ? find.buyer_cost_rate : rule.buyer_cost_rate;
+}
+
+/** What a winning bid costs once the premium and sales tax are added, to the cent. */
+export function allInCost(bid: number, rate: number): number {
+  return Math.round(bid * (1 + rate) * 100) / 100;
+}
+
 // --- Display formatting ------------------------------------------------------
 
 export function fmtMoney(n: number | null | undefined): string {
@@ -177,7 +199,7 @@ export interface BuywanderPurchase {
   /** Run the lot was copied from; null when recorded without one. */
   run_id: string | null;
   purchased_at: string;
-  /** Hammer price in dollars; null when the operator skipped the prompt. */
+  /** Total paid in dollars (bid plus buyer's premium and sales tax); null when the operator skipped the prompt. */
   paid_usd: number | null;
   title: string;
   url: string;
