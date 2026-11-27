@@ -130,7 +130,9 @@ item price; do not add shipping) as one comp, up to 10 rows, preferring the
 most recently sold. The median is the middle value (average of the two
 middle values for an even count). Never use the page's "Avg sold price"
 tile as the median: it mixes in everything the keywords matched. Record
-`comp_count` as the number of rows you kept, the exact URL you navigated to
+`comp_count` as the number of rows you kept, `units_sold` as the sum of the
+"Total sold" column over those kept rows, `last_sold` as the most recent
+"Date last sold" among them (as `YYYY-MM-DD`), the exact URL you navigated to
 as `search_url`, and a one-line `note` saying what matched, including the
 units sold (for example "6 listings, 14 units sold Sep-Nov, $650-$800;
 ignored bassinets"). Set `match` to `"exact"` when the comps are the same
@@ -224,7 +226,8 @@ no commentary in the file):
       "category": "<categoryName as given, trimmed>",
       "bwsku": "<bwsku>",
       "size_description": "<size exactly as given, or null>",
-      "ebay": { "median_sold": 725, "comp_count": 6, "match": "exact", "search_url": "<url>", "note": "<one line>" }
+      "bulky": false,
+      "ebay": { "median_sold": 725, "comp_count": 6, "units_sold": 14, "last_sold": "2026-11-20", "match": "exact", "search_url": "<url>", "note": "<one line>" }
     }
   ],
   "skipped": [
@@ -239,6 +242,13 @@ the file (with the `atx-` prefix), `url`, `title`, `retail_value` (`retail`),
 `current_bid` (`bid`), `ends_at` (`ends`) and `condition` are copied from the
 file, `category` is the lot's `label`, `bwsku` is `""` and `size_description` is
 null. ATX finds go first in `finds`.
+
+Set `bulky` to true when the item plainly cannot ship as an ordinary parcel
+(a treadmill, sofa, mattress, large appliance, bathtub, a TV of 65 inches or
+more, anything a person cannot carry alone) and false otherwise; with no
+comps, leave `units_sold` 0 and `last_sold` null. The dashboard grades how
+easily each lot will sell from `units_sold` and `bulky`, so count the units
+carefully and only over the rows you kept.
 
 The dashboard drops any find that has no comps or whose current bid is
 already above the max bid it computes, so a short `finds` list is fine: never

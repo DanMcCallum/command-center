@@ -19,6 +19,10 @@ import {
   allInCost,
   buyerCostRate,
   DEFAULT_BID_RULE,
+  FAST_UNITS,
+  SELL_SPEEDS,
+  STEADY_UNITS,
+  type SellSpeed,
   type BuywanderAgentOutput,
   type BuywanderBidRule,
   type BuywanderFind,
@@ -123,6 +127,9 @@ export function validateAgentOutput(body: unknown): string | null {
     if (f.ebay.match !== undefined && !['exact', 'loose', 'none'].includes(f.ebay.match as string)) {
       return `finds[${i}].ebay.match must be exact, loose or none`;
     }
+    if (f.ebay.units_sold !== undefined && typeof f.ebay.units_sold !== 'number') {
+      return `finds[${i}].ebay.units_sold must be a number`;
+    }
     if (typeof f.ebay.search_url !== 'string') return `finds[${i}].ebay.search_url must be a string`;
   }
   if (body.skipped !== undefined) {
@@ -159,6 +166,15 @@ export function suggestedMaxBid(median: number, rule: BuywanderBidRule = DEFAULT
   return Math.max(0, Math.floor(bid));
 }
 
+/**
+ * Sell-speed grade from units sold in 90 days, one grade lower when the item
+ * cannot go by parcel (it then only sells locally). Pure.
+ */
+export function sellSpeed(unitsSold: number, localOnly: boolean): SellSpeed {
+  const grade = unitsSold >= FAST_UNITS ? 0 : unitsSold >= STEADY_UNITS ? 1 : 2;
+  return SELL_SPEEDS[Math.min(SELL_SPEEDS.length - 1, grade + (localOnly ? 1 : 0))];
+}
+
 /** Fills shipping, spread, margin and max_bid from the lot and its eBay median. Pure. */
 export function scoreFind(find: BuywanderFind, rule: BuywanderBidRule = DEFAULT_BID_RULE): BuywanderFind {
   const est = estimateShipping(find.size_description, rule.shipping_multiplier);
@@ -170,12 +186,22 @@ export function scoreFind(find: BuywanderFind, rule: BuywanderBidRule = DEFAULT_
   }
   const base = { ...find, shipping_est: shipping, shipping_note: shippingNote };
   const med = find.ebay.median_sold;
-  if (med === null || med <= 0) return { ...base, spread: null, margin: null, max_bid: null };
+  if (med === null || med <= 0) return { ...base, spread: null, margin: null, max_bid: null, sell_speed: null, profit_est: null };
   // A lot from another auction house carries its own buyer cost (premium, tax).
   const lotRule = { ...rule, buyer_cost_rate: buyerCostRate(find, rule) };
   // Profit room at the current bid, counting the bid at its all-in cost.
-  const spread = round2(med - allInCost(find.current_bid, lotRule.buyer_cost_rate));
-  return { ...base, spread, margin: round2(spread / med), max_bid: suggestedMaxBid(med, lotRule) };
+  const cost = allInCost(find.current_bid, lotRule.buyer_cost_rate);
+  const spread = round2(med - cost);
+  // Older runs have no unit count; each kept listing sold at least once.
+  const units = typeof find.ebay.units_sold === 'number' ? find.ebay.units_sold : find.ebay.comp_count;
+  return {
+    ...base,
+    spread,
+    margin: round2(spread / med),
+    max_bid: suggestedMaxBid(med, lotRule),
+    sell_speed: sellSpeed(units, shipping === null || find.bulky === true),
+    profit_est: round2(med * (rule.sale_price_share ?? 1) * (1 - rule.ebay_fee_rate) - cost),
+  };
 }
 
 /** Reads rule overrides from the root .env.local; falls back per field. */
@@ -205,12 +231,18 @@ function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-/** Best spread first; finds without comps sink to the bottom. Pure. */
+/**
+ * Easiest to sell first (fast, steady, slow), then the most expected profit
+ * within a grade (operator decision 2026-11-27); finds without comps sink to
+ * the bottom. Takes scored finds. Pure.
+ */
 export function sortFinds(finds: BuywanderFind[]): BuywanderFind[] {
+  const rank = (f: BuywanderFind) => (f.sell_speed ? SELL_SPEEDS.indexOf(f.sell_speed) : SELL_SPEEDS.length);
   return [...finds].sort((a, b) => {
-    const sa = a.spread ?? -Infinity;
-    const sb = b.spread ?? -Infinity;
-    if (sa !== sb) return sb - sa;
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
+    const pa = a.profit_est ?? -Infinity;
+    const pb = b.profit_est ?? -Infinity;
+    if (pa !== pb) return pb - pa;
     return b.retail_value - a.retail_value;
   });
 }
@@ -313,7 +345,7 @@ export async function updateRunNotify(id: string, notify: BuywanderNotify): Prom
 
 // --- Push notification -------------------------------------------------------
 
-/** Lines for the ntfy push: a headline count plus the top finds by spread. Pure. */
+/** Lines for the ntfy push: a headline count plus the top finds, easiest to sell first. Pure. */
 export function ntfyMessage(run: BuywanderAgentOutput, dashboardUrl = DEFAULT_DASHBOARD_PUBLIC_URL, rule: BuywanderBidRule = DEFAULT_BID_RULE): NtfyMessage {
   const finds = sortFinds(run.finds.map(f => scoreFind(f, rule)));
   const n = finds.length;
@@ -321,7 +353,8 @@ export function ntfyMessage(run: BuywanderAgentOutput, dashboardUrl = DEFAULT_DA
   const lines = priced.slice(0, 5).map(f => {
     const title = f.title.length > 48 ? f.title.slice(0, 47).trimEnd() + '…' : f.title;
     const loose = f.ebay.match === 'loose' ? ' (loose match)' : '';
-    return `${title}: eBay ${fmtMoney(f.ebay.median_sold)}${loose} vs bid ${fmtMoney(f.current_bid)}, spread ${fmtMoney(f.spread)} (${fmtPct(f.margin)}), ship ${f.shipping_est === null ? 'freight' : fmtMoney(f.shipping_est)}, max bid ${f.max_bid === null ? 'n/a' : fmtMoney(f.max_bid)}`;
+    const sold = typeof f.ebay.units_sold === 'number' ? `, ${f.ebay.units_sold} sold` : '';
+    return `${title}: ${f.sell_speed ?? 'slow'}${sold}, profit ${fmtMoney(f.profit_est)}; eBay ${fmtMoney(f.ebay.median_sold)}${loose} vs bid ${fmtMoney(f.current_bid)}, max bid ${f.max_bid === null ? 'n/a' : fmtMoney(f.max_bid)}`;
   });
   const unpriced = n - priced.length;
   if (unpriced > 0) lines.push(`${unpriced} more with no eBay comps`);

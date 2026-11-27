@@ -137,7 +137,8 @@ export default function DealsPage() {
         <p className="text-sm text-[#6B6B6B] max-w-2xl">
           Nightly BuyWander and ATX Auctions scan at 5pm Mountain: new lots with a retail value
           over $400, priced against eBay sold comps (a &quot;loose&quot; tag means
-          the same brand and product type, not the exact model). Spread is the eBay median
+          the same brand and product type, not the exact model). Lots are listed easiest to sell first
+          (units sold on eBay in 90 days), then by profit: the planned sale price after eBay fees,
           minus what the current bid would cost with the 15% buyer&apos;s premium and sales tax. Ship est is a UPS Ground planning number from the
           lot&apos;s listed size and weight (hover a value for the billable weight).
           Max bid is the eBay median net of eBay fees, less the target margin,
@@ -312,7 +313,8 @@ function RunSection({
                 <th className="px-3 py-2 font-medium text-right">Retail</th>
                 <th className="px-3 py-2 font-medium text-right">Bid</th>
                 <th className="px-3 py-2 font-medium text-right">eBay sold</th>
-                <th className="px-3 py-2 font-medium text-right">Spread</th>
+                <th className="px-3 py-2 font-medium" title="How easily it should resell, from units sold on eBay in 90 days: fast is 10 or more, steady 3 to 9, slow under 3; one grade lower for freight-sized items. The list is sorted by this, then by profit.">Sells</th>
+                <th className="px-3 py-2 font-medium text-right" title="Expected profit at the current bid: the planned sale price after eBay fees, less the bid with buyer's premium and sales tax.">Profit</th>
                 <th className="px-3 py-2 font-medium text-right">Margin</th>
                 <th className="px-3 py-2 font-medium text-right">Ship est</th>
                 <th className="px-3 py-2 font-medium text-right" title={ruleTitle(run)}>Max bid</th>
@@ -387,7 +389,15 @@ function FindRow({ find, bought, onBought }: { find: BuywanderFind; bought: bool
           <span className="ml-1 text-[10px] uppercase tracking-wide text-amber-300" title="Same brand and product type, not the exact model">loose</span>
         )}
       </td>
-      <td className="px-3 py-2 text-right font-mono">{fmtMoney(find.spread)}</td>
+      <td className="px-3 py-2 whitespace-nowrap">
+        <span className={find.sell_speed === 'fast' ? 'text-emerald-400' : find.sell_speed === 'steady' ? 'text-amber-300' : 'text-[#6B6B6B]'}>
+          {find.sell_speed ?? ''}
+        </span>
+        {typeof find.ebay.units_sold === 'number' && (
+          <span className="text-[#6B6B6B]" title={find.ebay.last_sold ? `last sold ${find.ebay.last_sold}` : undefined}> {find.ebay.units_sold} sold</span>
+        )}
+      </td>
+      <td className="px-3 py-2 text-right font-mono text-white">{fmtMoney(find.profit_est ?? find.spread)}</td>
       <td className={`px-3 py-2 text-right font-mono ${marginClass}`}>{fmtPct(margin)}</td>
       <td className="px-3 py-2 text-right font-mono whitespace-nowrap" title={find.shipping_note}>
         {find.shipping_est === null ? <span className="text-amber-300">freight</span> : fmtMoney(find.shipping_est)}

@@ -14,6 +14,14 @@ export interface BuywanderEbayComps {
    * Absent on runs before 2026-11-08 evening.
    */
   match?: 'exact' | 'loose' | 'none';
+  /**
+   * Units sold in the last 90 days across the comps kept (Terapeak's "Total
+   * sold" summed over those rows): how fast this product moves. Absent on
+   * runs before 2026-11-27, where comp_count (listings) stands in.
+   */
+  units_sold?: number;
+  /** Most recent "Date last sold" among the comps kept, YYYY-MM-DD. */
+  last_sold?: string;
   /** The eBay sold-items search the agent used (the broader one for loose). */
   search_url: string;
   /** Free text: what matched, why it was skipped, etc. */
@@ -48,6 +56,24 @@ export interface BuywanderFind {
    */
   buyer_cost_rate?: number;
   /**
+   * True when the agent judged the item too big or heavy for a parcel
+   * (treadmill, sofa, appliance), for lots with no size to estimate from.
+   * Such an item only sells locally, so it drops one sell-speed grade.
+   */
+  bulky?: boolean;
+  /**
+   * How easily the lot should resell, from units sold in 90 days: fast (10 or
+   * more), steady (3 to 9), slow (under 3); one grade lower for a freight or
+   * bulky item. Null without comps. Server-computed; the list sorts on it.
+   */
+  sell_speed?: SellSpeed | null;
+  /**
+   * Expected profit at the current bid: the planned sale price (the rule's
+   * share of the median) net of eBay fees, less the bid at its all-in cost.
+   * Null without comps. Server-computed.
+   */
+  profit_est?: number | null;
+  /**
    * eBay median minus what the current bid would cost all-in (bid plus the
    * buyer's premium and sales tax); null without comps. Server-computed.
    * Runs stored before 2026-11-27 subtracted the bare bid.
@@ -68,6 +94,13 @@ export interface BuywanderFind {
   /** How shipping_est was reached (billable weight, surcharges, default). */
   shipping_note?: string;
 }
+
+export type SellSpeed = 'fast' | 'steady' | 'slow';
+/** Fastest first; the order finds are sorted in. */
+export const SELL_SPEEDS: SellSpeed[] = ['fast', 'steady', 'slow'];
+/** Units sold in 90 days at or above which a product counts as fast / steady. */
+export const FAST_UNITS = 10;
+export const STEADY_UNITS = 3;
 
 /** The inputs behind max_bid, stored on the run so the page can explain it. */
 export interface BuywanderBidRule {

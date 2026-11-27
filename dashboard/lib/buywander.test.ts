@@ -82,11 +82,30 @@ test('scoreFind computes spread, margin and max bid, null without comps', () => 
   assert.equal(none.max_bid, null);
 });
 
-test('sortFinds puts the best spread first and comp-less finds last', () => {
-  const a = scoreFind(find({ auction_id: 'a', ebay: { median_sold: 500, comp_count: 2, search_url: '' } }));
-  const b = scoreFind(find({ auction_id: 'b', ebay: { median_sold: 900, comp_count: 2, search_url: '' } }));
-  const c = scoreFind(find({ auction_id: 'c', ebay: { median_sold: null, comp_count: 0, search_url: '' } }));
-  assert.deepEqual(sortFinds([a, c, b]).map(f => f.auction_id), ['b', 'a', 'c']);
+test('sortFinds puts the easiest to sell first, then the most profit, comp-less finds last', () => {
+  const e = (median_sold: number | null, units_sold: number) => ({ median_sold, comp_count: median_sold ? 2 : 0, units_sold, search_url: '' });
+  const slowRich = scoreFind(find({ auction_id: 'slowRich', ebay: e(900, 1) }));
+  const fastPoor = scoreFind(find({ auction_id: 'fastPoor', ebay: e(300, 40) }));
+  const fastRich = scoreFind(find({ auction_id: 'fastRich', ebay: e(500, 12) }));
+  const steady = scoreFind(find({ auction_id: 'steady', ebay: e(900, 5) }));
+  const none = scoreFind(find({ auction_id: 'none', ebay: e(null, 0) }));
+  assert.deepEqual(sortFinds([slowRich, none, fastPoor, steady, fastRich]).map(f => f.auction_id), ['fastRich', 'fastPoor', 'steady', 'slowRich', 'none']);
+});
+
+test('scoreFind grades sell speed from units sold and drops a grade for bulky or freight lots', () => {
+  const e = (units_sold?: number) => ({ median_sold: 650, comp_count: 4, units_sold, search_url: '' });
+  assert.equal(scoreFind(find({ ebay: e(10) })).sell_speed, 'fast');
+  assert.equal(scoreFind(find({ ebay: e(9) })).sell_speed, 'steady');
+  assert.equal(scoreFind(find({ ebay: e(2) })).sell_speed, 'slow');
+  assert.equal(scoreFind(find({ ebay: e(10), bulky: true })).sell_speed, 'steady');
+  assert.equal(scoreFind(find({ ebay: e(2), bulky: true })).sell_speed, 'slow');
+  // freight by size: 246 lb dimensional weight
+  assert.equal(scoreFind(find({ ebay: e(50), size_description: 'L: 95.3 cm x W: 57.9 cm x H: 101.6 cm, Weight: 11.567 kg' })).sell_speed, 'steady');
+  // runs before units_sold: the listing count stands in
+  assert.equal(scoreFind(find({ ebay: e(undefined) })).sell_speed, 'steady');
+  // 650 * 0.75 * 0.864 = 421.20 net, less 51 * 1.2357 = 63.02
+  assert.equal(scoreFind(find({ ebay: e(10) })).profit_est, 358.18);
+  assert.equal(scoreFind(find({ ebay: { median_sold: null, comp_count: 0, search_url: '' } })).profit_est, null);
 });
 
 test('pruneSeen drops ids older than the TTL and keeps unparseable dates', () => {
@@ -109,14 +128,15 @@ test('validateAgentOutput accepts a good payload and names the bad field', () =>
   assert.equal(validateAgentOutput(output({ skipped: [{ auction_id: 's', url: '', title: 't', retail_value: 500, reason: 'pallet' }] })), null);
 });
 
-test('ntfyMessage leads with the count and lists finds best spread first', () => {
+test('ntfyMessage leads with the count and lists finds easiest to sell first', () => {
   const low = find({ auction_id: 'low', title: 'Salt Cell Chlorine Generator Replacement Fit for Pentair Intellichlor', current_bid: 0, ebay: { median_sold: 275, comp_count: 10, search_url: '' } });
   const none = find({ auction_id: 'none', title: 'Kingston valve', ebay: { median_sold: null, comp_count: 0, search_url: '' } });
   const msg = ntfyMessage(output({ finds: [low, none, find()] }), 'https://dash.example/');
   assert.equal(msg.title, 'BuyWander Salt Lake City: 3 new lots over $400');
   const lines = msg.body.split('\n');
-  assert.match(lines[0], /^UPPAbaby Cruz V3 Stroller: eBay \$650 vs bid \$51, spread \$587 \(90%\), ship \$20, max bid \$204$/);
-  assert.match(lines[1], /^Salt Cell Chlorine Generator Replacement Fit fo…: eBay \$275 vs bid \$0, spread \$275 \(100%\), ship \$20, max bid \$86$/);
+  // the salt cell has 10 comps standing in for units (fast); the stroller has 4 (steady)
+  assert.match(lines[0], /^Salt Cell Chlorine Generator Replacement Fit fo…: fast, profit \$178; eBay \$275 vs bid \$0, max bid \$86$/);
+  assert.match(lines[1], /^UPPAbaby Cruz V3 Stroller: steady, profit \$358; eBay \$650 vs bid \$51, max bid \$204$/);
   assert.equal(lines[2], '1 more with no eBay comps');
   assert.equal(msg.click, 'https://dash.example/deals');
   assert.equal(msg.priority, 4);
